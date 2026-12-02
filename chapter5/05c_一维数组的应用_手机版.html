@@ -6098,11 +6098,11 @@ gen();
     <span class="kw">int</span> a=<span class="num">0</span>, b=N-<span class="num">1</span>, pos=-<span class="num">1</span>;
     <span class="kw">while</span>(a &lt;= b){   <span class="cmt">// 二分法查找</span>
         pos = (b+a)/<span class="num">2</span>;
-        <span class="kw">if</span>(y == x[pos]) <span class="kw">break</span>;   <span class="cmt">// 找到后退出</span>
+        <span class="kw">if</span>(y == x[pos]) <span class="kw">return pos</span>;   <span class="cmt">// 找到后返回</span>
         <span class="kw">if</span>(y &lt; x[pos]) b = pos-<span class="num">1</span>;
         <span class="kw">else</span> a = pos+<span class="num">1</span>;
     }
-    <span class="kw">return</span> pos;
+    <span class="kw">return</span> -1;
 }</pre>
       <div class="box key" style="margin-top:12px">
         <span class="label">注意</span>
