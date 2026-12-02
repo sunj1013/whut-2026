@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048游戏模拟（1）· 单行向左移动叠加 —— 动画解析</title>
+<style>
+:root{
+  --blue:#3b82f6; --red:#ef4444; --orange:#f97316; --cyan:#06b6d4;
+  --green:#22c55e; --yellow:#eab308; --purple:#8b5cf6;
+  --ink:#1f2937; --muted:#6b7280; --bg:#f8fafc; --panel:#ffffff; --line:#e5e7eb;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;}
+header{padding:16px 28px 4px;}
+h1{margin:0;font-size:25px;}
+.sub{color:var(--muted);font-size:14px;margin-top:4px;}
+.toolbar{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap;}
+.toolbar label{font-size:15px;color:var(--muted);}
+.toolbar input[type=text]{width:180px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:15px;}
+.toolbar input[type=range]{width:120px;vertical-align:middle;}
+button{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:15px;cursor:pointer;color:var(--ink);}
+button:hover{background:#f1f5f9;}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue);}
+button.primary:hover{background:#2f6fe0;}
+button.methodbtn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+button.methodbtn.active:hover{background:#2f6fe0;}
+.quickbtn{font-size:13.5px;padding:5px 10px;background:#f8fafc;}
+#methodDesc{margin:8px 28px 0;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;font-size:14.5px;line-height:1.75;}
+#methodDesc b{color:var(--blue);}
+#stageWrap{padding:6px 28px 0;}
+#stage{position:relative;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;}
+.cell{position:absolute;border:2px solid #cbd5e1;border-radius:8px;background:#fff;}
+.cell .idx{position:absolute;bottom:-24px;left:-14px;right:-14px;text-align:center;color:var(--muted);font-size:13px;}
+.cell.cmp{border-color:var(--red);background:#fef2f2;}
+.cell.src,.cell.dst{border-color:var(--orange);background:#fff7ed;}
+.tile{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;
+  border-radius:8px;font-size:26px;font-weight:700;will-change:transform;}
+.tile.zerotile{border:2px dashed var(--line);background:transparent;color:var(--muted);font-size:20px;}
+@keyframes mergeGlow{
+  0%  {box-shadow:0 0 0 0 rgba(34,197,94,.75);}
+  100%{box-shadow:0 0 0 16px rgba(34,197,94,0);}
+}
+.tile.pop{animation:mergeGlow .8s ease-out;}
+.tile.donebox{box-shadow:0 0 0 3px var(--green);}
+.tag{position:absolute;font-size:13px;font-weight:700;padding:2px 10px;border-radius:10px;color:#fff;
+  white-space:nowrap;transition:transform .4s ease;}
+#status{min-height:34px;margin:8px 28px 0;font-size:21px;font-weight:600;}
+#preTip{margin:8px 28px 0;padding:7px 14px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:8px;font-size:15px;color:#92400e;min-height:20px;}
+#status.err{color:var(--red);}
+#statsRow{margin:4px 28px;color:var(--muted);font-size:15px;}
+#legend{display:flex;gap:18px;margin:6px 28px;font-size:14px;color:var(--muted);flex-wrap:wrap;align-items:center;}
+#legend .dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+#legend kbd{background:#e2e8f0;border-radius:4px;padding:1px 6px;font-size:12px;}
+.panels{display:flex;gap:16px;margin:12px 28px 0;align-items:stretch;flex-wrap:wrap;}
+.panels.last{margin-bottom:30px;}
+.panel{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:380px;}
+.panel h3{margin:0 0 8px;font-size:17px;}
+.panel h4{margin:10px 0 4px;font-size:15px;}
+.panel p{margin:6px 0;font-size:14.5px;line-height:1.7;}
+.panel table{border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+.panel td,.panel th{border:1px solid var(--line);padding:4px 10px;text-align:left;}
+.sample{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:2px 10px;margin:2px 4px 2px 0;font-family:Consolas,Monaco,monospace;font-size:14px;}
+#code{margin:0;font-family:Consolas,Monaco,monospace;font-size:13.5px;line-height:1.6;}
+#code .crow{padding:0 6px;border-radius:4px;white-space:pre-wrap;}
+#code .crow .ln{color:#9ca3af;display:inline-block;width:30px;user-select:none;}
+#code .crow.hl{background:#fff7ed;box-shadow:inset 3px 0 0 var(--orange);}
+</style>
+<!-- ===== 手机层（仅 ≤720px 生效；桌面端零改动） ===== -->
+<style id="mLayerCss">
+@media (max-width:720px){
+  header{padding:12px 14px 6px;}
+  h1{font-size:21px;}
+  .sub{font-size:12.5px;}
+  .toolbar{padding:8px 10px;gap:6px;}
+  .toolbar label{font-size:13px;}
+  .toolbar input[type=text]{width:150px;padding:5px 8px;font-size:13.5px;}
+  button{padding:8px 10px;font-size:13.5px;}
+  .quickbtn{font-size:12px;padding:5px 8px;}
+  .panels{margin:10px 12px 0;}
+  .panel{min-width:0;flex:1 1 100%;padding:10px 12px;}
+  .panel p{font-size:14px;}
+  .panel table{font-size:12px;display:block;overflow-x:auto;max-width:100%;}
+  /* 左右对照 → 上下堆叠：先读方法说明，再看演示（保持逻辑顺序） */
+  .duo{flex-direction:column;margin:8px 12px 0;gap:10px;}
+  .duo #methodDesc{flex:none;min-width:0;}
+  .duo #stageWrap{flex:none;padding:0;}
+  #methodDesc{padding:9px 12px;font-size:13.5px;}
+  #methodDesc .mt{font-size:15px;margin-bottom:5px;}
+  #methodDesc p{margin:4px 0;line-height:1.7;}
+  #stageWrap{margin:0 auto;padding:0;}
+  #status{margin:8px 14px 0;font-size:16px;}
+  #preTip{margin:8px 14px 0;font-size:13.5px;}
+  #statsRow{margin:4px 14px;font-size:13px;}
+  #legend{margin:6px 14px;font-size:12px;gap:10px;}
+  #legend span:last-child{display:none;}   /* 键盘操作提示在触屏上无意义 */
+  #hintBox{margin:10px 12px 0;padding:10px 12px;}
+  #hintBox .ht{font-size:14px;}
+  #hintBox .hint-item{font-size:13.5px;}
+  #code{font-size:12.5px;}
+  #code .crow .ln{width:24px;}
+  .sample{font-size:12px;}
+  .cell .idx{font-size:11px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>2048游戏模拟（1）· 单行向左移动叠加 —— 动画解析</h1>
+  <div class="sub">对应解析文档《2048解析.pdf》 · 一行 4 个格子，向左移动一次：数字靠拢、相同相撞叠加 · 三种解法对照演示</div>
+</header>
+
+<!-- ① 题面 + 题意解析 -->
+<section class="panels">
+  <div class="panel">
+    <h3>题面（摘自解析文档）</h3>
+    <p>《2048》是一款流行的数字游戏（2014 年 3 月发行）：每次向某个方向滑动，所有数字方块都往该方向靠拢，相同数字的方块相撞时会相加，空白处还会随机出现新方块，最终拼出 2048。</p>
+    <p><b>本题模拟其中一步</b>：只给一行 4 个格子，输入每个格子的初始值（空白格子值为 0），玩家选择<b>向左移动一次</b>——所有数字向左靠拢，相同的数字相撞时叠加。移动结束后，输出叠加后的数值。</p>
+    <p><b>输入格式：</b>4 个整数，空格分隔。<b>输出格式：</b>一行 4 个数，空格分隔，行末无空格。</p>
+    <p><b>输入样例1：</b><span class="sample">2 0 2 2</span> → <b>输出样例1：</b><span class="sample">4 2 0 0</span></p>
+    <p><b>输入样例2：</b><span class="sample">2 2 2 2</span> → <b>输出样例2：</b><span class="sample">4 4 0 0</span></p>
+  </div>
+  <div class="panel">
+    <h3>题意解析</h3>
+    <p><b>一次"向左移动" = 靠拢 + 叠加</b>，拆开看是两件事：</p>
+    <p><b>① 靠拢（去零）</b>：0 表示空白格，不是数字。移动时所有非零数字要紧挨在一起，中间的 0 被"挤掉"——所以去零的本质是<b>把非零元素依次左移，末尾空出来的位置补 0</b>。注意 0 可能连续出现（如 0 2 0 2），左移过来的可能还是 0，一次扫描未必扫干净。</p>
+    <p><b>② 叠加（合并）</b>：靠拢后从左到右看，<b>相邻且相等</b>的两个数合并成一个（值 ×2）。合并后右边的位置空出来，需要再左移补 0。<b>合并产生的新数不再参与本次合并</b>：2 2 2 2 → 4 4 0 0，而不是 8。</p>
+    <p><b>因此整体思路是两步走：先去零靠拢，再相邻合并。</b>解析文档给出了三种实现（点上方按钮切换，每种方法下方的蓝框说明会同步更新）：<b>方法一</b>最直观——去零时"见 0 就整体左移"，担心扫不干净就重复 3 轮，然后老老实实合并；<b>方法二</b>看穿了合并时的搬移是多余的——相加后把右边直接置 0，等合并完再去一遍零；<b>方法三</b>则彻底换了个视角——不去"找 0"，而是用 pos 指针给每个非零元素安排座位，一趟扫描就靠拢完毕，最简捷。</p>
+  </div>
+</section>
+
+<!-- ② 动画演示 -->
+<section class="toolbar">
+  <label>4 个格子（0=空白，空格分隔）：</label><input type="text" id="inArr" value="2 0 2 2">
+  <button class="quickbtn" id="qk1">样例1：2 0 2 2</button>
+  <button class="quickbtn" id="qk2">样例2：2 2 2 2</button>
+  <button class="quickbtn" id="qk3">连续零：0 2 0 2</button>
+  <button class="quickbtn" id="qk4">全空白：0 0 0 0</button>
+</section>
+<section class="toolbar">
+  <button class="methodbtn active" id="btnM1">方法一：循环去零 + 合并</button>
+  <button class="methodbtn" id="btnM2">方法二：去0 → 合并 → 再去0</button>
+  <button class="methodbtn" id="btnM3">方法三：靠拢(pos) + 合并</button>
+  <button id="btnPlay">播放 ▶</button>
+  <button id="btnStep">单步 →|</button>
+  <button id="btnFirst">⏮ 第一步</button>
+  <button id="btnPrev">◀ 上一步</button>
+  <button id="btnLast">⏭ 最后一步</button>
+  <button id="btnReset">重置 ↺</button>
+  <label>速度 <input type="range" id="inSpeed" min="1" max="10" value="5"></label>
+</section>
+<div id="methodDesc"></div>
+
+<section id="stageWrap">
+  <div id="stage">
+    <div id="cells"></div>
+    <svg id="arrows">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="#f97316"/>
+        </marker>
+      </defs>
+    </svg>
+    <div id="tiles"></div>
+    <div id="tags"></div>
+  </div>
+</section>
+
+<div id="status">就绪。点击「播放」或反复「单步」观察每一次移动。</div>
+<div id="preTip"></div>
+<div id="statsRow">判断 0 次 · 赋值 0 次 · 步骤 0/0</div>
+<div id="legend">
+  <span><i class="dot" style="background:#eee4da;border:1px solid #cbd5e1;"></i>数字块（2048 配色）</span>
+  <span><i class="dot" style="background:var(--red)"></i>正在判断</span>
+  <span><i class="dot" style="background:var(--orange)"></i>正在移动/合并</span>
+  <span><i class="dot" style="background:var(--cyan)"></i>i 指针</span>
+  <span><i class="dot" style="background:var(--purple)"></i>pos 指针（方法三）</span>
+  <span><i class="dot" style="background:var(--green)"></i>合并成功闪光 / 完成</span>
+  <span style="margin-left:auto;">键位：<kbd>空格</kbd> 播放/暂停　<kbd>→</kbd> 单步　<kbd>←</kbd> 上一步　<kbd>Home/End</kbd> 首/末　<kbd>R</kbd> 重置</span>
+</div>
+
+<!-- ③ 算法总结 + 代码 -->
+<section class="panels last">
+  <div class="panel">
+    <h3>算法总结</h3>
+    <table>
+      <tr><th>方法</th><th>靠拢（去零）</th><th>合并</th><th>特点</th></tr>
+      <tr><td>方法一</td><td>外层重复 3 轮，每轮逐格扫描，见 0 就把右边整体左移一格、末尾补 0（3 轮是对付连续的 0）</td><td>相邻相等 → 左边 ×2 → 右边元素整体左移、补 0</td><td>与解析代码逐条对应，最直观；三层循环嵌套，步骤最多</td></tr>
+      <tr><td>方法二</td><td>同方法一去零</td><td>相邻相等 → 左边 ×2 → <b>右边直接置 0</b>（不搬动后续数据）</td><td>合并省去搬移；代价是合并产生的新 0 夹在中间，要把"去零"原样再做一遍——代码反而最不易写错</td></tr>
+      <tr><td>方法三</td><td><b>pos 指针</b>：pos 记录"下一个非零元素该放的位置"，扫一遍把非零元素依次前放、剩余补 0——<b>一趟完成</b></td><td>同方法一合并</td><td>靠拢只扫一遍，无重复轮次，<b>最简捷，解析首推</b></td></tr>
+    </table>
+    <h4>容易踩的坑（解析文档原文要点）</h4>
+    <p><b>① 连续的 0</b>：左移过来的元素可能还是 0（如 0 2 0 2），扫一遍扫不干净——所以方法一外层<b>重复 3 轮</b>（for k=0..2）；解析给出的另一变体用 <b>cnt 计数 / while 守在原地</b>处理连续 0，避免 i++ 离开后漏处理。</p>
+    <p><b>② 死循环</b>：若去零写成 while(g2048[i]==0) 反复左移又不限制次数，遇到后续全为 0（甚至全 0 行）就停不下来——用 for 固定 3 轮，或像解析变体那样用 cnt 控制移动次数。</p>
+    <p><b>③ 合并产生新的 0</b>：合并把右边位置空出来了（方法二显式置 0），所以方法二要<b>再次去零</b>；方法一 / 三在合并时同步左移补 0，一步到位。</p>
+    <p><b>④ 合并只做一次</b>：合并后的新数不再与后面的数相撞——2 2 2 2 得到 4 4 0 0 而不是 8 0 0 0。</p>
+    <p><b>延伸思考（解析文档）</b>：多次左移能不能设计一个函数来完成？把"去零""合并"各写成一个函数，moveLeft 里调用两次即可——这正是函数分解的练习点。</p>
+  </div>
+  <div class="panel">
+    <h3>C 语言实现（与当前演示方法同步高亮）</h3>
+    <div id="code"></div>
+  </div>
+</section>
+
+<script>
+"use strict";
+// ================= 常量与状态 =================
+const CELLTOP=70, CELLH=64, GAP=12, PAD=10, N=4;
+let CELLW=110;
+let arr=[], initArr=[], ops=[], oi=0;
+let cells=[], playing=false, animating=false, playTimer=null;
+let cmpCount=0, moveCount=0;
+let curMode='m1';
+const $=id=>document.getElementById(id);
+
+function speedMs(){ const s=+$('inSpeed').value; return Math.max(200,1150-s*95); }
+function gapMs(){ const s=+$('inSpeed').value; return Math.max(140,700-s*52); }
+function slotLeft(i){ return PAD+i*(CELLW+GAP); }
+function stageW(n){ return PAD*2+n*(CELLW+GAP)-GAP; }
+
+// 2048 游戏配色：数值越大颜色越暖
+function valueColor(v){
+  const map={2:'#eee4da',4:'#ede0c8',8:'#f2b179',16:'#f59563',32:'#f67c5f',64:'#f65e3b',
+    128:'#edcf72',256:'#edcc61',512:'#edc850',1024:'#edc53f',2048:'#edc22e'};
+  return map[v]||'#3c3a32';
+}
+function valueTextColor(v){ return (v===2||v===4)?'#776e65':'#ffffff'; }
+
+// —— 手机层：舞台响应式缩放（桌面视口 >720px 时零操作） ——
+function fitStage(){
+  const mq=window.matchMedia?window.matchMedia('(max-width:720px)').matches:false;
+  const st=$('stage'), sw=$('stageWrap');
+  if(!mq){ st.style.transform=''; sw.style.height=''; sw.style.width=''; return; }
+  const w=parseFloat(st.style.width)||0;
+  if(!w) return;
+  const de=document.documentElement;
+  const vw=Math.min(window.innerWidth||360, de&&de.clientWidth?de.clientWidth:9999);
+  const avail=Math.max(240,vw-24);
+  const s=Math.min(1,avail/w);
+  if(s<1){
+    st.style.transformOrigin='top left';
+    st.style.transform='scale('+s+')';
+    sw.style.width=(w*s)+'px';
+    sw.style.height=(parseFloat(st.style.height)*s)+'px';
+  }else{
+    st.style.transform='';
+    sw.style.height=''; sw.style.width='';
+  }
+}
+if(window.addEventListener) window.addEventListener('resize',fitStage);
+
+// ================= 布局与渲染 =================
+function layoutCells(n){
+  const st=$('stage');
+  st.style.width=stageW(n)+'px';
+  st.style.height=(CELLTOP+CELLH+30+30)+'px';
+  const cel=$('cells'); cel.innerHTML=''; cells=[];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.className='cell';
+    c.style.left=slotLeft(i)+'px'; c.style.top=CELLTOP+'px';
+    c.style.width=CELLW+'px'; c.style.height=CELLH+'px';
+    const lab=document.createElement('span'); lab.className='idx'; lab.textContent='g2048['+i+']';
+    c.appendChild(lab); cel.appendChild(c); cells.push(c);
+  }
+  const svg=$('arrows');
+  svg.setAttribute('width',stageW(n)); svg.setAttribute('height',CELLTOP+CELLH);
+  svg.style.position='absolute'; svg.style.left='0'; svg.style.top='0';
+  const tl=$('tiles'); tl.style.position='absolute'; tl.style.left='0'; tl.style.top=CELLTOP+'px';
+  tl.innerHTML='';
+  const tg=$('tags'); tg.style.position='absolute'; tg.style.left='0'; tg.style.top=(CELLTOP+CELLH+28)+'px';
+  tg.innerHTML='';
+  fitStage();           // 手机层：布局完成后按视口缩放舞台（桌面守卫直接返回）
+}
+
+function makeTile(i){
+  const t=document.createElement('div');
+  if(arr[i]===0){ t.className='tile zerotile'; t.textContent='0'; }
+  else{ t.className='tile'; t.textContent=arr[i]; t.style.background=valueColor(arr[i]); t.style.color=valueTextColor(arr[i]); }
+  if(window.__done && arr[i]!==0) t.classList.add('donebox');
+  t.style.width=CELLW+'px'; t.style.height=CELLH+'px';
+  t.style.transform='translateX('+slotLeft(i)+'px)';
+  $('tiles').appendChild(t);
+  return t;
+}
+function renderTiles(){
+  const tl=$('tiles'); tl.innerHTML='';
+  for(let i=0;i<arr.length;i++) makeTile(i);
+}
+function tileAt(i){ return $('tiles').children[i]; }
+function popGlow(i){ const t=tileAt(i); if(t){ t.classList.add('pop'); setTimeout(()=>t.classList.remove('pop'),900); } }
+
+function hl(i,cls){ if(cells[i]) cells[i].classList.add(cls); }
+function clearHl(){ cells.forEach(c=>c.classList.remove('cmp','src','dst')); }
+
+function setTag(id,text,slot,color){
+  let el=document.getElementById('tag_'+id);
+  if(!el){
+    el=document.createElement('div'); el.className='tag'; el.id='tag_'+id;
+    el.style.background=color; $('tags').appendChild(el);
+  }
+  el.textContent=text;
+  el.style.transform='translateX('+slotLeft(slot)+'px)';
+}
+function clearTags(){ $('tags').innerHTML=''; }
+
+function drawArrow(from,to){
+  const NS='http://www.w3.org/2000/svg';
+  const x1=slotLeft(from)+CELLW/2, x2=slotLeft(to)+CELLW/2;
+  const yTop=CELLTOP-12;
+  const mid=(x1+x2)/2;
+  const lift=Math.abs(x2-x1)>(CELLW+GAP)?26:14;
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d','M '+x1+' '+(yTop+14)+' Q '+mid+' '+(yTop-lift)+' '+x2+' '+(yTop+14));
+  p.setAttribute('fill','none'); p.setAttribute('stroke','#f97316');
+  p.setAttribute('stroke-width','3'); p.setAttribute('marker-end','url(#ah)');
+  p.setAttribute('class','anim');
+  p.style.opacity='0';
+  $('arrows').appendChild(p);
+  requestAnimationFrame(()=>{ p.style.transition='opacity .2s'; p.style.opacity='1'; });
+  return p;
+}
+function clearArrows(){ document.querySelectorAll('#arrows path.anim').forEach(e=>e.remove()); }
+
+// ================= 状态显示 =================
+function setStatus(txt,line,err){
+  const s=$('status');
+  s.textContent=txt; s.className=err?'err':'';
+  document.querySelectorAll('#code .crow.hl').forEach(e=>e.classList.remove('hl'));
+  if(line>=0){
+    const rows=document.querySelectorAll('#code .crow');
+    if(rows[line]) rows[line].classList.add('hl');
+  }
+}
+function updateProgress(){
+  $('statsRow').textContent='判断 '+cmpCount+' 次 · 赋值 '+moveCount+' 次 · 步骤 '+oi+'/'+ops.length;
+  updatePreTip();
+}
+function updatePreTip(){
+  const el=$('preTip');
+  if(oi>=ops.length){ el.innerHTML='✅ 演示已结束。可用「◀ 上一步」回看任意一步的定格画面。'; return; }
+  // 向后扫描第一条带说明文字的步骤（tag 等无文字步骤显示后续内容，避免出现 undefined）
+  let d=null;
+  for(let k=oi;k<ops.length;k++){ if(ops[k].desc!==undefined&&ops[k].desc!==null){ d=ops[k].desc; break; } }
+  el.innerHTML='💡 提前提示 · 下一步：'+(d||'画面更新');
+}
+function setCode(lines){
+  const el=$('code'); el.innerHTML='';
+  lines.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='crow';
+    const ln=document.createElement('span'); ln.className='ln'; ln.textContent=(i+1);
+    d.appendChild(ln); d.appendChild(document.createTextNode(s));
+    el.appendChild(d);
+  });
+}
+
+// ================= 动画执行 =================
+function slideCopy(from,to,onArrive,done){
+  const src=tileAt(from);
+  if(!src){ done(); return; }
+  const clone=src.cloneNode(true);
+  clone.classList.remove('pop','donebox');
+  clone.style.transform='translateX('+slotLeft(from)+'px)';
+  $('tiles').appendChild(clone);
+  void clone.offsetWidth;
+  clone.style.transition='transform '+speedMs()+'ms ease-in-out';
+  clone.style.transform='translateX('+slotLeft(to)+'px)';
+  setTimeout(()=>{
+    onArrive();
+    renderTiles();
+    done();
+  },speedMs()+30);
+}
+
+function runOp(op,done){
+  animating=true;
+  const finish=()=>{ animating=false; done(); };
+  switch(op.t){
+    case 'note':
+      setStatus(op.desc,op.line);
+      setTimeout(finish,gapMs());
+      break;
+    case 'tag':
+      if(op.desc===undefined) setStatus($('status').textContent,(op.line===undefined||op.line===null)?-1:op.line);
+      else setStatus(op.desc,op.line);
+      setTag(op.id,op.text,op.slot,op.color);
+      setTimeout(finish,120);
+      break;
+    case 'cmp':
+      setStatus(op.desc,op.line);
+      op.cells.forEach(i=>hl(i,'cmp'));
+      cmpCount++;
+      setTimeout(()=>{ clearHl(); finish(); },gapMs());
+      break;
+    case 'move':
+      setStatus(op.desc,op.line);
+      hl(op.from,'src'); hl(op.to,'dst');
+      moveCount++;
+      {
+        const arrow=drawArrow(op.from,op.to);
+        slideCopy(op.from,op.to,()=>{ arr[op.to]=arr[op.from]; },()=>{ arrow.remove(); clearHl(); finish(); });
+      }
+      break;
+    case 'merge':
+      setStatus(op.desc,op.line);
+      hl(op.a,'src'); hl(op.b,'dst');
+      moveCount++;
+      {
+        const arrow=drawArrow(op.b,op.a);
+        slideCopy(op.b,op.a,()=>{ arr[op.a]=op.sum; },()=>{
+          arrow.remove(); renderTiles(); popGlow(op.a); clearHl(); finish();
+        });
+      }
+      break;
+    case 'zero':
+      setStatus(op.desc,op.line);
+      hl(op.at,'dst');
+      arr[op.at]=0; moveCount++;
+      renderTiles();
+      setTimeout(()=>{ clearHl(); finish(); },gapMs()*0.7);
+      break;
+    case 'done':
+      window.__done=true;
+      renderTiles();
+      setStatus(op.desc,op.line);
+      setTimeout(finish,gapMs());
+      break;
+    default:
+      finish();
+  }
+}
+
+// ================= 播放器 =================
+function play(){
+  if(playing){ pause(); return; }
+  if(oi>=ops.length){ rewind(); }
+  playing=true; $('btnPlay').textContent='暂停 ⏸';
+  next();
+}
+function pause(){ playing=false; $('btnPlay').textContent='播放 ▶'; if(playTimer)clearTimeout(playTimer); }
+function next(){
+  if(!playing) return;
+  if(animating){ playTimer=setTimeout(next,80); return; }
+  if(oi>=ops.length){ pause(); return; }
+  runOp(ops[oi],()=>{ oi++; updateProgress(); if(playing) playTimer=setTimeout(next,60); });
+}
+function stepOnce(){
+  pause();
+  if(animating) return;
+  if(oi>=ops.length){ setStatus('演示已到末尾。点「重置」回看。',-1); return; }
+  runOp(ops[oi],()=>{ oi++; updateProgress(); });
+}
+function rewind(){
+  pause();
+  window.__done=false;
+  arr=initArr.slice();
+  oi=0; cmpCount=0; moveCount=0;
+  clearArrows(); clearTags();
+  layoutCells(arr.length); renderTiles();
+  updateProgress();
+  setStatus('已重置。点击「播放」或反复「单步」观察每一次移动。',-1);
+}
+
+// ---------- 回退导航：瞬时重放至第 k 步的定格画面 ----------
+function applyOpInstant(op){
+  switch(op.t){
+    case 'tag': setTag(op.id,op.text,op.slot,op.color); break;
+    case 'cmp': cmpCount++; break;
+    case 'move': arr[op.to]=arr[op.from]; moveCount++; break;
+    case 'merge': arr[op.a]=op.sum; moveCount++; break;
+    case 'zero': arr[op.at]=0; moveCount++; break;
+    case 'done': window.__done=true; break;
+  }
+}
+function goTo(k){
+  pause();
+  if(animating) return;
+  if(!ops.length) return;
+  if(k<0) k=0; if(k>ops.length) k=ops.length;
+  window.__done=false;
+  arr=initArr.slice(); cmpCount=0; moveCount=0;
+  clearArrows(); clearTags(); clearHl();
+  let curStatus=null;
+  for(let idx=0;idx<k;idx++){
+    const op=ops[idx];
+    applyOpInstant(op);
+    if(op.desc!==undefined&&op.desc!==null) curStatus={d:op.desc,l:(op.line===undefined||op.line===null)?-1:op.line};
+    else if(op.line!==undefined&&op.line!==null&&curStatus) curStatus.l=op.line;
+  }
+  oi=k;
+  layoutCells(arr.length); renderTiles();
+  updateProgress();
+  if(curStatus) setStatus(curStatus.d,curStatus.l);
+  else setStatus('已回到初始状态。按「单步」或「播放」开始。',-1);
+}
+
+// ================= 步骤生成（OPS-BEGIN） =================
+const CODE_LINES={
+m1:[
+'/* 方法一：循环去零 + 合并 */',
+'void moveLeft(int g2048[], int n)',
+'{',
+'    int i, j, k;',
+'    /* 第一步：去零（左移）——重复3轮 */',
+'    for(k=0; k<3; k++){                  // k是轮次',
+'        for(i=0; i<3; i++){',
+'            if(g2048[i]==0){             // 当前方块为空',
+'                for(j=i; j<3; j++)',
+'                    g2048[j]=g2048[j+1]; // 左移1个方块',
+'                g2048[3]=0;              // 最后一个元素补0',
+'            }',
+'        }',
+'    }',
+'    /* 第二步：合并 */',
+'    for(i=0; i<3; i++){',
+'        if(g2048[i]!=0 && g2048[i]==g2048[i+1]){',
+'            g2048[i]=g2048[i]*2;         // 相加',
+'            for(j=i+1; j<3; j++)',
+'                g2048[j]=g2048[j+1];     // 右边元素再左移',
+'            g2048[3]=0;                  // 最后一个元素补0',
+'        }',
+'    }',
+'}'
+],
+m2:[
+'/* 方法二：去0 → 合并 → 再次去0 */',
+'void moveLeft(int g2048[], int n)',
+'{',
+'    int i, j, k;',
+'    /* 第一步：去0（与方法一相同） */',
+'    for(k=0; k<3; k++){',
+'        for(i=0; i<3; i++){',
+'            if(g2048[i]==0){',
+'                for(j=i; j<3; j++) g2048[j]=g2048[j+1];',
+'                g2048[3]=0;',
+'            }',
+'        }',
+'    }',
+'    /* 第二步：合并（右侧置0，不搬动后续数据） */',
+'    for(i=0; i<3; i++){',
+'        if(g2048[i]!=0 && g2048[i]==g2048[i+1]){',
+'            g2048[i]=g2048[i]*2;',
+'            g2048[i+1]=0;',
+'        }',
+'    }',
+'    /* 第三步：再次去0（合并产生了新的空格） */',
+'    for(k=0; k<3; k++){',
+'        for(i=0; i<3; i++){',
+'            if(g2048[i]==0){',
+'                for(j=i; j<3; j++) g2048[j]=g2048[j+1];',
+'                g2048[3]=0;',
+'            }',
+'        }',
+'    }',
+'}'
+],
+m3:[
+'/* 方法三：靠拢（pos 指针）+ 合并 —— 最简捷 */',
+'void moveLeft(int g2048[], int n)',
+'{',
+'    int i, j, pos;',
+'    /* 第一步：靠拢——非零依次放入数组前部 */',
+'    pos = 0;                     // 下一个要存放非零元素的位置',
+'    for(i=0; i<4; i++){',
+'        if(g2048[i]!=0){',
+'            g2048[pos]=g2048[i]; // 存放到 g2048[pos]',
+'            pos++;',
+'        }',
+'    }',
+'    while(pos<4){ g2048[pos]=0; pos++; }  // 剩余位置补0',
+'    /* 第二步：合并（合并后整体前移，末尾补0） */',
+'    for(i=0; i<3; i++){',
+'        if(g2048[i]!=0 && g2048[i]==g2048[i+1]){',
+'            g2048[i]=g2048[i]*2;',
+'            for(j=i+1; j<3; j++)',
+'                g2048[j]=g2048[j+1];',
+'            g2048[3]=0;',
+'        }',
+'    }',
+'}'
+]};
+
+// —— 共用：去零阶段（方法一第一步 / 方法二第一、三步）——
+// lines: {round, cmp, move, zero}（0 基，对应代码面板行）
+function dezeroPhase(list, sim, lines, phaseName){
+  for(let k=0;k<3;k++){
+    list.push({t:'note',line:lines.round,
+      desc:'【'+phaseName+' · 第 '+(k+1)+' 轮】逐格扫描：发现 0 就把右边的元素依次左移一格，末尾补 0'+(k>0?'——左移过来的可能还是 0，所以要重复扫':'')});
+    for(let i=0;i<3;i++){
+      list.push({t:'tag',id:'i',text:'i',slot:i,color:'#06b6d4',line:lines.cmp});
+      if(sim[i]===0){
+        list.push({t:'cmp',cells:[i],line:lines.cmp,desc:'g2048['+i+']==0：第 '+(i+1)+' 格是空位，把右边的元素依次左移'});
+        for(let j=i;j<3;j++){
+          list.push({t:'move',from:j+1,to:j,line:lines.move,
+            desc:'g2048['+j+']=g2048['+(j+1)+']：值 '+sim[j+1]+' 复制到第 '+(j+1)+' 格，原格的值保留（稍后被覆盖或补0）'});
+          sim[j]=sim[j+1];
+        }
+        list.push({t:'zero',at:3,line:lines.zero,desc:'g2048[3]=0：最后一个元素补 0'});
+        sim[3]=0;
+      }else{
+        list.push({t:'cmp',cells:[i],line:lines.cmp,desc:'g2048['+i+']='+sim[i]+' ≠0：不是空位，看下一格'});
+      }
+    }
+  }
+}
+
+// —— 共用：合并阶段（相加后右移补0 的版本：方法一 / 方法三）——
+function mergePhaseShift(list, sim, L, tail){
+  list.push({t:'note',line:L.for,desc:'【合并】从左到右找不为 0 的元素，看它与右边相邻的元素是否相等'+tail});
+  for(let i=0;i<3;i++){
+    list.push({t:'tag',id:'i',text:'i',slot:i,color:'#06b6d4',line:L.cmp});
+    if(sim[i]!==0 && sim[i]===sim[i+1]){
+      list.push({t:'cmp',cells:[i,i+1],line:L.cmp,desc:'g2048['+i+']='+sim[i]+' 与右边 g2048['+(i+1)+']='+sim[i+1]+' 相等，可以合并'});
+      const sum=sim[i]*2;
+      list.push({t:'merge',a:i,b:i+1,sum:sum,line:L.merge,
+        desc:'g2048['+i+']=g2048['+i+']*2：把右边的 '+sim[i+1]+' 拉过来相加 → '+sum+'（合并闪光）'});
+      sim[i]=sum;
+      for(let j=i+1;j<3;j++){
+        list.push({t:'move',from:j+1,to:j,line:L.move,
+          desc:'g2048['+j+']=g2048['+(j+1)+']：相加后，右边的元素再左移一格'});
+        sim[j]=sim[j+1];
+      }
+      list.push({t:'zero',at:3,line:L.zero,desc:'g2048[3]=0：最后一个元素补 0'});
+      sim[3]=0;
+    }else{
+      list.push({t:'cmp',cells:[i],line:L.cmp,
+        desc:'g2048['+i+']='+sim[i]+(sim[i]===0?' =0：不参与合并':' 与右边 g2048['+(i+1)+']='+sim[i+1]+' 不相等，不合并')});
+    }
+  }
+}
+
+// 方法一
+function buildOpsM1(vals){
+  const list=[];
+  initArr=vals.slice();
+  const sim=vals.slice();
+  list.push({t:'note',line:-1,desc:'【方法一】两步走：先循环去零（for k=0..2 三轮），再从左到右合并相邻相等的数'});
+  dezeroPhase(list, sim, {round:5,cmp:7,move:9,zero:10}, '去零');
+  mergePhaseShift(list, sim, {for:15,cmp:16,merge:17,move:19,zero:20}, '（相加后右边的元素左移、末尾补0）');
+  list.push({t:'done',line:23,desc:'移动结束：输出 '+sim.join(' ')+(outMatch(vals,sim)?'，与解析输出一致 ✓':'')});
+  return list;
+}
+
+// 方法二：合并时右侧置 0，最后再去一遍零
+function buildOpsM2(vals){
+  const list=[];
+  initArr=vals.slice();
+  const sim=vals.slice();
+  list.push({t:'note',line:-1,desc:'【方法二】合并时不再搬动后续数据：相加后把右侧直接置 0，最后再去一遍零'});
+  dezeroPhase(list, sim, {round:5,cmp:7,move:8,zero:9}, '去0');
+  list.push({t:'note',line:14,desc:'【合并】相邻相等就相加，右侧直接置 0——不搬动后续数据，所以会产生新的空格'});
+  for(let i=0;i<3;i++){
+    list.push({t:'tag',id:'i',text:'i',slot:i,color:'#06b6d4',line:15});
+    if(sim[i]!==0 && sim[i]===sim[i+1]){
+      list.push({t:'cmp',cells:[i,i+1],line:15,desc:'g2048['+i+']='+sim[i]+' 与右边 g2048['+(i+1)+']='+sim[i+1]+' 相等，可以合并'});
+      const sum=sim[i]*2;
+      list.push({t:'merge',a:i,b:i+1,sum:sum,line:16,
+        desc:'g2048['+i+']=g2048['+i+']*2：把右边的 '+sim[i+1]+' 拉过来相加 → '+sum+'（合并闪光）'});
+      sim[i]=sum;
+      list.push({t:'zero',at:i+1,line:17,desc:'g2048['+(i+1)+']=0：右侧直接置 0，不搬动后续数据'});
+      sim[i+1]=0;
+    }else{
+      list.push({t:'cmp',cells:[i],line:15,
+        desc:'g2048['+i+']='+sim[i]+(sim[i]===0?' =0：不参与合并':' 与右边 g2048['+(i+1)+']='+sim[i+1]+' 不相等，不合并')});
+    }
+  }
+  dezeroPhase(list, sim, {round:21,cmp:23,move:24,zero:25}, '再次去0');
+  list.push({t:'note',line:29,desc:'合并产生的空格已清除：第三次去0 后数组中不再有中间的 0'});
+  list.push({t:'done',line:29,desc:'移动结束：输出 '+sim.join(' ')+(outMatch(vals,sim)?'，与解析输出一致 ✓':'')});
+  return list;
+}
+
+// 方法三：pos 指针靠拢 + 合并
+function buildOpsM3(vals){
+  const list=[];
+  initArr=vals.slice();
+  const sim=vals.slice();
+  list.push({t:'note',line:-1,desc:'【方法三】最简捷的靠拢：pos 指向"下一个要存放非零元素的位置"，非零元素依次放入数组前部，剩余补 0——一遍遍历完成靠拢'});
+  let pos=0;
+  list.push({t:'tag',id:'pos',text:'pos=0',slot:0,color:'#8b5cf6',line:5});
+  for(let i=0;i<4;i++){
+    list.push({t:'tag',id:'i',text:'i',slot:i,color:'#06b6d4',line:7});
+    if(sim[i]!==0){
+      list.push({t:'cmp',cells:[i],line:7,desc:'g2048['+i+']='+sim[i]+' ≠0：非零元素，存放到 pos 指向的第 '+(pos+1)+' 格'});
+      if(pos===i){
+        list.push({t:'note',line:8,desc:'pos==i：它本来就位，不用搬动，pos++ 即可'});
+      }else{
+        list.push({t:'move',from:i,to:pos,line:8,
+          desc:'g2048['+pos+']=g2048['+i+']：值 '+sim[i]+' 复制到第 '+(pos+1)+' 格（原格的值保留，稍后由补0 覆盖）'});
+        sim[pos]=sim[i];
+      }
+      pos++;
+    }else{
+      list.push({t:'cmp',cells:[i],line:7,desc:'g2048['+i+']='+sim[i]+' =0：空白格，跳过（pos 不动，留给后面的非零元素）'});
+    }
+    list.push({t:'tag',id:'pos',text:'pos='+pos,slot:Math.min(pos,3),color:'#8b5cf6',line:9});
+  }
+  while(pos<4){
+    list.push({t:'zero',at:pos,line:12,desc:'g2048['+pos+']=0：pos 之后的位置全部补 0'});
+    sim[pos]=0;
+    pos++;
+    list.push({t:'tag',id:'pos',text:'pos='+pos,slot:Math.min(pos,3),color:'#8b5cf6',line:12});
+  }
+  mergePhaseShift(list, sim, {for:14,cmp:15,merge:16,move:18,zero:19}, '（合并后整体前移、末尾补0）');
+  list.push({t:'done',line:22,desc:'移动结束：输出 '+sim.join(' ')+(outMatch(vals,sim)?'，与解析输出一致 ✓':'')});
+  return list;
+}
+
+// 判断结果是否与解析的官方样例一致
+function outMatch(vals,sim){
+  const s=vals.join(' ');
+  if(s==='2 0 2 2') return sim.join(' ')==='4 2 0 0';
+  if(s==='2 2 2 2') return sim.join(' ')==='4 4 0 0';
+  return false;
+}
+// （OPS-END）
+
+// ================= 输入与初始化 =================
+// 三种方法的详细说明（切换方法按钮时显示，与下方动画、右侧代码联动）
+const METHOD_DESC={
+m1:'<b>方法一 · 循环去零 + 合并</b>　第一步「去零」：外层 <b>for(k=0;k&lt;3;k++) 重复 3 轮</b>，每轮从左到右逐格检查，一旦发现 0，就把它右边的元素<b>整体左移一格</b>、末尾补 0。为什么要重复 3 轮？因为左移过来的元素<b>可能还是 0</b>（如 0 2 0 2），一轮扫不干净。第二步「合并」：从左到右找<b>相邻且相等</b>的两个数，左边 ×2，再把右边元素整体左移一格、末尾补 0。思路最直白，与解析代码逐条对应；缺点是三层循环嵌套，步骤较多。',
+m2:'<b>方法二 · 去0 → 合并 → 再去0</b>　第一步「去0」与方法一完全相同。差别在「合并」这一步：相邻相等时，<b>左边 ×2、右边直接置 0</b>，不搬动后面的任何数据——省去了合并时的左移。代价是：置 0 留下的空格夹在数组中间，所以第三步要把「去0」<b>原封不动再做一遍</b>。三种写法里它把「去零」复用了两次、每次逻辑单一，反而最不容易写错；付出的代价是数组被扫了三遍。',
+m3:'<b>方法三 · 靠拢(pos 指针) + 合并</b>　靠拢不再"见 0 就移"，而是<b>换个视角</b>：用 pos 记录「下一个非零元素应该存放的位置」。从左到右扫一遍，遇到非零元素就放入 g2048[pos] 并 pos++——非零元素自然依次挤到数组前部；扫描结束后，把 pos 之后的剩余位置补 0。<b>一趟遍历就完成靠拢</b>，无需重复 3 轮。合并与方法一相同。这是三种写法里最简捷的一种，解析文档也首推它。'
+};
+
+function gen(mode){
+  const raw=$('inArr').value.trim();
+  const vals=raw.split(/[\s,，、]+/).filter(s=>s!=='').map(Number);
+  if(vals.length!==4||vals.some(v=>!isFinite(v)||v<0||v>2048||v!==Math.floor(v))){
+    setStatus('输入有误：请输入 4 个 0～2048 的整数（0 表示空白格），用空格分隔。',-1,true); return;
+  }
+  window.__done=false;
+  pause();
+  curMode=mode||curMode;
+  ops = curMode==='m2' ? buildOpsM2(vals) : curMode==='m3' ? buildOpsM3(vals) : buildOpsM1(vals);
+  oi=0; cmpCount=0; moveCount=0;
+  arr=initArr.slice();
+  clearArrows(); clearTags();
+  layoutCells(arr.length); renderTiles();
+  setCode(CODE_LINES[curMode]);
+  $('methodDesc').innerHTML=METHOD_DESC[curMode];
+  updateProgress();
+  const names={m1:'方法一：循环去零 + 合并',m2:'方法二：去0 → 合并 → 再去0',m3:'方法三：靠拢(pos) + 合并'};
+  setStatus('已生成【'+names[curMode]+'】：共 '+ops.length+' 步。点「播放」或「单步」开始。',-1);
+}
+
+function setMode(mode){
+  document.querySelectorAll('.methodbtn').forEach(b=>b.classList.remove('active'));
+  $('btn'+mode.toUpperCase().replace(/^M/,'M')).classList.add('active');
+  gen(mode);
+}
+
+$('btnM1').onclick=()=>setMode('m1');
+$('btnM2').onclick=()=>setMode('m2');
+$('btnM3').onclick=()=>setMode('m3');
+$('qk1').onclick=()=>{ $('inArr').value='2 0 2 2'; gen(); };
+$('qk2').onclick=()=>{ $('inArr').value='2 2 2 2'; gen(); };
+$('qk3').onclick=()=>{ $('inArr').value='0 2 0 2'; gen(); };
+$('qk4').onclick=()=>{ $('inArr').value='0 0 0 0'; gen(); };
+$('btnPlay').onclick=play;
+$('btnStep').onclick=stepOnce;
+$('btnReset').onclick=rewind;
+$('btnFirst').onclick=()=>goTo(1);
+$('btnPrev').onclick=()=>goTo(oi-1);
+$('btnLast').onclick=()=>goTo(ops.length);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'&&e.target.type==='text') return;
+  if(e.code==='Space'){ e.preventDefault(); play(); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); stepOnce(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); goTo(oi-1); }
+  else if(e.key==='Home'){ e.preventDefault(); goTo(1); }
+  else if(e.key==='End'){ e.preventDefault(); goTo(ops.length); }
+  else if(e.key==='r'||e.key==='R'){ rewind(); }
+});
+
+gen('m1');
+</script>
+</body>
+</html>
