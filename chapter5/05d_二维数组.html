@@ -90,11 +90,24 @@
   html,body{height:100%;overflow:hidden;background:var(--blue-900);font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
   #stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;background:#fff;overflow:hidden;transition:opacity .22s ease;}
   body.blackout #stage{opacity:0;}
-  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:30px 64px 60px;background:linear-gradient(180deg,#ffffff 0%,#f4faff 100%);}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:12px 64px 30px;background:linear-gradient(180deg,#ffffff 0%,#f4faff 100%);}
   .slide.active{display:flex;animation:fadeUp .26s ease;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
   @keyframes itemIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
   .slide.active .s-title{animation:itemIn .42s ease both;}
+  .s-kicker{flex:0 0 auto;font-size:48px;font-weight:700;color:#fff;letter-spacing:2px;line-height:1.1;background:linear-gradient(90deg,#0a3d63 0%,#124f83 55%,#1a6fb5 100%);padding:6px 20px 6px 24px;border-left:10px solid var(--orange);margin:-14px -64px 8px;}
+  .tr-wrap{max-width:780px;margin:8px auto 0;}
+  #trSvg{width:100%;display:block;}
+  .tr-cell{fill:#f4faff;stroke:#b9d4ea;stroke-width:2;}
+  .tr-cell.hot{fill:#fdf1e4;stroke:#e8720c;stroke-width:4;}
+  .tr-num{font-size:40px;font-weight:700;fill:#124f83;}
+  .tr-caption{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+  #trCap{font-size:28px;font-weight:700;color:var(--blue-700);}
+  .tr-cnt{font-size:24px;color:#7fb2dd;}
+  .tr-btns{margin-top:12px;display:flex;gap:14px;}
+  .anim-btn{font-size:26px;font-weight:700;padding:8px 26px;border-radius:999px;border:2px solid #b9d4ea;background:#eef6fd;color:#124f83;cursor:pointer;user-select:none;}
+  .anim-btn.primary{background:linear-gradient(135deg,#1a6fb5,#124f83);border-color:#124f83;color:#fff;box-shadow:0 5px 12px rgba(18,79,131,.3);}
+  .slide.active .s-kicker{animation:itemIn .42s ease both;}
   .slide.active .fit > *:not(.reveal):not(.reveal-hint){animation:itemIn .42s ease both;}
   .slide.active .fit > *:not(.reveal):not(.reveal-hint):nth-child(1){animation-delay:.08s;}
   .slide.active .fit > *:not(.reveal):not(.reveal-hint):nth-child(2){animation-delay:.16s;}
@@ -104,7 +117,7 @@
   .slide.active .fit > *:not(.reveal):not(.reveal-hint):nth-child(6){animation-delay:.48s;}
   .slide.cover.active .s-title,.slide.end.active .s-title{animation:none;}
   .slide::after{content:"";position:absolute;right:-90px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(26,111,181,.10) 0%,rgba(26,111,181,0) 70%);pointer-events:none;}
-  .s-title{flex:0 0 auto;align-self:flex-start;background:linear-gradient(135deg,#1a6fb5 0%,#124f83 100%);color:#fff;font-size:48px;font-weight:700;letter-spacing:1.5px;line-height:1.15;padding:14px 30px 14px 24px;border-left:10px solid var(--orange);border-radius:0 12px 12px 0;margin-bottom:20px;box-shadow:0 6px 16px rgba(18,79,131,.18);}
+  .s-title{flex:0 0 auto;align-self:flex-start;background:linear-gradient(135deg,#1a6fb5 0%,#124f83 100%);color:#fff;font-size:48px;font-weight:700;letter-spacing:1.5px;line-height:1.15;padding:14px 30px 14px 24px;border-left:10px solid var(--orange);border-radius:0 12px 12px 0;margin-bottom:10px;box-shadow:0 6px 16px rgba(18,79,131,.18);}
   .s-sub{font-size:var(--fs-body);font-weight:700;color:var(--blue-700);border-left:7px solid var(--orange);padding:2px 0 2px 14px;margin:15px 0 11px;}
   .s-sub:first-child{margin-top:0;}
   .s-sub.blue{border-left-color:var(--blue-600);}
@@ -161,7 +174,7 @@
   .reveal{max-height:0;opacity:0;overflow:hidden;margin-top:0!important;transition:max-height .55s ease, opacity .45s ease;}
   .reveal.shown{max-height:3000px;opacity:1;margin-top:16px!important;}
   .reveal.shown .box{box-shadow:0 0 0 2px rgba(232,114,12,.35), 0 6px 16px rgba(18,79,131,.08);}
-  .reveal-hint{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:linear-gradient(135deg,#e8720c,#c55807);color:#fff;font-size:24px;padding:8px 18px;border-radius:999px;cursor:pointer;box-shadow:0 5px 12px rgba(232,114,12,.3);animation:pulse 1.5s ease-in-out infinite;user-select:none;}
+  .reveal-hint{position:absolute;left:0;right:0;bottom:14px;width:max-content;margin:0 auto;z-index:40;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#e8720c,#c55807);color:#fff;font-size:24px;padding:8px 18px;border-radius:999px;cursor:pointer;box-shadow:0 5px 12px rgba(232,114,12,.3);animation:pulse 1.5s ease-in-out infinite;user-select:none;}
   .reveal-hint.gone{display:none;}
 
   /* ===== 分步揭示：.reveal.step + data-step（2026-11-15 并入模板） ===== */
@@ -470,7 +483,8 @@
 
   <!-- 1 六步弄清二维数组 -->
 <section class="slide">
-    <div class="s-title">六步弄清二维数组</div>
+    <div class="s-kicker">开场</div>
+    <div class="s-title">开篇：六步弄清二维数组</div>
     <div class="s-body">
       <div class="mem-fig"><svg viewBox="0 0 1400 440" xmlns="http://www.w3.org/2000/svg"><g class="mem-seq" style="--k:0"><rect class="mem-band" x="55" y="42" width="408" height="138" rx="14" /><circle class="mem-chip" cx="97" cy="86" r="27"/><text class="mem-txt wt lg" x="97" y="86" >1</text><text class="mem-txt lg" x="287" y="82" style="text-anchor:middle">问题</text><text class="mem-txt sm" x="267" y="134" style="text-anchor:middle">30 人 × 3 门课，一维为什么别扭</text></g><g class="mem-flow"><line class="mem-arr" x1="465" y1="111" x2="485" y2="111"/><polygon class="mem-arrowhead" points="501,111 484,103 484,119"/></g><g class="mem-seq" style="--k:1"><rect class="mem-band" x="505" y="42" width="408" height="138" rx="14" /><circle class="mem-chip" cx="547" cy="86" r="27"/><text class="mem-txt wt lg" x="547" y="86" >2</text><text class="mem-txt lg" x="737" y="82" style="text-anchor:middle">形与本质</text><text class="mem-txt sm" x="717" y="134" style="text-anchor:middle">行列矩阵 · 以一维数组为元素</text></g><g class="mem-flow"><line class="mem-arr" x1="915" y1="111" x2="935" y2="111"/><polygon class="mem-arrowhead" points="951,111 934,103 934,119"/></g><g class="mem-seq" style="--k:2"><rect class="mem-band" x="955" y="42" width="408" height="138" rx="14" /><circle class="mem-chip" cx="997" cy="86" r="27"/><text class="mem-txt wt lg" x="997" y="86" >3</text><text class="mem-txt lg" x="1187" y="82" style="text-anchor:middle">语法规则</text><text class="mem-txt sm" x="1167" y="134" style="text-anchor:middle">两个下标 · 初始化 · 长度省略</text></g><g class="mem-seq" style="--k:3"><rect class="mem-band" x="955" y="232" width="408" height="138" rx="14" /><circle class="mem-chip" cx="997" cy="276" r="27"/><text class="mem-txt wt lg" x="997" y="276" >4</text><text class="mem-txt lg" x="1187" y="272" style="text-anchor:middle">一维内存</text><text class="mem-txt sm" x="1167" y="324" style="text-anchor:middle">按行序存放 · 地址 · 偏移公式</text></g><g class="mem-flow"><line class="mem-arr" x1="951" y1="301" x2="933" y2="301"/><polygon class="mem-arrowhead" points="917,301 934,293 934,309"/></g><g class="mem-seq" style="--k:4"><rect class="mem-band" x="505" y="232" width="408" height="138" rx="14" /><circle class="mem-chip" cx="547" cy="276" r="27"/><text class="mem-txt wt lg" x="547" y="276" >5</text><text class="mem-txt lg" x="737" y="272" style="text-anchor:middle">遍历与传参</text><text class="mem-txt sm" x="717" y="324" style="text-anchor:middle">双重循环 · 三种写法 · 作函数参数</text></g><g class="mem-flow"><line class="mem-arr" x1="501" y1="301" x2="483" y2="301"/><polygon class="mem-arrowhead" points="467,301 484,293 484,309"/></g><g class="mem-seq" style="--k:5"><rect class="mem-band" x="55" y="232" width="408" height="138" rx="14" /><circle class="mem-chip" cx="97" cy="276" r="27"/><text class="mem-txt wt lg" x="97" y="276" >6</text><text class="mem-txt lg" x="287" y="272" style="text-anchor:middle">应用</text><text class="mem-txt sm" x="267" y="324" style="text-anchor:middle">倒计时 · 成绩表 · 扫雷 · 选座</text></g><path class="mem-flow mem-line" d="M 1159 184 L 1159 220" fill="none"/><polygon class="mem-arrowhead" points="1159,228 1151,212 1167,212"/><text class="mem-lbl" x="700" y="404" style="text-anchor:middle;font-size:27px">每一步得到的结论，正好是下一步要追问的问题</text></svg></div>
       <div class="box key" style="margin-top:14px"><span class="label">看法</span>先看清「表」，再看清「内存」，最后才谈规则；规则是看明白之后自己推出来的。</div>
@@ -478,7 +492,8 @@
   </section>
   <!-- 2 问题｜30 个学生 3 门课，成绩怎么存？ -->
 <section class="slide">
-    <div class="s-title">问题｜30 个学生 3 门课，成绩怎么存？</div>
+    <div class="s-kicker">5.4.1 问题：一维不够用</div>
+    <div class="s-title">问题：30 个学生 3 门课，成绩怎么存？</div>
     <div class="s-body">
       <div class="box tip" style="margin-top:0px"><span class="label">情境</span>从一张真实成绩表出发：某个班 30 个学生 3 门课程的成绩表；如何定义组织数据？</div>
       <table class="tb" style="font-size:24px;margin-top:8px"><thead><tr><th style="width:16%">学号</th><th style="width:28%">C 语言</th><th style="width:28%">高数</th><th style="width:28%">英语</th></tr></thead><tbody><tr><td>1</td><td>81</td><td>78</td><td>77</td></tr><tr><td>2</td><td>88</td><td>85</td><td>67</td></tr><tr><td>3</td><td>73</td><td>75</td><td>85</td></tr></tbody></table>
@@ -499,7 +514,7 @@
   </section>
   <!-- 4 解决方案｜使用二维数组：行是学生、列是课程 -->
 <section class="slide">
-    <div class="s-title">解决方案｜使用二维数组：行是学生、列是课程</div>
+    <div class="s-title">解决方案：使用二维数组——行是学生、列是课程</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">「学号 + 三门课」在同一张表，将其放进同一个数组。</div>
       <table class="tb" style="font-size:24px;margin-top:8px"><thead><tr><th style="width:16%">学号</th><th style="width:28%">C 语言</th><th style="width:28%">高数</th><th style="width:28%">英语</th></tr></thead><tbody><tr><td>1</td><td>81</td><td>78</td><td>77</td></tr><tr><td>2</td><td>88</td><td>85</td><td>67</td></tr><tr><td>3</td><td>73</td><td>75</td><td>85</td></tr></tbody></table>
@@ -509,34 +524,32 @@
   </section>
   <!-- 5 行列矩阵｜定义式亮相：int a[2][3] -->
 <section class="slide">
-    <div class="s-title">行列矩阵｜定义式亮相：int a[2][3]</div>
+    <div class="s-kicker">5.4.2 二维数组的形与本质</div>
+    <div class="s-title">行列矩阵——定义式亮相 int a[2][3]</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>结论已经给出：就用二维数组。这一页先把定义式写出来，对上一个 2 行 3 列的矩阵。</div>
       <div class="mem-fig"><svg viewBox="0 0 1400 370" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl" x="700" y="26" style="text-anchor:middle;font-size:27px">int a[2][3];　—— 这就是 5.4.1 里 score[30][4] 的缩小版</text><text class="mem-lbl" x="700" y="72" >第 0 列</text><text class="mem-lbl" x="920" y="72" >第 1 列</text><text class="mem-lbl" x="1140" y="72" >第 2 列</text><text class="mem-lbl" x="560" y="130" style="text-anchor:end">第 0 行</text><rect class="mem-cell" x="590" y="88" width="200" height="96" rx="8" /><text class="mem-txt mono" x="690" y="136" >a[0][0]</text><rect class="mem-cell" x="810" y="88" width="200" height="96" rx="8" /><text class="mem-txt mono" x="910" y="136" >a[0][1]</text><rect class="mem-cell" x="1030" y="88" width="200" height="96" rx="8" /><text class="mem-txt mono" x="1130" y="136" >a[0][2]</text><text class="mem-lbl" x="560" y="240" style="text-anchor:end">第 1 行</text><rect class="mem-cell alt" x="590" y="198" width="200" height="96" rx="8" /><text class="mem-txt mono" x="690" y="246" >a[1][0]</text><rect class="mem-cell alt" x="810" y="198" width="200" height="96" rx="8" /><text class="mem-txt mono" x="910" y="246" >a[1][1]</text><rect class="mem-cell hot" x="1030" y="198" width="200" height="96" rx="8" /><text class="mem-txt mono" x="1130" y="246" >a[1][2]</text><text class="mem-note" x="700" y="344" style="text-anchor:middle">橙色格 a[1][2]：第 1 行第 2 列——两个下标，一个管行、一个管列</text></svg></div>
       <div class="box key" style="margin-top:10px;font-size:30px"><span class="label">说明： </span> <b> 类型说明符 数组名[ 常量1 ][ 常量2 ]；</b></div>
     </div>
   </section>
   <!-- 6 本质｜二维数组是以一维数组为元素的数组 -->
 <section class="slide">
-    <div class="s-title">本质｜二维数组是以一维数组为元素的数组</div>
+    <div class="s-title">本质：二维数组是以一维数组为元素的数组</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>矩阵看清了，再往里看一层：这个二维数组，究竟是由什么元素组成的？</div>
-      <div class="mem-fig"><svg viewBox="0 0 1400 334" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl" x="700" y="24" style="text-anchor:middle;font-size:27px">数组 a 只有 2 个元素：a[0] 与 a[1]</text><rect class="mem-cell" x="180" y="62" width="320" height="82" rx="10" /><text class="mem-txt mono" x="340" y="103" >a[0]</text><rect class="mem-cell alt" x="180" y="180" width="320" height="82" rx="10" /><text class="mem-txt mono" x="340" y="221" >a[1]</text><line class="mem-flow" x1="720" y1="103" x2="720" y2="87"/><polygon class="mem-arrowhead" points="720,103 712,86 728,86"/><text class="mem-txt sm" x="1160" y="62" style="text-anchor:middle">a[0] 是一维数组：a[0][0] a[0][1] a[0][2]</text><rect class="mem-cell" x="1010" y="84" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1060" y="105" >a[0][0]</text><rect class="mem-cell" x="1120" y="84" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1170" y="105" >a[0][1]</text><rect class="mem-cell" x="1230" y="84" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1280" y="105" >a[0][2]</text><text class="mem-txt sm" x="1160" y="180" style="text-anchor:middle">a[1] 是一维数组：a[1][0] a[1][1] a[1][2]</text><rect class="mem-cell alt" x="1010" y="202" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1060" y="223" >a[1][0]</text><rect class="mem-cell alt" x="1120" y="202" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1170" y="223" >a[1][1]</text><rect class="mem-cell alt" x="1230" y="202" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1280" y="223" >a[1][2]</text><line class="mem-flow" x1="720" y1="221" x2="720" y2="205"/><polygon class="mem-arrowhead" points="720,221 712,204 728,204"/><text class="mem-lbl" x="700" y="306" style="text-anchor:middle;font-size:28px">二维数组：以一维数组为元素的数组</text></svg></div>
+      <div class="mem-fig"><svg viewBox="0 0 1400 334" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl" x="700" y="24" style="text-anchor:middle;font-size:27px">数组 a 只有 2 个元素：a[0] 与 a[1]</text><rect class="mem-cell" x="180" y="62" width="320" height="82" rx="10" /><text class="mem-txt mono" x="340" y="103" >a[0]</text><rect class="mem-cell alt" x="180" y="180" width="320" height="82" rx="10" /><text class="mem-txt mono" x="340" y="221" >a[1]</text><line class="mem-flow" x1="640" y1="103" x2="640" y2="87"/><polygon class="mem-arrowhead" points="640,103 632,86 648,86"/><text class="mem-txt sm" x="930" y="62" style="text-anchor:middle">a[0] 是一维数组：a[0][0] a[0][1] a[0][2]</text><rect class="mem-cell" x="780" y="84" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="830" y="105" >a[0][0]</text><rect class="mem-cell" x="890" y="84" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="940" y="105" >a[0][1]</text><rect class="mem-cell" x="1000" y="84" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1050" y="105" >a[0][2]</text><text class="mem-txt sm" x="930" y="180" style="text-anchor:middle">a[1] 是一维数组：a[1][0] a[1][1] a[1][2]</text><rect class="mem-cell alt" x="780" y="202" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="830" y="223" >a[1][0]</text><rect class="mem-cell alt" x="890" y="202" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="940" y="223" >a[1][1]</text><rect class="mem-cell alt" x="1000" y="202" width="100" height="42" rx="6" /><text class="mem-txt sm mono" x="1050" y="223" >a[1][2]</text><line class="mem-flow" x1="640" y1="221" x2="640" y2="205"/><polygon class="mem-arrowhead" points="640,221 632,204 648,204"/><text class="mem-lbl" x="700" y="306" style="text-anchor:middle;font-size:28px">二维数组：以一维数组为元素的数组</text></svg></div>
       <div class="box key" style="margin-top:20px;font-size:28px"><span class="label">三层看  </span>a 是数组名；a[0]、a[1] 是两个元素，各自又是一个含 3 个数的一维数组。</div>
     </div>
   </section>
   <!-- 7 冲突｜表格是 2 行 3 列，内存里真有「行」吗？ -->
 <section class="slide">
-    <div class="s-title">冲突｜表格是 2 行 3 列，内存里真有「行」吗？</div>
+    <div class="s-title">冲突：表格是 2 行 3 列，内存里真有「行」吗？</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>看到的 2 行 3 列只是「形」；这一步追问：内存在乎不在乎这个「行」？</div>
       <div class="mem-fig"><svg viewBox="0 0 1400 410" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl" x="700" y="24" style="text-anchor:middle">看到的：2 行 3 列</text><g class="mem-seq" style="--k:0"><rect class="mem-cell" x="350" y="46" width="186" height="64" rx="9" /><text class="mem-txt sm mono" x="443" y="78" >1  a[0][0]</text></g><g class="mem-seq" style="--k:1"><rect class="mem-cell" x="550" y="46" width="186" height="64" rx="9" /><text class="mem-txt sm mono" x="643" y="78" >2  a[0][1]</text></g><g class="mem-seq" style="--k:2"><rect class="mem-cell" x="750" y="46" width="186" height="64" rx="9" /><text class="mem-txt sm mono" x="843" y="78" >3  a[0][2]</text></g><g class="mem-seq" style="--k:3"><rect class="mem-cell alt" x="350" y="122" width="186" height="64" rx="9" /><text class="mem-txt sm mono" x="443" y="154" >4  a[1][0]</text></g><g class="mem-seq" style="--k:4"><rect class="mem-cell alt" x="550" y="122" width="186" height="64" rx="9" /><text class="mem-txt sm mono" x="643" y="154" >5  a[1][1]</text></g><g class="mem-seq" style="--k:5"><rect class="mem-cell alt" x="750" y="122" width="186" height="64" rx="9" /><text class="mem-txt sm mono" x="843" y="154" >6  a[1][2]</text></g><line class="mem-flow" x1="700" y1="208" x2="700" y2="234"/><polygon class="mem-arrowhead" points="700,250 692,233 708,233"/><text class="mem-note" x="880" y="232" style="text-anchor:start">按行序依次搬进去</text><text class="mem-lbl" x="700" y="282" style="text-anchor:middle">内存里的：只有一条连续的线</text><g class="mem-seq" style="--k:0"><rect class="mem-cell" x="110" y="306" width="190" height="78" rx="10" /><text class="mem-txt" x="205" y="345" >① a[0][0]</text></g><g class="mem-seq" style="--k:1"><rect class="mem-cell" x="312" y="306" width="190" height="78" rx="10" /><text class="mem-txt" x="407" y="345" >② a[0][1]</text></g><g class="mem-seq" style="--k:2"><rect class="mem-cell" x="514" y="306" width="190" height="78" rx="10" /><text class="mem-txt" x="609" y="345" >③ a[0][2]</text></g><g class="mem-seq" style="--k:3"><rect class="mem-cell alt" x="716" y="306" width="190" height="78" rx="10" /><text class="mem-txt" x="811" y="345" >④ a[1][0]</text></g><g class="mem-seq" style="--k:4"><rect class="mem-cell alt" x="918" y="306" width="190" height="78" rx="10" /><text class="mem-txt" x="1013" y="345" >⑤ a[1][1]</text></g><g class="mem-seq" style="--k:5"><rect class="mem-cell alt" x="1120" y="306" width="190" height="78" rx="10" /><text class="mem-txt" x="1215" y="345" >⑥ a[1][2]</text></g></svg></div>
       <div class="reveal-hint" style="margin-top:10px">点击逐条推进</div><div class="reveal step" data-step="1"><div class="box tip" style="margin-top:0px;font-size:27px"><span class="label">观察</span>按行序依次搬进内存：先走完第 0 行，再走第 1 行。</div></div><div class="reveal step" data-step="2"><div class="box warn" style="margin-top:0px;font-size:27px"><span class="label">追问</span>内存只认地址，不认「行」。</div></div><div class="reveal step" data-step="3"><div class="box key" style="margin-top:0px;font-size:27px"><span class="label">结论</span>内存里只有一条线，二维是给人看的逻辑结构。</div></div>
     </div>
   </section>
   <!-- 8 动手｜点一下，把数据按行序填进内存 -->
 <section class="slide">
-    <div class="s-title">动手｜点一下，把数据按行序填进内存</div>
+    <div class="s-title">动手：点一下，把数据按行序填进内存</div>
     <div class="s-body fill">
       
       <div class="vfill"><div><div class="bits-wrap mem-bits" title="点一下，按行序填入一格"><div class="bit-row"><span class="bit-cap">地址</span><span class="mem-addr">0x61fe00</span><span class="mem-addr">0x61fe04</span><span class="mem-addr">0x61fe08</span><span class="mem-addr">0x61fe0c</span><span class="mem-addr">0x61fe10</span><span class="mem-addr">0x61fe14</span></div><div class="bit-row"><span class="bit-cap">行地址</span><span class="mem-tag">a+0</span><span class="mem-tag"></span><span class="mem-tag"></span><span class="mem-tag">a+1</span><span class="mem-tag"></span><span class="mem-tag"></span></div><div class="bit-row bits-result"><span class="bit-cap">数据</span><div class="bit-cell on">a[0][0]</div><div class="bit-cell on">a[0][1]</div><div class="bit-cell on">a[0][2]</div><div class="bit-cell on">a[1][0]</div><div class="bit-cell on">a[1][1]</div><div class="bit-cell on">a[1][2]</div></div></div></div><div><div class="reveal-hint" style="margin-top:10px">👉 先点格子填数，再点这里逐条出结论</div><div class="reveal step" data-step="1"><div class="box tip" style="margin-top:0px"><span class="label">先看行地址</span>前 3 格的行地址是 a+0，后 3 格是 a+1。</div></div><div class="reveal step" data-step="2"><div class="box warn" style="margin-top:0px"><span class="label">再按行填</span>第 0 行的 3 格填满，才轮到第 1 行。</div></div><div class="reveal step" data-step="3"><div class="box key" style="margin-top:0px"><span class="label">结论</span>二维是逻辑上的行；内存里靠行地址标出每行的起点，数据按行序依次填入。</div></div></div></div>
@@ -544,9 +557,8 @@
   </section>
   <!-- 9 探究｜两个下标分别代表什么？ -->
 <section class="slide">
-    <div class="s-title">探究｜两个下标分别代表什么？</div>
+    <div class="s-title">探究：两个下标分别代表什么？</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>形与本质都看清了，这一步才把语法规则写清楚：两个下标各代表什么。</div>
       <div class="mem-fig"><svg viewBox="0 0 1400 330" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl" x="700" y="28" style="text-anchor:middle">逻辑结构：int a[2][3]</text><text class="mem-lbl" x="400" y="72" >第 0 列</text><text class="mem-lbl" x="610" y="72" >第 1 列</text><text class="mem-lbl" x="820" y="72" >第 2 列</text><text class="mem-lbl" x="292" y="140" style="text-anchor:end">第 0 行</text><g class="mem-seq" style="--k:0"><rect class="mem-cell" x="305" y="96" width="190" height="78" rx="10" /><text class="mem-txt mono" x="400" y="135" >a[0][0]</text></g><g class="mem-seq" style="--k:1"><rect class="mem-cell" x="515" y="96" width="190" height="78" rx="10" /><text class="mem-txt mono" x="610" y="135" >a[0][1]</text></g><g class="mem-seq" style="--k:2"><rect class="mem-cell" x="725" y="96" width="190" height="78" rx="10" /><text class="mem-txt mono" x="820" y="135" >a[0][2]</text></g><text class="mem-lbl" x="292" y="240" style="text-anchor:end">第 1 行</text><g class="mem-seq" style="--k:3"><rect class="mem-cell alt" x="305" y="196" width="190" height="78" rx="10" /><text class="mem-txt mono" x="400" y="235" >a[1][0]</text></g><g class="mem-seq" style="--k:4"><rect class="mem-cell alt" x="515" y="196" width="190" height="78" rx="10" /><text class="mem-txt mono" x="610" y="235" >a[1][1]</text></g><g class="mem-seq" style="--k:5"><rect class="mem-cell hot" x="725" y="196" width="190" height="78" rx="10" /><text class="mem-txt mono" x="820" y="235" >a[1][2]</text></g><rect class="mem-band" x="990" y="96" width="350" height="178" rx="14" /><text class="mem-txt sm" x="1165" y="132" >第一个方括号 → 行</text><text class="mem-txt sm" x="1165" y="176" >第二个方括号 → 列</text><text class="mem-txt sm" x="1165" y="224" >两个下标都从 0 起</text><text class="mem-note" x="700" y="310" style="text-anchor:middle">橙色格：a[1][2]，第 1 行第 2 列</text></svg></div>
       <div class="box key" style="margin-top:12px"><span class="label">语法</span>类型说明符 数组名[常量表达式1][常量表达式2];　例如 <code class="inline">int a[2][3];</code></div>
       <div class="reveal-hint" style="margin-top:10px">点击逐条推进</div><div class="reveal step" data-step="1"><div class="box tip" style="margin-top:0px;font-size:27px"><span class="label">两问</span>a[1][2] 在第几行第几列？把下标对调成 a[2][1]，还是同一个元素吗？</div></div><div class="reveal step" data-step="2"><div class="box key" style="margin-top:0px;font-size:27px"><span class="label">结论</span>第一个方括号是行、第二个是列；下标都从 0 起。</div></div>
@@ -554,7 +566,7 @@
   </section>
   <!-- 10 难点｜a、a[0]、a[0][0] 到底差在哪 -->
 <section class="slide">
-    <div class="s-title">难点｜a、a[0]、a[0][0] 到底差在哪</div>
+    <div class="s-title">难点：a、a[0]、a[0][0] 到底差在哪</div>
     <div class="s-body">
       <div class="mem-fig"><svg viewBox="0 0 1400 420" xmlns="http://www.w3.org/2000/svg"><rect class="mem-band" x="110" y="34" width="1200" height="56" rx="10" /><text class="mem-txt sm" x="700" y="62" style="text-anchor:middle">a：整个数组（2 行 × 3 列 × 4 字节 = 24 字节）</text><g class="mem-seq" style="--k:0"><rect class="mem-cell" x="110" y="108" width="594" height="56" rx="10" /><text class="mem-txt sm" x="407" y="136" >a[0]：第 0 行（12 字节）</text></g><g class="mem-seq" style="--k:1"><rect class="mem-cell alt" x="716" y="108" width="594" height="56" rx="10" /><text class="mem-txt sm" x="1013" y="136" >a[1]：第 1 行（12 字节）</text></g><g><rect class="mem-cell" x="110" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="205" y="235" >a[0][0]</text></g><g><rect class="mem-cell" x="312" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="407" y="235" >a[0][1]</text></g><g><rect class="mem-cell" x="514" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="609" y="235" >a[0][2]</text></g><g><rect class="mem-cell alt" x="716" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="811" y="235" >a[1][0]</text></g><g><rect class="mem-cell alt" x="918" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="1013" y="235" >a[1][1]</text></g><g><rect class="mem-cell alt" x="1120" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="1215" y="235" >a[1][2]</text></g><line class="mem-arr" x1="130" y1="302" x2="290" y2="302"/><polygon class="mem-arrowhead" points="306,302 289,294 289,310"/><text class="mem-note" x="340" y="302" style="text-anchor:start">a[0]+1：走 1 格，+4 字节</text><g class="mem-flow"><line class="mem-arr" x1="130" y1="352" x2="720" y2="352"/><polygon class="mem-arrowhead" points="736,352 719,344 719,360"/></g><text class="mem-lbl" x="700" y="390" style="text-anchor:middle">a+1：一次跨过一整行（3 个 int，+12 字节）</text></svg></div>
       <div class="reveal-hint" style="margin-top:10px">点击逐条推进</div><div class="reveal step" data-step="1"><div class="box tip" style="margin-top:0px"><span class="label">看类型</span>a 是整个数组的首地址；a[0] 是第 0 行的首地址；a[0][0] 才是元素值。</div></div><div class="reveal step" data-step="2"><div class="box warn" style="margin-top:0px"><span class="label">看步长</span>a+1 跨一整行（3 个 int），a[0]+1 只跨一个元素（1 个 int）。</div></div><div class="reveal step" data-step="3"><div class="box key" style="margin-top:0px"><span class="label">记牢</span>数组名是地址常量；分清「第几行」和「第几个元素」，地址题就不会错。</div></div>
@@ -562,7 +574,7 @@
   </section>
   <!-- 11 验证｜【例5-13】地址值相同，类型不同 -->
 <section class="slide">
-    <div class="s-title">验证｜【例5-13】地址值相同，类型不同</div>
+    <div class="s-title">验证：【例5-13】地址值相同，类型不同</div>
     <div class="s-body">
       <table class="tb" style="font-size:26px;margin-top:14px"><thead><tr><th style="width:24%">表达式</th><th style="width:46%">值与强制类型</th><th style="width:30%">类型</th></tr></thead><tbody><tr><td>a+0</td><td>(int (*)[3]) 0x61fe00</td><td>int (*)[3]</td></tr><tr><td>a[0]+0</td><td>(int *) 0x61fe00</td><td>int *</td></tr><tr><td>&a[0]</td><td>(int (*)[3]) 0x61fe00</td><td>int (*)[3]</td></tr><tr><td>a[0]+1</td><td>(int *) 0x61fe04</td><td>int *</td></tr><tr><td>a[1]+0</td><td>(int *) 0x61fe0c</td><td>int *</td></tr><tr><td>&a[1]</td><td>(int (*)[3]) 0x61fe0c</td><td>int (*)[3]</td></tr></tbody></table>
       <div class="box key" style="margin-top:16px"><span class="label">结论</span>int * 是元素的地址；int (*)[3] 是行地址。a+i 是每行首地址，a[0]+i 是第 0 行每个元素的地址。</div>
@@ -570,9 +582,9 @@
   </section>
   <!-- 12 规则｜初始化的四种写法与结果 -->
 <section class="slide">
-    <div class="s-title">规则｜初始化的四种写法与结果</div>
+    <div class="s-kicker">5.4.3 二维数组的语法规则</div>
+    <div class="s-title">规则：初始化的四种写法与结果</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>类型与步长，根源都在内存那条线；初始化怎么填、能省哪一维，也从这条线推。</div>
       <table class="tb" style="font-size:27px;margin-top:14px"><thead><tr><th style="width:26%">方式</th><th style="width:48%">写法</th><th style="width:26%">结果</th></tr></thead><tbody><tr><td>按行 · 全部</td><td><code class="inline">int a[2][3]={{1,2,0},{4,0,0}};</code></td><td>所有元素值均赋值</td></tr><tr><td>按存放顺序 · 全部</td><td><code class="inline">int a[2][3]={1,2,0,4,0,0};</code></td><td>所有元素值均赋值</td></tr><tr><td>按行 · 部分</td><td><code class="inline">int a[2][3]={{1,2},{4}};</code></td><td>未初始化的元素为 0</td></tr><tr><td>按存放顺序 · 部分</td><td><code class="inline">int a[2][3]={1,2,0,4};</code></td><td>未初始化的元素为 0</td></tr></tbody></table>
       <div class="box tip" style="margin-top:18px"><span class="label">不初始化</span>所有元素值均为随机值（程序运行前，内存单元中所遗留数据）。</div>
       <div class="box key" style="margin-top:14px"><span class="label">结果</span>a[0][0]=1　a[0][1]=2　a[0][2]=0　a[1][0]=4　a[1][1]=0　a[1][2]=0</div>
@@ -580,7 +592,7 @@
   </section>
   <!-- 13 先猜｜只给 4 个数，剩下两格会是什么？ -->
 <section class="slide">
-    <div class="s-title">先猜｜只给 4 个数，剩下两格会是什么？</div>
+    <div class="s-title">先猜：只给 4 个数，剩下两格会是什么？</div>
     <div class="s-body fill">
       <div class="s-sub" style="margin-top:0px">int a[2][3]={1,2,0,4};　前 4 个数已给出，剩下两格会是什么？</div>
       <div class="vfill"><div><div class="bits-wrap mem-bits" title="点一下，让后面两格出现数据"><div class="bit-row"><span class="bit-cap">地址</span><span class="mem-addr">0x61fe00</span><span class="mem-addr">0x61fe04</span><span class="mem-addr">0x61fe08</span><span class="mem-addr">0x61fe0c</span><span class="mem-addr">0x61fe10</span><span class="mem-addr">0x61fe14</span></div><div class="bit-row"><span class="bit-cap">行</span><span class="mem-tag">a[0][0]</span><span class="mem-tag">a[0][1]</span><span class="mem-tag">a[0][2]</span><span class="mem-tag">a[1][0]</span><span class="mem-tag">a[1][1]</span><span class="mem-tag">a[1][2]</span></div><div class="bit-row"><span class="bit-cap">填入</span><div class="bit-cell on">1</div><div class="bit-cell on">2</div><div class="bit-cell on">0</div><div class="bit-cell on">4</div><span class="bits-result" style="display:contents"><div class="bit-cell on">0</div><div class="bit-cell on">0</div></span></div></div></div><div><div class="reveal-hint" style="margin-top:10px">👉 点击显示结论</div><div class="reveal"><div class="box key" style="margin-top:0px"><span class="label">规则</span>部分元素赋初值时，未初始化的元素一律为 0；不是接着最后一个值 4。</div></div></div></div>
@@ -588,7 +600,7 @@
   </section>
   <!-- 14 规则｜为什么可以省略第一维 -->
 <section class="slide">
-    <div class="s-title">规则｜为什么可以省略第一维</div>
+    <div class="s-title">规则：为什么可以省略第一维</div>
     <div class="s-body">
       <table class="tb" style="font-size:27px;margin-top:14px"><thead><tr><th style="width:52%">写法</th><th style="width:48%">第一维</th></tr></thead><tbody><tr><td><code class="inline">int a[2][3]={{1,2,0},{4,0,0}};</code></td><td>行列都写出</td></tr><tr><td><code class="inline">int a[2][3]={1,2,0,4,0,0};</code></td><td>行列都写出</td></tr><tr><td><code class="inline">int a[][3]={1,2,0,4,0,0};</code></td><td>第一维省略，行数由数据个数推出</td></tr><tr><td><code class="inline">int a[][3]={1,2,0,4};</code></td><td>第一维省略，不足部分补 0</td></tr></tbody></table>
       <div class="box key" style="margin-top:18px"><span class="label">规则</span>初始化时，只能省略第一维大小；系统会根据初始化数据个数，计算出需要的最少行数。</div>
@@ -597,7 +609,7 @@
   </section>
   <!-- 15 规则｜为什么第二维不能省 -->
 <section class="slide">
-    <div class="s-title">规则｜为什么第二维不能省</div>
+    <div class="s-title">规则：为什么第二维不能省</div>
     <div class="s-body">
       <div class="box red" style="margin-top:12px"><span class="label">两个错误写法</span><code class="inline">int a[2][]={1,2,3,4,5,6};</code>　<code class="inline">int a[2][]={{1,2,3},{4,5,6}};</code></div>
       <table class="tb" style="font-size:28px;margin-top:14px"><thead><tr><th style="width:34%">列数 N</th><th style="width:66%">6 个数据按行序切分的结果</th></tr></thead><tbody><tr><td>N = 3</td><td>{1,2,3} / {4,5,6} → 2 行</td></tr><tr><td>N = 2</td><td>{1,2} / {3,4} / {5,6} → 3 行</td></tr><tr><td>N 未知</td><td>无法切分，行数也算不出来</td></tr></tbody></table>
@@ -606,7 +618,7 @@
   </section>
   <!-- 16 检测｜用数组初始化矩阵 d -->
 <section class="slide">
-    <div class="s-title">检测｜用数组初始化矩阵 d</div>
+    <div class="s-title">检测：用数组初始化矩阵 d</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">C语言中如何使用数组初始化下面的矩阵</div>
       <div class="s-sub" style="margin-top:10px">矩阵 d = {{1,0,0,0},{2,3,0,0},{4,5,6,0}}</div>
@@ -616,7 +628,7 @@
   </section>
   <!-- 17 检测｜矩阵 e：前导 0 不能省 -->
 <section class="slide">
-    <div class="s-title">检测｜矩阵 e：前导 0 不能省</div>
+    <div class="s-title">检测：矩阵 e——前导 0 不能省</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:12px">矩阵 e = {{0,0,0,1},{0,0,2,3},{0,4,5,6}}</div>
       <table class="tb" style="font-size:26px;margin-top:14px"><thead><tr><th>三种正确写法</th></tr></thead><tbody><tr><td><code class="inline">int e[3][4]={{0,0,0,1},{0,0,2,3},{0,4,5,6}};</code></td></tr><tr><td><code class="inline">int e[][4]={{0,0,0,1},{0,0,2,3},{0,4,5,6}};</code></td></tr><tr><td><code class="inline">int e[3][4]={0,0,0,1,0,0,2,3,0,4,5,6};</code></td></tr></tbody></table>
@@ -625,7 +637,7 @@
   </section>
   <!-- 18 检测｜哪个初始化语句是对的 -->
 <section class="slide">
-    <div class="s-title">检测｜哪个初始化语句是对的</div>
+    <div class="s-title">检测：哪个初始化语句是对的</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">以下能对二维数组 y 进行初始化的语句是（　　）。</div>
       <div class="grid c2" style="margin-top:16px"><div class="card"><h4><span class="ico">A</span><code class="inline">int y[2][]={{1,0,1},{5,2,3}};</code></h4><p></p></div><div class="card orange"><h4><span class="ico">B</span><code class="inline">int y[][3]={{1,2,3},{4,5,6}};</code></h4><p></p></div><div class="card green"><h4><span class="ico">C</span><code class="inline">int y[2][4]={{1,2,3},{4,5},{6}};</code></h4><p></p></div><div class="card purple"><h4><span class="ico">D</span><code class="inline">int y[][3]={{1,0,1,0},{},{1,1}};</code></h4><p></p></div></div>
@@ -634,18 +646,18 @@
   </section>
   <!-- 19 a[1][2] 在哪？ -->
 <section class="slide">
+    <div class="s-kicker">5.4.4 遍历二维数组</div>
     <div class="s-title">a[1][2] 在哪？</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>规则齐了，回到内存那条线：a[1][2] 的地址到底怎么算出来。</div>
       <div class="mem-fig"><svg viewBox="0 0 1400 290" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl" x="700" y="26" style="text-anchor:middle">int 占 4 字节 → 每往后一格，地址 +4</text><g class="mem-seq" style="--k:0"><rect class="mem-cell" x="110" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="205" y="135" >a[0][0]</text></g><g class="mem-seq" style="--k:0"><text class="mem-addr-t" x="120" y="204" style="text-anchor:start">0x61fe00</text></g><text class="mem-lbl" x="205" y="70" >①</text><g class="mem-seq" style="--k:1"><rect class="mem-cell" x="312" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="407" y="135" >a[0][1]</text></g><g class="mem-seq" style="--k:1"><text class="mem-addr-t" x="322" y="204" style="text-anchor:start">0x61fe04</text></g><text class="mem-lbl" x="407" y="70" >②</text><g class="mem-seq" style="--k:2"><rect class="mem-cell" x="514" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="609" y="135" >a[0][2]</text></g><g class="mem-seq" style="--k:2"><text class="mem-addr-t" x="524" y="204" style="text-anchor:start">0x61fe08</text></g><text class="mem-lbl" x="609" y="70" >③</text><g class="mem-seq" style="--k:3"><rect class="mem-cell alt" x="716" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="811" y="135" >a[1][0]</text></g><g class="mem-seq" style="--k:3"><text class="mem-addr-t" x="726" y="204" style="text-anchor:start">0x61fe0c</text></g><text class="mem-lbl" x="811" y="70" >④</text><g class="mem-seq" style="--k:4"><rect class="mem-cell alt" x="918" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="1013" y="135" >a[1][1]</text></g><g class="mem-seq" style="--k:4"><text class="mem-addr-t" x="928" y="204" style="text-anchor:start">0x61fe10</text></g><text class="mem-lbl" x="1013" y="70" >⑤</text><g class="mem-seq" style="--k:5"><rect class="mem-cell alt" x="1120" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="1215" y="135" >a[1][2]</text></g><g class="mem-seq" style="--k:5"><text class="mem-addr-t" x="1130" y="204" style="text-anchor:start">0x61fe14</text></g><text class="mem-lbl" x="1215" y="70" >⑥</text><g class="mem-flow"><line class="mem-arr" x1="301" y1="135" x2="295" y2="135"/><polygon class="mem-arrowhead" points="311,135 294,127 294,143"/></g><g class="mem-flow"><line class="mem-arr" x1="503" y1="135" x2="497" y2="135"/><polygon class="mem-arrowhead" points="513,135 496,127 496,143"/></g><g class="mem-flow"><line class="mem-arr" x1="705" y1="135" x2="699" y2="135"/><polygon class="mem-arrowhead" points="715,135 698,127 698,143"/></g><g class="mem-flow"><line class="mem-arr" x1="907" y1="135" x2="901" y2="135"/><polygon class="mem-arrowhead" points="917,135 900,127 900,143"/></g><g class="mem-flow"><line class="mem-arr" x1="1109" y1="135" x2="1103" y2="135"/><polygon class="mem-arrowhead" points="1119,135 1102,127 1102,143"/></g><text class="mem-note" x="700" y="262" style="text-anchor:middle">0x61fe00 + 4 × 5 = 0x61fe14　→　a[1][2] 在最后</text></svg></div>
       <div class="box key" style="margin-top:14px"><span class="label">算一遍</span>0x61fe00 + 4 × 5 = 0x61fe14。地址差 = 元素序号差 × 每个元素的字节数。</div>
     </div>
   </section>
   <!-- 20 验证｜【例5-13】把地址打印出来 -->
 <section class="slide">
-    <div class="s-title">验证｜【例5-13】把地址打印出来</div>
+    <div class="s-title">验证：【例5-13】把地址打印出来</div>
     <div class="s-body">
-      <div class="two" style="margin-top:10px"><div><pre class="code" style="font-size:27px;margin-top:0px">#<span class="kw">include</span> &lt;stdio.h&gt;
+      <div class="two" style="margin-top:10px"><div><pre class="code" style="font-size:30px;margin-top:0px">#<span class="kw">include</span> &lt;stdio.h&gt;
 <span class="kw">int</span> <span class="kw">main</span>(){
     <span class="kw">int</span> i,j,a[2][3];
     <span class="kw">for</span>(i=0;i&lt;2;i++)
@@ -653,7 +665,7 @@
     <span class="kw">for</span>(i=0;i&lt;2;i++)
         <span class="kw">for</span>(j=0;j&lt;3;j++)
             <span class="kw">printf</span>("&amp;a[%d][%d]: %#x\n",i,j,&amp;a[i][j]);
-}</pre></div><div><div class="box key" style="margin-top:0"><span class="label">运行结果</span><pre style="font:22px/1.5 Consolas,&quot;Courier New&quot;,monospace;margin:0">&amp;a[0][0]: 0x61fe00
+}</pre></div><div><div class="box key" style="margin-top:0"><span class="label">运行结果</span><pre style="font:26px/1.5 Consolas,&quot;Courier New&quot;,monospace;margin:0">&amp;a[0][0]: 0x61fe00
 &amp;a[0][1]: 0x61fe04
 &amp;a[0][2]: 0x61fe08
 &amp;a[1][0]: 0x61fe0c
@@ -663,7 +675,7 @@
   </section>
   <!-- 21 打通｜a[i][j] 为什么等于 a[0][N*i+j] -->
 <section class="slide">
-    <div class="s-title">打通｜a[i][j] 为什么等于 a[0][N*i+j]</div>
+    <div class="s-title">打通：a[i][j] 为什么等于 a[0][N*i+j]</div>
     <div class="s-body">
       <div class="mem-fig"><svg viewBox="0 0 1400 375" xmlns="http://www.w3.org/2000/svg"><g class="mem-seq" style="--k:0"><rect class="mem-band" x="70" y="34" width="350" height="96" rx="12" /><text class="mem-txt" x="245" y="68" >a[1][2]</text><text class="mem-note" x="245" y="108" style="text-anchor:middle">按行、列位置</text></g><g class="mem-flow"><line class="mem-arr" x1="422" y1="82" x2="550" y2="82"/><polygon class="mem-arrowhead" points="566,82 549,74 549,90"/></g><g class="mem-seq" style="--k:1"><rect class="mem-band" x="500" y="34" width="350" height="96" rx="12" /><text class="mem-txt mono" x="675" y="68" >N*i+j = 3*1+2 = 5</text><text class="mem-note" x="675" y="108" style="text-anchor:middle">列数 N=3</text></g><g class="mem-flow"><line class="mem-arr" x1="852" y1="82" x2="980" y2="82"/><polygon class="mem-arrowhead" points="996,82 979,74 979,90"/></g><g class="mem-seq" style="--k:2"><rect class="mem-soft" x="980" y="34" width="350" height="96" rx="12" /><text class="mem-txt mono" x="1155" y="68" >a[0][5]</text><text class="mem-note" x="1155" y="108" style="text-anchor:middle">相对 a[0][0] 的偏移</text></g><g class="mem-seq" style="--k:0"><rect class="mem-cell dim" x="110" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="205" y="235" >0</text></g><g class="mem-seq" style="--k:0"><text class="mem-addr-t" x="120" y="304" style="text-anchor:start">0x61fe00</text></g><g class="mem-seq" style="--k:1"><rect class="mem-cell dim" x="312" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="407" y="235" >1</text></g><g class="mem-seq" style="--k:1"><text class="mem-addr-t" x="322" y="304" style="text-anchor:start">0x61fe04</text></g><g class="mem-seq" style="--k:2"><rect class="mem-cell dim" x="514" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="609" y="235" >2</text></g><g class="mem-seq" style="--k:2"><text class="mem-addr-t" x="524" y="304" style="text-anchor:start">0x61fe08</text></g><g class="mem-seq" style="--k:3"><rect class="mem-cell dim" x="716" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="811" y="235" >3</text></g><g class="mem-seq" style="--k:3"><text class="mem-addr-t" x="726" y="304" style="text-anchor:start">0x61fe0c</text></g><g class="mem-seq" style="--k:4"><rect class="mem-cell dim" x="918" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="1013" y="235" >4</text></g><g class="mem-seq" style="--k:4"><text class="mem-addr-t" x="928" y="304" style="text-anchor:start">0x61fe10</text></g><g class="mem-seq" style="--k:5"><rect class="mem-cell hot" x="1120" y="196" width="190" height="78" rx="10" /><text class="mem-txt" x="1215" y="235" >5</text></g><g class="mem-seq" style="--k:5"><text class="mem-addr-t" x="1130" y="304" style="text-anchor:start">0x61fe14</text></g><text class="mem-lbl" x="700" y="348" style="text-anchor:middle">第 5 号位置就是 a[0][5]，也就是 a[1][2]</text></svg></div>
       <div class="box key" style="margin-top:8px"><span class="label">一条公式</span>a[i][j] ↔ a[0][N*i+j]；从 1 起数是第 N*i+j+1 个。</div>
@@ -671,7 +683,7 @@
   </section>
   <!-- 22 检测｜a[0][5] 与 a[0][7] 是多少？ -->
 <section class="slide">
-    <div class="s-title">检测｜a[0][5] 与 a[0][7] 是多少？</div>
+    <div class="s-title">检测：a[0][5] 与 a[0][7] 是多少？</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">若有定义 <code class="inline">int a[][5]={{3,15,6},{11,12}};</code>，求 <code class="inline">a[0][5]</code> 与 <code class="inline">a[0][7]</code> 的值。</div>
       <div class="two" style="margin-top:14px"><div><table class="tb" style="font-size:26px;margin-top:0px"><thead><tr><th style="width:36%">逻辑位置</th><th style="width:20%">值</th><th style="width:44%">偏移</th></tr></thead><tbody><tr><td>a[0][0]</td><td>3</td><td>—</td></tr><tr><td>a[0][1]</td><td>15</td><td>—</td></tr><tr><td>a[0][2]</td><td>6</td><td>—</td></tr><tr><td>a[0][3]</td><td>0</td><td>—</td></tr></tbody></table></div><div><table class="tb" style="font-size:26px;margin-top:0px"><thead><tr><th style="width:36%">逻辑位置</th><th style="width:20%">值</th><th style="width:44%">偏移</th></tr></thead><tbody><tr><td>a[0][4]</td><td>0</td><td>—</td></tr><tr><td>a[1][0]</td><td>11</td><td>a[0][5]</td></tr><tr><td>a[1][1]</td><td>12</td><td>a[0][6]</td></tr><tr><td>a[1][2]</td><td>0</td><td>a[0][7]</td></tr></tbody></table></div></div>
@@ -680,16 +692,15 @@
   </section>
   <!-- 23 探究｜双重循环到底按什么顺序走格子 -->
 <section class="slide">
-    <div class="s-title">探究｜双重循环到底按什么顺序走格子</div>
+    <div class="s-title">探究：双重循环按什么顺序遍历数组</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>地址看透了，这一步回到「怎么用」：遍历走的是同一条线，尺寸也能算出来。</div>
       <div class="mem-fig"><svg viewBox="0 0 1400 285" xmlns="http://www.w3.org/2000/svg"><text class="mem-lbl mono" x="700" y="26" style="text-anchor:middle;font-size:30px">for(i=0;i&lt;2;i++)   →   一行走完再换下一行</text><text class="mem-lbl mono" x="500" y="72" style="text-anchor:start;font-size:30px">for(j=0;j&lt;3;j++)</text><g class="mem-seq" style="--k:0"><rect class="mem-cell" x="110" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="205" y="135" >① a[0][0]</text></g><g class="mem-seq" style="--k:0"><text class="mem-addr-t" x="120" y="204" style="text-anchor:start">0x61fe00</text></g><g class="mem-seq" style="--k:1"><rect class="mem-cell" x="312" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="407" y="135" >② a[0][1]</text></g><g class="mem-seq" style="--k:1"><text class="mem-addr-t" x="322" y="204" style="text-anchor:start">0x61fe04</text></g><g class="mem-seq" style="--k:2"><rect class="mem-cell" x="514" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="609" y="135" >③ a[0][2]</text></g><g class="mem-seq" style="--k:2"><text class="mem-addr-t" x="524" y="204" style="text-anchor:start">0x61fe08</text></g><g class="mem-seq" style="--k:3"><rect class="mem-cell alt" x="716" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="811" y="135" >④ a[1][0]</text></g><g class="mem-seq" style="--k:3"><text class="mem-addr-t" x="726" y="204" style="text-anchor:start">0x61fe0c</text></g><g class="mem-seq" style="--k:4"><rect class="mem-cell alt" x="918" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="1013" y="135" >⑤ a[1][1]</text></g><g class="mem-seq" style="--k:4"><text class="mem-addr-t" x="928" y="204" style="text-anchor:start">0x61fe10</text></g><g class="mem-seq" style="--k:5"><rect class="mem-cell alt" x="1120" y="96" width="190" height="78" rx="10" /><text class="mem-txt" x="1215" y="135" >⑥ a[1][2]</text></g><g class="mem-seq" style="--k:5"><text class="mem-addr-t" x="1130" y="204" style="text-anchor:start">0x61fe14</text></g><g class="mem-flow"><line class="mem-arr" x1="301" y1="135" x2="295" y2="135"/><polygon class="mem-arrowhead" points="311,135 294,127 294,143"/></g><g class="mem-flow"><line class="mem-arr" x1="503" y1="135" x2="497" y2="135"/><polygon class="mem-arrowhead" points="513,135 496,127 496,143"/></g><g class="mem-flow"><line class="mem-arr" x1="705" y1="135" x2="699" y2="135"/><polygon class="mem-arrowhead" points="715,135 698,127 698,143"/></g><g class="mem-flow"><line class="mem-arr" x1="907" y1="135" x2="901" y2="135"/><polygon class="mem-arrowhead" points="917,135 900,127 900,143"/></g><g class="mem-flow"><line class="mem-arr" x1="1109" y1="135" x2="1103" y2="135"/><polygon class="mem-arrowhead" points="1119,135 1102,127 1102,143"/></g><text class="mem-note" x="700" y="250" style="text-anchor:middle">i 走一格 = 跳过 3 个元素；j 走一格 = 跳过 1 个元素</text></svg></div>
       <div class="box key" style="margin-top:20px"><span class="label">归一</span>a[i][j]、a[0][3*i+j]、a[0][i] 访问的是同一条线；输出时把 scanf 换成 printf，三种写法一一对应，仍要写两个下标。</div>
     </div>
   </section>
   <!-- 24 使用｜输入与输出：一条线，三种写法 -->
 <section class="slide">
-    <div class="s-title">使用｜输入与输出：一条线，三种写法</div>
+    <div class="s-title">使用：输入与输出——一条线，三种写法</div>
     <div class="s-body">
       <pre class="code" style="font-size:32px;margin-top:14px"><span class="kw">for</span>(i=0; i&lt;2; i++)
     <span class="kw">for</span>(j=0; j&lt;3; j++)
@@ -704,7 +715,7 @@
   </section>
   <!-- 25 使用｜用 sizeof 确定行数和列数 -->
 <section class="slide">
-    <div class="s-title">使用｜用 sizeof 确定行数和列数</div>
+    <div class="s-title">使用：用 sizeof 确定行数和列数</div>
     <div class="s-body">
       <table class="tb" style="font-size:27px;margin-top:14px"><thead><tr><th style="width:42%">表达式</th><th style="width:58%">含义</th></tr></thead><tbody><tr><td>sizeof(a)</td><td>二维数组 a 在内存中所占的总字节数</td></tr><tr><td>sizeof(a[0])</td><td>二维数组 a 的一行在内存中所占的字节数</td></tr><tr><td>sizeof(int) / sizeof(a[0][0])</td><td>一个整型数组元素在内存中所占的字节数</td></tr></tbody></table>
       <div class="s-sub" style="margin-top:12px">行数 = <code class="inline">sizeof(a)/sizeof(a[0])</code>　列数 = <code class="inline">sizeof(a[0])/sizeof(a[0][0])</code></div>
@@ -717,9 +728,9 @@ n=<span class="kw">sizeof</span>(a[0])/<span class="kw">sizeof</span>(a[0][0]);
   </section>
   <!-- 26 迁移｜新年倒计时：先看问题 -->
 <section class="slide">
-    <div class="s-title">迁移｜新年倒计时：先看问题</div>
+    <div class="s-kicker">5.4.5 再探新年倒计时</div>
+    <div class="s-title">迁移：新年倒计时——先看问题</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>写、存、遍历都齐了，先回到开场的成绩表，再做一个「再探新年倒计时」。</div>
       <div class="box tip" style="margin-top:12px"><span class="label">题目</span>键盘输入当前日期（yyyy-mm-dd），判断到新年元旦还有多少天。</div>
       <table class="tb" style="font-size:27px;margin-top:14px"><thead><tr><th style="width:24%"></th><th style="width:76%"></th></tr></thead><tbody><tr><td>输入格式</td><td>yyyy-mm-dd，以 - 分隔的年月日形式</td></tr><tr><td>输出格式</td><td>"到新年还有days天"</td></tr><tr><td>输入样例</td><td>2020-03-03</td></tr><tr><td>输出样例</td><td>到新年还有 304 天</td></tr></tbody></table>
       <div class="box key" style="margin-top:16px"><span class="label">思路</span>1) 使用数组存储每月天数；2) 使用循环，累加本月之后的所有月份天数。</div>
@@ -727,7 +738,7 @@ n=<span class="kw">sizeof</span>(a[0])/<span class="kw">sizeof</span>(a[0][0]);
   </section>
   <!-- 27 迁移｜用行号区分平年与闰年 -->
 <section class="slide">
-    <div class="s-title">迁移｜用行号区分平年与闰年</div>
+    <div class="s-title">迁移：用行号区分平年与闰年</div>
     <div class="s-body">
       <pre class="code" style="font-size:32px;margin-top:14px"><span class="kw">int</span> month[2][13]={{0,31,28,31,30,31,30,31,31,30,31,30,31},
                   {0,31,29,31,30,31,30,31,31,30,31,30,31}};</pre>
@@ -738,11 +749,98 @@ days-=dd;
 <span class="kw">printf</span>("到新年还有%d天\n",days);</pre>
     </div>
   </section>
+  <!-- 28 传参引子｜把输出成绩表独立成一个函数 -->
+<section class="slide">
+    <div class="s-kicker">5.4.6 在函数间传递二维数组</div>
+    <div class="s-title">传参引子：把输入、输出各自独立成函数</div>
+    <div class="s-body">
+      <div class="box tip" style="margin-top:0px;font-size:29px;line-height:1.45;padding:10px 24px"><span class="label">题目</span>【例5-14】某班 m 个（m≤30）学生 3 门课程的成绩；m 由键盘输入，输出每人 3 门成绩及总分。</div>
+      <div class="two" style="margin-top:26px;--cols:1.15fr 1.3fr;align-items:stretch">
+        <div>
+          <div style="font-size:30px;font-weight:700;color:var(--blue-700);border-left:6px solid var(--orange);padding-left:12px;margin-bottom:12px">函数声明（原型）</div>
+          <pre class="code" style="font-size:30px;line-height:2.5;padding:26px 22px"><span class="kw">void</span> inputScores(<span class="kw">int</span> s[][5], <span class="kw">int</span> m);
+<span class="kw">void</span> printTable(<span class="kw">int</span> s[][5], <span class="kw">int</span> m);</pre>
+          <div class="box tip" style="margin-top:28px;font-size:30px;line-height:1.7;padding:20px 26px"><span class="label">传参规则</span>① 实参写数组名 score：传的是首地址（不是拷贝），函数里改 s[i][j] 就是改 score[i][j]，无需 return；<br>② 形参必须写 int s[][5]：列数 5 不能省；<br>③ 行数装不下，另用 int m 传入（传值）。</div>
+        </div>
+        <div>
+          <div style="font-size:30px;font-weight:700;color:var(--blue-700);border-left:6px solid var(--orange);padding-left:12px;margin-bottom:12px">主函数：两次调用</div>
+          <pre class="code" style="font-size:32px;line-height:1.95;padding:18px 22px"><span class="kw">int</span> main(<span class="kw">void</span>){
+  <span class="kw">int</span> score[30][5], m;
+  scanf("%d", &amp;m);
+  inputScores(score, m);   // 输入并计算
+  printTable(score, m);    // 输出表格
+  <span class="kw">return</span> 0;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="slide">
+    <div class="s-title">传参实现：输入函数与输出函数</div>
+    <div class="s-body">
+      <div class="two" style="margin-top:4px;--cols:1.15fr 1fr;align-items:stretch">
+        <div>
+          <div style="font-size:27px;font-weight:700;color:var(--blue-700);border-left:6px solid var(--orange);padding-left:12px;margin-bottom:8px">输入函数：双重循环读成绩、累加总分</div>
+          <pre class="code" style="font-size:27px;line-height:1.65;padding:12px 20px"><span class="kw">void</span> inputScores(<span class="kw">int</span> s[][5], <span class="kw">int</span> m){
+  <span class="kw">int</span> i, j;
+  <span class="kw">for</span>(i=0; i&lt;m; i++){
+    scanf("%d", &amp;s[i][0]);      // 学号
+    s[i][4] = 0;
+    <span class="kw">for</span>(j=1; j&lt;4; j++){
+      scanf("%d", &amp;s[i][j]);    // 三门成绩
+      s[i][4] += s[i][j];       // 累加总分
+    }
+  }
+}</pre>
+        </div>
+        <div>
+          <div style="font-size:27px;font-weight:700;color:var(--blue-700);border-left:6px solid var(--orange);padding-left:12px;margin-bottom:8px">输出函数：按行打印成绩与总分</div>
+          <pre class="code" style="font-size:27px;line-height:1.65;padding:12px 20px"><span class="kw">void</span> printTable(<span class="kw">int</span> s[][5], <span class="kw">int</span> m){
+  <span class="kw">int</span> i, j;
+  <span class="kw">for</span>(i=0; i&lt;m; i++){
+    <span class="kw">for</span>(j=0; j&lt;4; j++)
+      printf("%d\t", s[i][j]);
+    printf("%d\n", s[i][4]);
+  }
+}</pre>
+        </div>
+      </div>
+      <div class="box tip" style="margin-top:22px;font-size:30px;line-height:1.6"><span class="label">要点</span>两个函数的形参完全相同：int s[][5], int m。它们都通过 s 直接访问 main 里的 score——因为传的是地址，函数不需要 return，数据已经写进了原数组。</div>
+    </div>
+  </section>
+  <!-- 29 传参规则｜三种等价写法，第二维不能省 -->
+<section class="slide">
+    <div class="s-title">传参规则：三种等价写法，第二维不能省</div>
+    <div class="s-body">
+      <div class="s-sub" style="margin-top:14px;font-size:34px">下面三种形参写法完全等价，编译器眼里都是「指向含 5 个 int 的数组的指针」。</div>
+      <pre class="code" style="font-size:38px;margin-top:34px;line-height:2.3;padding:26px 30px"><span class="kw">void</span> printTable(<span class="kw">int</span> s[30][5]);   // 行数可写
+<span class="kw">void</span> printTable(<span class="kw">int</span> s[][5]);      // 行数省略，最常用
+<span class="kw">void</span> printTable(<span class="kw">int</span> (*s)[5]);    // 本质：数组指针</pre>
+      <div class="box warn" style="margin-top:44px;font-size:34px;line-height:1.7;padding:26px 32px"><span class="label">为什么</span>s[i][j] 的地址要按「一行 5 个元素」跳过 i 行；不知道列数 5 就无法定位。</div>
+      <div class="box tip" style="margin-top:36px;font-size:34px;line-height:1.7;padding:26px 32px"><span class="label">调用</span>三种写法任选一种，实参都一样：printTable(score, m); 函数体内照常按 s[i][j] 使用。</div>
+    </div>
+  </section>
+  <!-- 30 传参陷阱｜函数里 sizeof 求不出行列 -->
+<section class="slide">
+    <div class="s-title">传参陷阱：函数里 sizeof 求不出行列</div>
+    <div class="s-body">
+      <div class="s-sub" style="margin-top:6px;font-size:32px">数组名作实参时退化为指针，函数里的 sizeof(s) 只剩一个指针的大小。</div>
+      <div class="two" style="margin-top:22px;--cols:1fr 1fr;align-items:stretch"><div><pre class="code" style="font-size:32px;margin-top:8px;line-height:2.0;padding:22px 26px"><span class="kw">void</span> f(<span class="kw">int</span> s[][5], <span class="kw">int</span> m){
+  <span class="kw">printf</span>("%d\n", <span class="kw">sizeof</span>(s));
+  // 8 —— 只是指针大小
+}</pre></div><div><pre class="code" style="font-size:32px;margin-top:8px;line-height:2.0;padding:22px 26px"><span class="kw">void</span> printTable(<span class="kw">int</span> s[][5], <span class="kw">int</span> m){
+  <span class="kw">for</span>(i=0; i&lt;m; i++)
+    <span class="kw">for</span>(j=0; j&lt;5; j++) ...
+}</pre></div></div>
+      <div class="box key" style="margin-top:34px;font-size:33px;line-height:1.7;padding:20px 30px"><span class="label">做法</span>把行数 m、列数 5 作为额外参数传进去；调用时 printTable(score, m)。</div>
+      <div class="box warn" style="margin-top:26px;font-size:33px;line-height:1.7;padding:20px 30px"><span class="label">对比</span>整个数组在 main 里占 30×5×4 = 600 字节；传进函数后 sizeof(s) 只有 8 字节——行列信息在传递时丢掉了，只能靠参数补回来。</div>
+    </div>
+  </section>
   <!-- 31 例题·矩阵转置｜算法与代码 -->
 <section class="slide">
-    <div class="s-title">例题·矩阵转置｜算法与代码</div>
+    <div class="s-kicker">例题</div>
+    <div class="s-title">例题1：矩阵转置——算法与代码</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>最后用一批例题收口：先看矩阵转置与最大值，再把最大值拓展到找山顶。</div>
       <div class="s-sub" style="margin-top:0px">3 行 4 列转置成 4 行 3 列：b[j][i]=a[i][j]，输出循环上界也要换成 4 行 3 列。</div>
       <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:21px;margin-top:8px"><thead><tr><th style="width:25%">a 第0列</th><th style="width:25%">第1列</th><th style="width:25%">第2列</th><th style="width:25%">第3列</th></tr></thead><tbody><tr><td>88</td><td>92</td><td>76</td><td>85</td></tr><tr><td>79</td><td>85</td><td>91</td><td>90</td></tr><tr><td>93</td><td>88</td><td>84</td><td>78</td></tr></tbody></table></div><div><table class="tb" style="font-size:21px;margin-top:8px"><thead><tr><th style="width:33%">b 第0列</th><th style="width:33%">第1列</th><th style="width:34%">第2列</th></tr></thead><tbody><tr><td>88</td><td>79</td><td>93</td></tr><tr><td>92</td><td>85</td><td>88</td></tr><tr><td>76</td><td>91</td><td>84</td></tr><tr><td>85</td><td>90</td><td>78</td></tr></tbody></table></div></div>
       <pre class="code" style="font-size:26px;margin-top:10px"><span class="kw">int</span> b[4][3],i,j;
@@ -754,9 +852,39 @@ days-=dd;
 }</pre>
     </div>
   </section>
+  <!-- 例题2 原地转置动画 -->
+<section class="slide">
+    <div class="s-title">例题2：原地转置——四阶矩阵的六次交换（动画）</div>
+    <div class="s-body">
+      <div class="box tip" style="margin-top:0px;font-size:26px;line-height:1.4;padding:6px 22px"><span class="label">题目</span>输入 n（n≤10）和一个 n 阶方阵，不开新数组，把矩阵原地转置后输出。</div>
+      <div class="s-sub" style="margin-top:10px">j&lt;i 只扫左下角，每对 (i,j) 与 (j,i) 恰好交换一次，共 6 次。</div>
+      <div class="tr-wrap">
+        <svg id="trSvg" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="tr-caption"><span id="trCap"></span><span id="trCnt" class="tr-cnt"></span></div>
+        <div class="tr-btns"><button id="trNext" class="anim-btn primary">下一步</button><button id="trReset" class="anim-btn">重置</button></div>
+      </div>
+    </div>
+  </section>
+  <!-- 例题3 原地转置代码 -->
+<section class="slide">
+    <div class="s-title">例题3：原地转置——写成转置函数</div>
+    <div class="s-body">
+      <div class="s-sub" style="margin-top:0px">读入、输出都省略——只写转置函数：j&lt;i 只扫左下角，每对只换一次，三次赋值借助 t。</div>
+      <pre class="code" style="font-size:30px;line-height:1.75;margin-top:14px;padding:16px 26px"><span class="kw">void</span> transpose(<span class="kw">int</span> a[][10], <span class="kw">int</span> n){
+  <span class="kw">int</span> i, j, t;
+  <span class="kw">for</span>(i=0; i&lt;n; i++)
+    <span class="kw">for</span>(j=0; j&lt;i; j++){
+      t = a[i][j];
+      a[i][j] = a[j][i];
+      a[j][i] = t;
+    }
+}</pre>
+      <div class="box key" style="margin-top:22px;font-size:29px;line-height:1.6;padding:16px 28px"><span class="label">调用</span>main 里 transpose(a, n); ——传数组名和 n，函数里改 a[i][j] 就是改原矩阵。<br>对比例题1：行列数不同（3 行 4 列）必须另开数组 b；方阵才能就地转置。</div>
+    </div>
+  </section>
   <!-- 32 例题·最大值及其位置｜算法与代码 -->
 <section class="slide">
-    <div class="s-title">例题·最大值及其位置｜算法与代码</div>
+    <div class="s-title">例题4：最大值及其位置——算法与代码</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">在 3 行 4 列成绩表中找最高分，输出分数与行列下标。</div>
       <pre class="code" style="font-size:28px;margin-top:10px"><span class="kw">int</span> max=a[0][0],row=0,col=0,i,j;
@@ -771,7 +899,7 @@ days-=dd;
   </section>
   <!-- 33 拓展·最大值应用｜找山顶：题目与海拔表 -->
 <section class="slide">
-    <div class="s-title">拓展·最大值应用｜找山顶：题目与海拔表</div>
+    <div class="s-title">例题5：找山顶——题目与海拔表</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">5×5 海拔表：某格比上、下、左、右四个邻居都高，就是山顶。</div>
       <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:24px;margin-top:8px"><tbody><tr><td>2</td><td>3</td><td>2</td><td>1</td><td>0</td></tr><tr><td>3</td><td>4</td><td>4</td><td>2</td><td>1</td></tr><tr><td>2</td><td>4</td><td style="background:#fdf1e4;color:#e8720c;font-weight:700">9</td><td>5</td><td>2</td></tr><tr><td>1</td><td>2</td><td>4</td><td>3</td><td>1</td></tr><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>0</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">四邻</span>只算上下左右，不含斜角；这是扫雷 8 邻域的简化版。</div>
@@ -782,7 +910,7 @@ days-=dd;
   </section>
   <!-- 34 拓展·最大值应用｜找山顶：逐格判断的算法 -->
 <section class="slide">
-    <div class="s-title">拓展·最大值应用｜找山顶：逐格判断的算法</div>
+    <div class="s-title">例题6：找山顶——逐格判断的算法</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">把十字四邻套到每一格：只要有一个邻居 ≥ 自己，就不是山顶。</div>
       <div class="mem-fig"><svg viewBox="0 0 1400 290" xmlns="http://www.w3.org/2000/svg"><rect class="mem-cell alt" x="560" y="8" width="280" height="72" rx="10" /><rect class="mem-cell alt" x="280" y="88" width="280" height="72" rx="10" /><rect class="mem-cell hot" x="560" y="88" width="280" height="72" rx="10" /><rect class="mem-cell alt" x="840" y="88" width="280" height="72" rx="10" /><rect class="mem-cell alt" x="560" y="168" width="280" height="72" rx="10" /><text class="mem-txt mono" x="700" y="44" >H[i-1][j]</text><text class="mem-txt mono" x="420" y="124" >H[i][j-1]</text><text class="mem-txt mono" x="700" y="124" >H[i][j]=9</text><text class="mem-txt mono" x="980" y="124" >H[i][j+1]</text><text class="mem-txt mono" x="700" y="204" >H[i+1][j]</text><text class="mem-lbl" x="700" y="272" style="text-anchor:middle">四个方向都更低 → 输出 9 at [2][2]</text></svg></div>
@@ -791,7 +919,7 @@ days-=dd;
   </section>
   <!-- 35 拓展·最大值应用｜找山顶：代码与输出 -->
 <section class="slide">
-    <div class="s-title">拓展·最大值应用｜找山顶：代码与输出</div>
+    <div class="s-title">例题7：找山顶——代码与输出</div>
     <div class="s-body">
       <pre class="code" style="font-size:27px;margin-top:10px"><span class="kw">int</span> di[4]={-1,1,0,0}, dj[4]={0,0,-1,1}, i,j,d,x,y,ok;
 <span class="kw">for</span>(i=0;i&lt;5;i++)
@@ -807,56 +935,10 @@ days-=dd;
       <div class="reveal-hint" style="margin-top:10px">👉 点击显示山顶</div><div class="reveal"><div class="box key" style="margin-top:0px"><span class="label">输出</span>9 at [2][2]</div></div>
     </div>
   </section>
-  <!-- 36 回到开场｜【例5-14】输出学习成绩表 -->
+    <!-- 40 例题·扫雷｜题面：每格显示周围 8 格的雷数 -->
 <section class="slide">
-    <div class="s-title">回到开场｜【例5-14】输出学习成绩表</div>
+    <div class="s-title">例题8：扫雷题面——每格显示周围 8 格的雷数</div>
     <div class="s-body">
-      <div class="s-sub" style="margin-top:0px">某班 m 个（m≤30）学生 3 门课程的成绩表；m 由键盘输入，输出每人 3 门成绩及总分。</div>
-      <div class="two" style="margin-top:12px"><div><table class="tb" style="font-size:25px;margin-top:0px"><thead><tr><th>学号</th><th>C 语言</th><th>高数</th><th>英语</th><th>总分</th></tr></thead><tbody><tr><td>1</td><td>81</td><td>78</td><td>77</td><td>236</td></tr><tr><td>2</td><td>88</td><td>85</td><td>67</td><td>240</td></tr><tr><td>3</td><td>73</td><td>75</td><td>85</td><td>233</td></tr><tr><td>4</td><td>56</td><td>66</td><td>71</td><td>193</td></tr><tr><td>5</td><td>59</td><td>60</td><td>42</td><td>161</td></tr></tbody></table></div><div><table class="tb" style="font-size:25px;margin-top:0px"><thead><tr><th>学号</th><th>C 语言</th><th>高数</th><th>英语</th><th>总分</th></tr></thead><tbody><tr><td>6</td><td>85</td><td>82</td><td>79</td><td>246</td></tr><tr><td>7</td><td>80</td><td>92</td><td>94</td><td>266</td></tr><tr><td>8</td><td>91</td><td>43</td><td>98</td><td>232</td></tr><tr><td>9</td><td>71</td><td>52</td><td>33</td><td>156</td></tr><tr><td>10</td><td>78</td><td>94</td><td>90</td><td>262</td></tr></tbody></table></div></div>
-    </div>
-  </section>
-  <!-- 37 例5-14｜这张表需要几列 -->
-<section class="slide">
-    <div class="s-title">例5-14｜这张表需要几列</div>
-    <div class="s-body">
-      <table class="tb" style="font-size:27px;margin-top:14px"><thead><tr><th style="width:24%">位置</th><th style="width:76%">含义</th></tr></thead><tbody><tr><td>行数</td><td>m，m ≤ 30</td></tr><tr><td>第 0 列</td><td>学号，值为行号 + 1</td></tr><tr><td>第 1~3 列</td><td>单科成绩，由键盘输入</td></tr><tr><td>第 4 列</td><td>总分 = score[i][1]+score[i][2]+score[i][3]</td></tr></tbody></table>
-      <div class="box key" style="margin-top:16px"><span class="label">定义</span>可定义数组 <code class="inline">int score[30][5];</code>（1+3+1 列）；也可 <code class="inline">scanf("%d",&amp;m); int score[m][5];</code></div>
-    </div>
-  </section>
-  <!-- 38 例5-14｜录入与计算 -->
-<section class="slide">
-    <div class="s-title">例5-14｜录入与计算</div>
-    <div class="s-body">
-      <pre class="code" style="font-size:32px;margin-top:14px"><span class="kw">for</span> (i=0; i&lt;m; i++){
-    score[i][0]=i+1;        // 第 0 列是学号，从 1 到 m
-    score[i][n+1]=0;        // 总分列清零
-    <span class="kw">for</span>(j=1; j&lt;=n; j++){
-        <span class="kw">scanf</span>("%d", &amp;score[i][j]);   // 输入单科成绩
-        score[i][n+1]+=score[i][j];  // 录入一个，累加一个
-    }
-}</pre>
-      <div class="box key" style="margin-top:16px"><span class="label">看点</span>步骤 4 放进步骤 3 的循环里，每录一门课就累加一次；循环之前必须把当前总分置空。</div>
-    </div>
-  </section>
-  <!-- 39 例5-14｜输出成绩表 -->
-<section class="slide">
-    <div class="s-title">例5-14｜输出成绩表</div>
-    <div class="s-body">
-      <pre class="code" style="font-size:32px;margin-top:14px"><span class="kw">printf</span>("学号\tC语言\t高数\t英语\t总分\n");
-<span class="kw">for</span>(i=0; i&lt;m; i++) {
-    <span class="kw">printf</span>("%d\t", score[i][0]);       // 输出学号
-    <span class="kw">for</span>(j=1; j&lt;=n; j++)
-        <span class="kw">printf</span>("%d\t", score[i][j]);   // 输出单科成绩
-    <span class="kw">printf</span>("%d\n", score[i][n+1]);     // 输出总分
-}</pre>
-      <div class="box key" style="margin-top:16px"><span class="label">说明</span>\t 制表符用于对齐；第 0 列学号、第 1~n 列成绩、第 n+1 列总分，与录入时一致。</div>
-    </div>
-  </section>
-  <!-- 40 例题·扫雷｜题面：每格显示周围 8 格的雷数 -->
-<section class="slide">
-    <div class="s-title">例题·扫雷｜题面：每格显示周围 8 格的雷数</div>
-    <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>两个基础例题之后，进入四步讲解的例题：扫雷计数、影院选座，各按题面→说明→流程图→代码走。</div>
       <div class="s-sub" style="margin-top:0px">6×6 雷区，1 表示有雷、0 表示空地；每格打印周围 8 格的雷数，雷格直接打 *。</div>
       <table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:16%">0 列</th><th style="width:16%">1 列</th><th style="width:16%">2 列</th><th style="width:16%">3 列</th><th style="width:16%">4 列</th><th style="width:20%">5 列</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
       <div class="box tip" style="margin-top:8px;font-size:26px"><span class="label">先手算</span>g[3][2] 周围有几颗雷？先数出来，再和运行的结果对照。</div>
@@ -864,7 +946,7 @@ days-=dd;
   </section>
   <!-- 41 例题·扫雷｜题目说明：8 邻域、边界与输出 -->
 <section class="slide">
-    <div class="s-title">例题·扫雷｜题目说明：8 邻域、边界与输出</div>
+    <div class="s-title">例题9：扫雷题目说明——8 邻域、边界与输出</div>
     <div class="s-body">
       <div class="two" style="margin-top:10px"><div><div class="box tip" style="margin-top:0px"><span class="label">8 邻域</span>以 (r,c) 为中心的 3×3 去掉自己：di、dj 各取 −1、0、1。</div>
 <div class="box warn" style="margin-top:0px"><span class="label">边界格</span>第 0/5 行、列的邻居不满 8 个，先判 0≤x<6、0≤y<6。</div></div><div><div class="box key" style="margin-top:0px"><span class="label">输出格式</span>每格占 3 字符：雷格打 " *"，其余用 %3d。</div>
@@ -874,7 +956,7 @@ days-=dd;
   </section>
   <!-- 42 例题·扫雷｜流程图：逐格调用与 8 邻域统计 -->
 <section class="slide">
-    <div class="s-title">例题·扫雷｜流程图：逐格调用与 8 邻域统计</div>
+    <div class="s-title">例题10：扫雷流程图——逐格调用与 8 邻域统计</div>
     <div class="s-body">
       <div class="flow"><svg viewBox="0 0 560 620" style="max-width:540px"><rect class="fc-term" x="215" y="8" width="130" height="40" rx="16"/><text class="fc-term-t" font-size="25" text-anchor="middle" x="280" y="35">开始</text><path class="fc-line" d="M280,48 L280,64" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="190" y="64" width="180" height="46" rx="5"/><text class="fc-proc-t" font-size="25" text-anchor="middle" x="280" y="94">s=0; d=0</text><path class="fc-line" d="M280,110 L280,126" marker-end="url(#fcArrow)"/><polygon class="fc-dec" points="280,126 430,166 280,206 130,166"/><text class="fc-dec-t" font-size="25" text-anchor="middle" x="280" y="175">d &lt; 9</text><text class="fc-yes" font-size="23" text-anchor="start" x="294" y="212" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">非0</text><path class="fc-line" d="M280,206 L280,232" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="150" y="232" width="260" height="46" rx="5"/><text class="fc-proc-t" font-size="23" text-anchor="middle" x="280" y="262">x=i+d/3-1; y=d%3-1</text><path class="fc-line" d="M280,278 L280,294" marker-end="url(#fcArrow)"/><polygon class="fc-dec" points="280,294 430,334 280,374 130,334"/><text class="fc-dec-t" font-size="25" text-anchor="middle" x="280" y="343">越界或 d==4?</text><text class="fc-yes" font-size="23" text-anchor="start" x="294" y="380" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">非0</text><text class="fc-no" font-size="23" text-anchor="start" x="436" y="326" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">0</text><path class="fc-line" d="M280,374 L280,400" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="150" y="400" width="120" height="46" rx="5"/><text class="fc-proc-t" font-size="24" text-anchor="middle" x="210" y="430">跳过</text><path class="fc-line" d="M430,334 L505,334 L505,400" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="340" y="400" width="180" height="46" rx="5"/><text class="fc-proc-t" font-size="24" text-anchor="middle" x="430" y="430">s+=g[x][y]</text><path class="fc-line" d="M210,446 L210,470" marker-end="url(#fcArrow)"/><path class="fc-line" d="M430,446 L430,470" marker-end="url(#fcArrow)"/><line class="fc-line" x1="210" y1="470" x2="430" y2="470"/><path class="fc-line" d="M280,470 L280,486" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="190" y="486" width="180" height="46" rx="5"/><text class="fc-proc-t" font-size="25" text-anchor="middle" x="280" y="516">d++</text><path class="fc-line" d="M190,509 L70,509 L70,166 L130,166" marker-end="url(#fcArrow)"/><text class="fc-no" font-size="23" text-anchor="start" x="436" y="158" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">0</text><path class="fc-line" d="M430,166 L505,166 L505,566 L350,566" marker-end="url(#fcArrow)"/><rect class="fc-term" x="215" y="566" width="135" height="40" rx="16"/><text class="fc-term-t" font-size="25" text-anchor="middle" x="282" y="593">返回 s</text></svg></div>
       <div class="box key" style="margin-top:8px;font-size:25px"><span class="label">读图</span>外层 i、j 走 6×6 每格；这里画的是 mines 内部：d 从 0 到 8 扫 3×3，越界或自己就跳过。</div>
@@ -882,7 +964,7 @@ days-=dd;
   </section>
   <!-- 43 例题·扫雷｜代码与输出 -->
 <section class="slide">
-    <div class="s-title">例题·扫雷｜代码与输出</div>
+    <div class="s-title">例题11：扫雷——代码与输出</div>
     <div class="s-body">
       <pre class="code" style="font-size:25px;margin-top:8px"><span class="kw">int</span> mines(<span class="kw">int</span> g[][6], <span class="kw">int</span> r, <span class="kw">int</span> c){
   <span class="kw">int</span> s=0,di,dj,x,y;
@@ -899,7 +981,7 @@ days-=dd;
   </section>
   <!-- 44 例题·影院选座｜题面：找每行第一处连续两个空座 -->
 <section class="slide">
-    <div class="s-title">例题·影院选座｜题面：找每行第一处连续两个空座</div>
+    <div class="s-title">例题12：影院选座题面——找每行第一处连续两个空座</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">5 行 8 列座位，0 空、1 占；两人想坐一起，找每行第一处连续两个空座，跨行不算。</div>
       <table class="tb" style="font-size:21px;margin-top:8px"><thead><tr><th style="width:12%">0</th><th style="width:12%">1</th><th style="width:12%">2</th><th style="width:12%">3</th><th style="width:12%">4</th><th style="width:12%">5</th><th style="width:12%">6</th><th style="width:16%">7</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr></tbody></table>
@@ -908,7 +990,7 @@ days-=dd;
   </section>
   <!-- 45 例题·影院选座｜题目说明：按行走与连续计数 -->
 <section class="slide">
-    <div class="s-title">例题·影院选座｜题目说明：按行走与连续计数</div>
+    <div class="s-title">例题13：影院选座题目说明——按行走与连续计数</div>
     <div class="s-body">
       <div class="two" style="margin-top:10px"><div><div class="box tip" style="margin-top:0px"><span class="label">按行走</span>外层 i 是行、内层 j 是列；谁在外层决定沿哪个方向扫。</div>
 <div class="box warn" style="margin-top:0px"><span class="label">连续计数</span>遇空座 cnt++，遇占用 cnt=0；cnt==2 就是找到。</div></div><div><div class="box key" style="margin-top:0px"><span class="label">每行清零</span>cnt=0 写在 i 循环体内、j 循环之前，不能跨行累计。</div>
@@ -918,7 +1000,7 @@ days-=dd;
   </section>
   <!-- 46 例题·影院选座｜流程图：外层按行、内层扫列 -->
 <section class="slide">
-    <div class="s-title">例题·影院选座｜流程图：外层按行、内层扫列</div>
+    <div class="s-title">例题14：影院选座流程图——外层按行、内层扫列</div>
     <div class="s-body">
       <div class="flow"><svg viewBox="0 0 560 860" style="max-width:450px"><rect class="fc-term" x="215" y="8" width="130" height="40" rx="16"/><text class="fc-term-t" font-size="25" text-anchor="middle" x="280" y="35">开始</text><path class="fc-line" d="M280,48 L280,64" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="200" y="64" width="160" height="46" rx="5"/><text class="fc-proc-t" font-size="25" text-anchor="middle" x="280" y="94">i=0</text><path class="fc-line" d="M280,110 L280,126" marker-end="url(#fcArrow)"/><polygon class="fc-dec" points="280,126 430,166 280,206 130,166"/><text class="fc-dec-t" font-size="25" text-anchor="middle" x="280" y="175">i &lt; 5</text><text class="fc-yes" font-size="23" text-anchor="start" x="294" y="212" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">非0</text><path class="fc-line" d="M280,206 L280,232" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="190" y="232" width="180" height="46" rx="5"/><text class="fc-proc-t" font-size="25" text-anchor="middle" x="280" y="262">j=0; cnt=0</text><path class="fc-line" d="M280,278 L280,294" marker-end="url(#fcArrow)"/><polygon class="fc-dec" points="280,294 430,334 280,374 130,334"/><text class="fc-dec-t" font-size="25" text-anchor="middle" x="280" y="343">j &lt; 8</text><text class="fc-yes" font-size="23" text-anchor="start" x="294" y="380" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">非0</text><path class="fc-line" d="M280,374 L280,400" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="150" y="400" width="260" height="46" rx="5"/><text class="fc-proc-t" font-size="23" text-anchor="middle" x="280" y="430">空则 cnt++，否则 cnt=0</text><path class="fc-line" d="M280,446 L280,462" marker-end="url(#fcArrow)"/><polygon class="fc-dec" points="280,462 430,502 280,542 130,502"/><text class="fc-dec-t" font-size="25" text-anchor="middle" x="280" y="511">cnt == 2</text><text class="fc-yes" font-size="23" text-anchor="start" x="294" y="538" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">非0</text><path class="fc-line" d="M280,542 L280,568" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="140" y="568" width="280" height="46" rx="5"/><text class="fc-proc-t" font-size="23" text-anchor="middle" x="280" y="598">打印 [i][j-1] 与 [i][j]，break</text><text class="fc-no" font-size="23" text-anchor="start" x="436" y="494" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">0</text><path class="fc-line" d="M430,502 L505,502 L505,650" marker-end="url(#fcArrow)"/><path class="fc-line" d="M280,614 L280,650" marker-end="url(#fcArrow)"/><rect class="fc-proc" x="190" y="650" width="180" height="46" rx="5"/><text class="fc-proc-t" font-size="25" text-anchor="middle" x="280" y="680">j++</text><path class="fc-line" d="M190,673 L70,673 L70,334 L130,334" marker-end="url(#fcArrow)"/><text class="fc-no" font-size="23" text-anchor="start" x="436" y="326" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">0</text><path class="fc-line" d="M430,334 L545,334 L545,745 L35,745 L35,166 L130,166" marker-end="url(#fcArrow)"/><text class="fc-no" font-size="21" text-anchor="start" x="98" y="722" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">一行扫完 / break → i++</text><text class="fc-no" font-size="23" text-anchor="start" x="436" y="158" style="paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round">0</text><path class="fc-line" d="M430,166 L520,166 L520,800 L350,800" marker-end="url(#fcArrow)"/><rect class="fc-term" x="215" y="800" width="135" height="40" rx="16"/><text class="fc-term-t" font-size="25" text-anchor="middle" x="282" y="827">结束</text></svg></div>
       <div class="box key" style="margin-top:8px;font-size:25px"><span class="label">读图</span>内层 j 扫完一行转 i++；cnt==2 找到即打印并 break，也转下一行。特别注意第 5 行（i=4）是否输出。</div>
@@ -926,7 +1008,7 @@ days-=dd;
   </section>
   <!-- 47 例题·影院选座｜代码与输出 -->
 <section class="slide">
-    <div class="s-title">例题·影院选座｜代码与输出</div>
+    <div class="s-title">例题15：影院选座——代码与输出</div>
     <div class="s-body">
       <pre class="code" style="font-size:26px;margin-top:8px"><span class="kw">for</span>(i=0;i&lt;5;i++){
   cnt=0;
@@ -944,9 +1026,8 @@ days-=dd;
   </section>
   <!-- 48 习题·打印月历｜题面与解析（先自己想） -->
 <section class="slide">
-    <div class="s-title">习题·打印月历｜题面与解析（先自己想）</div>
+    <div class="s-title">例题16：习题 打印月历——题面与解析（先自己想）</div>
     <div class="s-body">
-      <div class="box key" style="margin-top:0px"><span class="label">承上</span>讲透的例题之后，是留给你的习题：每题一页题面与解析，先自己想，再点开。</div>
       <div class="s-sub" style="margin-top:0px">把某月 1–30 号排成 5 行 7 列；1 号是周四，空格留白。先自己写，再看解析。</div>
       <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:21px;margin-top:8px"><thead><tr><th style="width:14%">日</th><th style="width:14%">一</th><th style="width:14%">二</th><th style="width:14%">三</th><th style="width:15%">四</th><th style="width:14%">五</th><th style="width:15%">六</th></tr></thead><tbody><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr><tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr><tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>·</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>第 k 天（从 0 起）排在第 lead+k 位，lead=4。</div>
 <div class="box warn" style="margin-top:0px"><span class="label">任务</span>用 cal[5][7] 填表再打印，0 打 3 个空格。</div></div></div>
@@ -955,7 +1036,7 @@ days-=dd;
   </section>
   <!-- 49 习题·字符画变换｜题面与解析（先自己想） -->
 <section class="slide">
-    <div class="s-title">习题·字符画变换｜题面与解析（先自己想）</div>
+    <div class="s-title">例题17：习题 字符画变换——题面与解析（先自己想）</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">把 6×6 灰度图（字母 F）按阈值打成字符，再做负片与左右镜像。</div>
       <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:16%">0</th><th style="width:16%">1</th><th style="width:16%">2</th><th style="width:16%">3</th><th style="width:16%">4</th><th style="width:20%">5</th></tr></thead><tbody><tr><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>9</td><td>9</td><td>9</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>0 全白、9 全黑；本题只用 0 和 9，画的是字母 F。</div>
@@ -965,7 +1046,7 @@ days-=dd;
   </section>
   <!-- 50 习题·生命游戏一代｜题面与解析（先自己想） -->
 <section class="slide">
-    <div class="s-title">习题·生命游戏一代｜题面与解析（先自己想）</div>
+    <div class="s-title">例题18：习题 生命游戏一代——题面与解析（先自己想）</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">康威生命游戏：每个格子的死活只看周围 8 个邻居中活细胞数 c。</div>
       <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:16%">0</th><th style="width:16%">1</th><th style="width:16%">2</th><th style="width:16%">3</th><th style="width:16%">4</th><th style="width:20%">5</th></tr></thead><tbody><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>#</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>#</td><td>·</td><td>·</td><td>·</td></tr><tr><td>#</td><td>#</td><td>#</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>1 活（#）、0 死（.）；右图是初代滑翔机。</div>
@@ -975,7 +1056,7 @@ days-=dd;
   </section>
   <!-- 51 习题·螺旋填数｜题面与解析（先自己想） -->
 <section class="slide">
-    <div class="s-title">习题·螺旋填数｜题面与解析（先自己想）</div>
+    <div class="s-title">例题19：习题 螺旋填数——题面与解析（先自己想）</div>
     <div class="s-body">
       <div class="s-sub" style="margin-top:0px">把 1–16 顺时针螺旋填进 4×4 数组，外圈填完往里缩一圈。</div>
       <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:25%">0</th><th style="width:25%">1</th><th style="width:25%">2</th><th style="width:25%">3</th></tr></thead><tbody><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>从左上角沿上边向右 → 右边向下 → 下边向左 → 左边向上。</div>
@@ -985,7 +1066,7 @@ days-=dd;
   </section>
   <!-- 52 实战｜在线编译运行与单步演示 -->
 <section class="slide">
-    <div class="s-title">实战｜在线编译运行与单步演示</div>
+    <div class="s-title">例题20：实战——在线编译运行与单步演示</div>
     <div class="s-body">
       <div class="box tip" style="margin-top:0px;font-size:26px"><span class="label">说明</span>左侧代码可改；点「在线运行」调用公网 gcc 真编译。断网时仍能点下方「单步演示」看预设的变量变化。</div>
       <div class="two" style="margin-top:10px"><div><div class="box" style="margin-top:0px"><span class="label">C 代码（可编辑）</span><textarea id="cCode" spellcheck="false" style="width:100%;height:312px;box-sizing:border-box;font:20px/1.45 Consolas,monospace;padding:10px;border:2px solid var(--blue);border-radius:8px;background:#fff;color:#1f2d3d;resize:none">#include <stdio.h>
@@ -1342,97 +1423,104 @@ function texScan(root){
     {
       title: '开场',
       items: [
-        { i: 0, t: '1　封面' },
-        { i: 1, t: '2　六步弄清二维数组' }
+        { i: 0, t: '封面' },
+        { i: 1, t: '开篇：六步弄清二维数组' }
       ]
     },
     {
       title: '5.4.1 问题：一维不够用',
       items: [
-        { i: 2, t: '1　问题 30 个学生 3 门课，成绩怎么存？' },
-        { i: 3, t: '2　一维数组能存，但找起来别扭' },
-        { i: 4, t: '3　解决方案 使用二维数组：行是学生、列是课程' }
+        { i: 2, t: '问题：30 个学生 3 门课，成绩怎么存？' },
+        { i: 3, t: '一维数组能存，但找起来别扭' },
+        { i: 4, t: '解决方案：使用二维数组——行是学生、列是课程' }
       ]
     },
     {
       title: '5.4.2 二维数组的形与本质',
       items: [
-        { i: 5, t: '1　行列矩阵 定义式亮相：int a[2][3]' },
-        { i: 6, t: '2　本质 二维数组是以一维数组为元素的数组' },
-        { i: 7, t: '3　冲突 表格是 2 行 3 列，内存里真有「行」吗' },
-        { i: 8, t: '4　动手 点一下，把数据按行序填进内存' }
+        { i: 5, t: '行列矩阵——定义式亮相 int a[2][3]' },
+        { i: 6, t: '本质：二维数组是以一维数组为元素的数组' },
+        { i: 7, t: '冲突：表格是 2 行 3 列，内存里真有「行」吗？' },
+        { i: 8, t: '动手：点一下，把数据按行序填进内存' },
+        { i: 9, t: '探究：两个下标分别代表什么？' },
+        { i: 10, t: '难点：a、a[0]、a[0][0] 到底差在哪' },
+        { i: 11, t: '验证：【例5-13】地址值相同，类型不同' }
       ]
     },
     {
       title: '5.4.3 二维数组的语法规则',
       items: [
-        { i: 9, t: '1　探究 两个下标分别代表什么？' },
-        { i: 10, t: '2　难点 a、a[0]、a[0][0] 到底差在哪' },
-        { i: 11, t: '3　验证 【例5-13】地址值相同，类型不同' },
-        { i: 12, t: '4　规则 初始化的四种写法与结果' },
-        { i: 13, t: '5　先猜 只给 4 个数，剩下两格会是什么？' },
-        { i: 14, t: '6　规则 为什么可以省略第一维' },
-        { i: 15, t: '7　规则 为什么第二维不能省' },
-        { i: 16, t: '8　检测 用数组初始化矩阵 d' },
-        { i: 17, t: '9　检测 矩阵 e：前导 0 不能省' },
-        { i: 18, t: '10　检测 哪个初始化语句是对的' }
+,
+        { i: 12, t: '规则：初始化的四种写法与结果' },
+        { i: 13, t: '先猜：只给 4 个数，剩下两格会是什么？' },
+        { i: 14, t: '规则：为什么可以省略第一维' },
+        { i: 15, t: '规则：为什么第二维不能省' },
+        { i: 16, t: '检测：用数组初始化矩阵 d' },
+        { i: 17, t: '检测：矩阵 e——前导 0 不能省' },
+        { i: 18, t: '检测：哪个初始化语句是对的' }
       ]
     },
     {
       title: '5.4.4 遍历二维数组',
       items: [
-        { i: 19, t: '1　a[1][2] 在哪？' },
-        { i: 20, t: '2　验证 【例5-13】把地址打印出来' },
-        { i: 21, t: '3　打通 a[i][j] 与一维下标的换算' },
-        { i: 22, t: '4　检测 a[0][5] 与 a[0][7] 是多少' },
-        { i: 23, t: '5　探究 双重循环到底按什么顺序走格子' },
-        { i: 24, t: '6　使用 输入与输出：一条线，三种写法' },
-        { i: 25, t: '7　使用 用 sizeof 确定行数和列数' }
+        { i: 19, t: 'a[1][2] 在哪？' },
+        { i: 20, t: '验证：【例5-13】把地址打印出来' },
+        { i: 21, t: '打通：a[i][j] 为什么等于 a[0][N*i+j]' },
+        { i: 22, t: '检测：a[0][5] 与 a[0][7] 是多少？' },
+        { i: 23, t: '探究：双重循环按什么顺序遍历数组' },
+        { i: 24, t: '使用：输入与输出——一条线，三种写法' },
+        { i: 25, t: '使用：用 sizeof 确定行数和列数' }
       ]
     },
     {
       title: '5.4.5 再探新年倒计时',
       items: [
-        { i: 26, t: '1　迁移 新年倒计时：先看问题' },
-        { i: 27, t: '2　迁移 用行号区分平年与闰年' }
+        { i: 26, t: '迁移：新年倒计时——先看问题' },
+        { i: 27, t: '迁移：用行号区分平年与闰年' }
+      ]
+    },
+    {
+      title: '5.4.6 在函数间传递二维数组',
+      items: [
+        { i: 28, t: '传参引子：把输入、输出各自独立成函数' },
+        { i: 29, t: '传参实现：输入函数与输出函数' },
+        { i: 30, t: '传参规则：三种等价写法，第二维不能省' },
+        { i: 31, t: '传参陷阱：函数里 sizeof 求不出行列' }
       ]
     },
     {
       title: '例题',
       items: [
-        { i: 28, t: '1　例题·矩阵转置 算法与代码' },
-        { i: 29, t: '2　例题·最大值及其位置 算法与代码' },
-        { i: 30, t: '3　拓展·最大值应用 找山顶：题目与海拔表' },
-        { i: 31, t: '4　拓展·最大值应用 找山顶：逐格判断的算法' },
-        { i: 32, t: '5　拓展·最大值应用 找山顶：代码与输出' },
-        { i: 33, t: '6　回到开场 【例5-14】输出学习成绩表' },
-        { i: 34, t: '7　例5-14 这张表需要几列' },
-        { i: 35, t: '8　例5-14 录入与计算' },
-        { i: 36, t: '9　例5-14 输出成绩表' },
-        { i: 37, t: '10　例题·扫雷 题面：每格显示周围 8 格的雷数' },
-        { i: 38, t: '11　例题·扫雷 题目说明：8 邻域、边界与输出' },
-        { i: 39, t: '12　例题·扫雷 流程图：逐格调用与 8 邻域统计' },
-        { i: 40, t: '13　例题·扫雷 代码与输出' },
-        { i: 41, t: '14　例题·影院选座 题面：找每行第一处连续两个空座' },
-        { i: 42, t: '15　例题·影院选座 题目说明：按行走与连续计数' },
-        { i: 43, t: '16　例题·影院选座 流程图：外层按行、内层扫列' },
-        { i: 44, t: '17　例题·影院选座 代码与输出' },
-        { i: 45, t: '18　习题·打印月历 题面与解析（先自己想）' },
-        { i: 46, t: '19　习题·字符画变换 题面与解析（先自己想）' },
-        { i: 47, t: '20　习题·生命游戏一代 题面与解析（先自己想）' },
-        { i: 48, t: '21　习题·螺旋填数 题面与解析（先自己想）' },
-        { i: 49, t: '22　实战 在线编译运行与单步演示' }
+        { i: 32, t: '例题1：矩阵转置——算法与代码' },
+        { i: 33, t: '例题2：原地转置——四阶矩阵的六次交换（动画）' },
+        { i: 34, t: '例题3：原地转置——写成转置函数' },
+        { i: 35, t: '例题4：最大值及其位置——算法与代码' },
+        { i: 36, t: '例题5：找山顶——题目与海拔表' },
+        { i: 37, t: '例题6：找山顶——逐格判断的算法' },
+        { i: 38, t: '例题7：找山顶——代码与输出' },
+        { i: 39, t: '例题8：扫雷题面——每格显示周围 8 格的雷数' },
+        { i: 40, t: '例题9：扫雷题目说明——8 邻域、边界与输出' },
+        { i: 41, t: '例题10：扫雷流程图——逐格调用与 8 邻域统计' },
+        { i: 42, t: '例题11：扫雷——代码与输出' },
+        { i: 43, t: '例题12：影院选座题面——找每行第一处连续两个空座' },
+        { i: 44, t: '例题13：影院选座题目说明——按行走与连续计数' },
+        { i: 45, t: '例题14：影院选座流程图——外层按行、内层扫列' },
+        { i: 46, t: '例题15：影院选座——代码与输出' },
+        { i: 47, t: '例题16：习题 打印月历——题面与解析（先自己想）' },
+        { i: 48, t: '例题17：习题 字符画变换——题面与解析（先自己想）' },
+        { i: 49, t: '例题18：习题 生命游戏一代——题面与解析（先自己想）' },
+        { i: 50, t: '例题19：习题 螺旋填数——题面与解析（先自己想）' },
+        { i: 51, t: '例题20：实战——在线编译运行与单步演示' }
       ]
     },
     {
       title: '收尾',
       items: [
-        { i: 50, t: '结束页' }
+        { i: 52, t: '结束页' }
       ]
     }
-  ];
-
-  tocGroups.forEach(function(group){
+    ];
+    tocGroups.forEach(function(group){
     var g = document.createElement('div');
     g.className = 'toc-group';
     var h = document.createElement('div');
@@ -1710,6 +1798,7 @@ function texScan(root){
     if (e.target.closest('a')) return;
     if (e.target.closest('#copyTip')) return;
     if (e.target.closest('.code, .out, pre, table, .reveal, .coll')) return;
+    if (e.target.closest('.tr-wrap')) return;
     if (selText()) { hideHint(); return; }             // ① 当前有选中文字：只算选中，不翻页
     if (press.hadSel) { press.hadSel = false; return; } // ② 按下前有选中：这一下只取消选中，不翻页
     if (press.moved) return;                           // ③ 拖动过（拖选）：不翻页
@@ -2044,6 +2133,64 @@ function texScan(root){
   window.__loupe={enter:enter,exit:exit,setZ:setZ,setL:setL,getZ:function(){return Z;},getL:function(){return L;},isOn:function(){return on;},isLock:function(){return lock;}};
 })();
 
-  </script>
+  
+  /* ===== 例题2 原地转置动画 ===== */
+  (function(){
+    var svg = document.getElementById('trSvg');
+    if(!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var steps = [[1,0],[2,0],[2,1],[3,0],[3,1],[3,2]];
+    var v = [], i, j;
+    for(i=0;i<4;i++){ v.push([4*i+1,4*i+2,4*i+3,4*i+4]); }
+    var cellEls = [];
+    var x0=48, y0=18, W=150, H=92, GX=16, GY=14;
+    for(i=0;i<4;i++) for(j=0;j<4;j++){
+      var g = document.createElementNS(NS,'g');
+      var r = document.createElementNS(NS,'rect');
+      r.setAttribute('x', x0+j*(W+GX)); r.setAttribute('y', y0+i*(H+GY));
+      r.setAttribute('width', W); r.setAttribute('height', H);
+      r.setAttribute('rx', 14); r.setAttribute('class', 'tr-cell');
+      var t = document.createElementNS(NS,'text');
+      t.setAttribute('x', x0+j*(W+GX)+W/2); t.setAttribute('y', y0+i*(H+GY)+H/2+13);
+      t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'tr-num');
+      t.textContent = v[i][j];
+      g.appendChild(r); g.appendChild(t); svg.appendChild(g);
+      cellEls.push({r:r, t:t});
+    }
+    var cap = document.getElementById('trCap'), cnt = document.getElementById('trCnt');
+    var k = 0;
+    function render(){
+      var q, i2, j2;
+      for(q=0;q<16;q++) cellEls[q].r.setAttribute('class', 'tr-cell');
+      if(k < steps.length){
+        i2 = steps[k][0]; j2 = steps[k][1];
+        cellEls[i2*4+j2].r.setAttribute('class','tr-cell hot');
+        cellEls[j2*4+i2].r.setAttribute('class','tr-cell hot');
+        cap.textContent = 'i=' + i2 + ', j=' + j2 + '：交换 a[' + i2 + '][' + j2 + ']=' + v[i2][j2] + ' 与 a[' + j2 + '][' + i2 + ']=' + v[j2][i2] + '。';
+        cnt.textContent = (k+1) + ' / ' + steps.length;
+      } else {
+        cap.textContent = '六次交换完成：主对角线不动，其余沿对称轴互换，a 就成了转置矩阵。';
+        cnt.textContent = '6 / 6';
+      }
+    }
+    document.getElementById('trNext').addEventListener('click', function(){
+      if(k >= steps.length) return;
+      var i2 = steps[k][0], j2 = steps[k][1], tmp = v[i2][j2];
+      v[i2][j2] = v[j2][i2]; v[j2][i2] = tmp;
+      cellEls[i2*4+j2].t.textContent = v[i2][j2];
+      cellEls[j2*4+i2].t.textContent = v[j2][i2];
+      k++; render();
+    });
+    document.getElementById('trReset').addEventListener('click', function(){
+      var i2, j2;
+      for(i2=0;i2<4;i2++) for(j2=0;j2<4;j2++){
+        v[i2][j2] = 4*i2+j2+1;
+        cellEls[i2*4+j2].t.textContent = v[i2][j2];
+      }
+      k = 0; render();
+    });
+    render();
+  })();
+</script>
   </body>
 </html>
