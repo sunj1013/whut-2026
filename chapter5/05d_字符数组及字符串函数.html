@@ -437,6 +437,27 @@
   .quiz-n{font-size:26px;font-weight:800;color:#fff;background:var(--blue-700);border-radius:50%;width:40px;height:40px;line-height:40px;text-align:center;flex:0 0 40px;}
   /* 顺序徽标：红色圆点白字，标在三块内容上方（2026-12-09 定） */
   .seq-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;font-weight:800;line-height:1;vertical-align:middle;margin-left:16px;box-shadow:0 3px 8px rgba(200,50,50,.18);}
+
+  /* 行内序号徽标按点击顺序出现：复用 .reveal.step 引擎，只淡入不折叠、不改变行内占位 */
+  .seq-badge.reveal{display:inline-flex;max-height:none!important;overflow:visible!important;margin:0!important;opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .3s ease;}
+  .seq-badge.reveal.shown{opacity:1;transform:scale(1);}
+
+  /* 整块分步出现：保留占位、不折叠、不跳动（2026-12-09 晚 定） */
+  .fade-step.reveal,.fade-step.reveal.shown{max-height:none!important;overflow:visible!important;
+    margin-top:0!important;opacity:0;transform:translateY(8px);
+    transition:opacity .42s ease,transform .42s ease;}
+  .fade-step.reveal.shown{opacity:1;transform:none;}
+  /* 恢复各块原本的上间距（.reveal 的 margin-top:0 会清掉） */
+  .box.key.fade-step.reveal{margin-top:18px!important;}
+  .box.red.fade-step.reveal{margin-top:12px!important;}
+  .fg-case.fade-step.reveal{margin-top:0!important;}
+  .two > .fade-step.reveal{margin-top:0!important;}
+
+  /* P20 案例序号徽标：相对 fg-in 定位，露出在框内左侧 */
+  .fg-case .fg-in{position:relative;}
+  .fg-case .fg-in .seq-badge{left:-44px!important;top:50%;transform:translateY(-50%) scale(.4);}
+  .fg-case .fg-in .seq-badge.shown{transform:translateY(-50%) scale(1);}
+
   .quiz-q{font-size:29px;font-weight:700;color:var(--ink);flex:1 1 60%;}
   .quiz-opts{display:flex;gap:18px;flex-wrap:wrap;flex:1 1 100%;padding-left:54px;font-size:27px;color:var(--muted);}
   .quiz-o{white-space:nowrap;}
@@ -567,23 +588,24 @@
     <div class="s-body fill">
       <div class="vfill">
       <div class="two" style="margin-top:0; align-items:stretch">
-        <div>
-          <div class="s-sub blue" style="margin-top:0">单个字符：五个变量<span class="seq-badge">1</span></div>
+        <div class="fade-step reveal step" data-step="1">
+          <div class="s-sub blue" style="margin-top:0">单个字符：五个变量</div>
           <pre class="code" style="font-size:32px"><span class="kw">char</span> c1=<span class="str">'C'</span>, c2=<span class="str">'h'</span>, c3=<span class="str">'i'</span>;
 <span class="kw">char</span> c4=<span class="str">'n'</span>, c5=<span class="str">'a'</span>;
 <span class="kw">printf</span>(<span class="str">"%c%c%c%c%c\n"</span>, c1,c2,c3,c4,c5);</pre>
         </div>
-        <div>
-          <div class="s-sub blue" style="margin-top:0">一串字符：一个数组<span class="seq-badge">2</span></div>
+        <div class="fade-step reveal step" data-step="2">
+          <div class="s-sub blue" style="margin-top:0">一串字符：一个数组</div>
           <pre class="code" style="font-size:32px"><span class="kw">char</span> s[] = <span class="str">"China"</span>;
 <span class="kw">printf</span>(<span class="str">"%s\n"</span>, s);</pre>
           <div class="box tip" style="font-size:27px; margin-top:14px"><span class="label">对比</span>输出一样，写法差在：字符要不要自己数。</div>
         </div>
       </div>
-      <div class="box key" style="font-size:29px; margin-top:18px; position:relative"><span class="seq-badge" style="position:absolute;left:100px;top:-20px;margin-left:0">3</span><span class="label">核心</span>有顺序的一串字符放在连续内存里，才有一句 <code class="inline">printf("%s", s)</code> 处理整串的写法。</div>
+      <div class="box key fade-step reveal step" data-step="3" style="font-size:29px; margin-top:18px"><span class="label">核心</span>有顺序的一串字符放在连续内存里，才有一句 <code class="inline">printf("%s", s)</code> 处理整串的写法。</div>
    
       </div>
     </div>
+    <div class="reveal-hint foot">出现顺序</div>
   </section>
   <!-- 4 字符串的本质：结束标志 -->
 <section class="slide">
@@ -1007,8 +1029,8 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         <div>输入流里还剩什么</div>
       </div>
 
-      <div class="fg-case" style="position:relative">
-        <div class="fg-in"><span class="seq-badge" style="position:absolute;left:-48px;top:50%;transform:translateY(-50%);margin-left:0">1</span>
+      <div class="fg-case fade-step reveal step" data-step="1" style="position:relative">
+        <div class="fg-in">
           <div class="fg-n">1</div>
           <div class="fg-txt"><b>Hello<span class="fg-ret">回车</span></b><em>5 个字符 + 回车，没读满</em></div>
         </div>
@@ -1037,8 +1059,8 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         </div>
       </div>
 
-      <div class="fg-case" style="position:relative">
-        <div class="fg-in"><span class="seq-badge" style="position:absolute;left:-48px;top:50%;transform:translateY(-50%);margin-left:0">2</span>
+      <div class="fg-case fade-step reveal step" data-step="2" style="position:relative">
+        <div class="fg-in">
           <div class="fg-n">2</div>
           <div class="fg-txt"><b>abcdefghijklmn<span class="fg-ret">回车</span></b><em>正好 14 个字符 + 回车</em></div>
         </div>
@@ -1067,8 +1089,8 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         </div>
       </div>
 
-      <div class="fg-case warn" style="position:relative">
-        <div class="fg-in"><span class="seq-badge" style="position:absolute;left:-48px;top:50%;transform:translateY(-50%);margin-left:0">3</span>
+      <div class="fg-case warn fade-step reveal step" data-step="3" style="position:relative">
+        <div class="fg-in">
           <div class="fg-n">3</div>
           <div class="fg-txt"><b>abcdefghijklmnopq<span class="fg-ret">回车</span></b><em>超过容量，数组和上一行一样</em></div>
         </div>
@@ -1097,8 +1119,9 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         </div>
       </div>
 
-      <div class="box red" style="font-size:26px; line-height:1.55; margin-top:12px; position:relative"><span class="seq-badge" style="position:absolute;left:-56px;top:50%;transform:translateY(-50%);margin-left:0">4</span><span class="label">关键</span>装不下的 <code class="inline">'\n'</code> 或多余字符<b>都留在流里</b>，下一次读入先读到它们——所以要清换行。</div>
+      <div class="box red fade-step reveal step" data-step="4" style="font-size:26px; line-height:1.55; margin-top:12px"><span class="label">关键</span>装不下的 <code class="inline">'\n'</code> 或多余字符<b>都留在流里</b>，下一次读入先读到它们——所以要清换行。</div>
     </div>
+    <div class="reveal-hint foot">出现顺序</div>
   </section>
   <!-- 20 %d 遇上 fgets：被吃掉的回车 -->
 <section class="slide">

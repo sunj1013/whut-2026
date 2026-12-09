@@ -497,6 +497,11 @@
   .slide.spread .box{padding:30px 30px;font-size:33px;line-height:1.85;}
   .slide.spread .two > div > .box + .box{margin-top:54px !important;}
   .slide.spread .fit > .box:last-child{margin-top:68px !important;font-size:28px !important;padding:26px 30px;}
+
+  /* 习题页（例题8-10）：适度拉开纵向间距，避免内容挤在顶部 */
+  .slide.exq .two{margin-top:38px !important;}
+  .slide.exq .box + .box{margin-top:22px !important;}
+  .slide.exq .reveal{margin-top:12px !important;}
 </style>
 </head>
 <body>
@@ -990,31 +995,58 @@ days-=dd;
       <div class="reveal"><div class="box key" style="margin-top:0px"><span class="label">解析</span>行=(lead+k)/7，列=(lead+k)%7；打印时 cal[k/7][k%7]，k%7==6 换行。除数和取余都用列数 7。</div></div>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide exq">
     <div class="s-title">例题8：习题 字符画变换——题面与解析（先自己想）</div>
     <div class="s-body">
-      <div class="s-sub" style="margin-top:0px">把 6×6 灰度图（字母 F）按阈值打成字符，再做负片与左右镜像。</div>
-      <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:16%">0</th><th style="width:16%">1</th><th style="width:16%">2</th><th style="width:16%">3</th><th style="width:16%">4</th><th style="width:20%">5</th></tr></thead><tbody><tr><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>9</td><td>9</td><td>9</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>0 全白、9 全黑；本题只用 0 和 9，画的是字母 F。</div>
-<div class="box warn" style="margin-top:0px"><span class="label">任务</span>阈值 ≥7→#、≥4→+、>0→.、0→空格；再做负片与镜像。</div></div></div>
-      <div class="reveal"><div class="box key" style="margin-top:0px"><span class="label">解析</span>负片把 v 换成 9−v；左右镜像取 a[i][5−j]；遍历时行列别写反，镜像只动列下标。</div></div>
+      <div class="s-sub" style="margin-top:0px">一张 6×6 灰度图（9 最黑、0 最白），先按阈值转成字符画，再输出负片和左右镜像。</div>
+      <div class="two" style="margin-top:16px;--cols:1fr 1.25fr">
+        <div>
+          <table class="tb" style="font-size:24px;margin-top:4px"><thead><tr><th style="width:16%">0</th><th style="width:16%">1</th><th style="width:16%">2</th><th style="width:16%">3</th><th style="width:16%">4</th><th style="width:20%">5</th></tr></thead><tbody><tr><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>9</td><td>9</td><td>9</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+          <div style="font-size:23px;color:#52708a;text-align:center;margin-top:10px">左图：输入的 6×6 灰度数组（画的是字母 F）</div>
+        </div>
+        <div>
+          <div class="box tip" style="margin-top:0px;font-size:26px;line-height:1.65"><span class="label">输入</span>一个 6×6 整型数组 a，元素取值 0–9；本图只出现 0 和 9。数组在程序里直接初始化，不用键盘输入。</div>
+          <div class="box warn" style="margin-top:14px;font-size:26px;line-height:1.65"><span class="label">输出</span>依次打印三张 6 行字符画：<b>原图 → 负片 → 左右镜像</b>，每张之间空一行。</div>
+          <div class="box key" style="margin-top:14px;font-size:26px;line-height:1.65"><span class="label">规则</span>逐格看数值 v：v≥7 印 <b>#</b>，v≥4 印 <b>+</b>，v 为 1–3 印 <b>.</b>，v=0 印一个<b>空格</b>。</div>
+        </div>
+      </div>
+      <div class="reveal" style="margin-top:16px"><div class="box key" style="margin-top:0px;font-size:27px;line-height:1.7"><span class="label">解析</span>负片先把每个 v 换成 9−v，再按同一规则输出；左右镜像输出 a[i][5−j]，只换列下标、行不变；两重循环 i 行在外、j 列在内，别写反。</div></div>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide exq">
     <div class="s-title">例题9：习题 生命游戏一代——题面与解析（先自己想）</div>
     <div class="s-body">
-      <div class="s-sub" style="margin-top:0px">康威生命游戏：每个格子的死活只看周围 8 个邻居中活细胞数 c。</div>
-      <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:16%">0</th><th style="width:16%">1</th><th style="width:16%">2</th><th style="width:16%">3</th><th style="width:16%">4</th><th style="width:20%">5</th></tr></thead><tbody><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>#</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>#</td><td>·</td><td>·</td><td>·</td></tr><tr><td>#</td><td>#</td><td>#</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>1 活（#）、0 死（.）；右图是初代滑翔机。</div>
-<div class="box warn" style="margin-top:0px"><span class="label">任务</span>算下一代：复活、存活、死亡三条规则。</div></div></div>
-      <div class="reveal"><div class="box key" style="margin-top:0px"><span class="label">解析</span>c==3 或（原本活且 c==2）→ 下一代活，其余死；邻居统计与扫雷同一套 8 邻域与越界判断。</div></div>
+      <div class="s-sub" style="margin-top:0px">给定 6×6 棋盘的活/死状态，按康威生命游戏规则算出下一代，仍用 # 和 · 打印。</div>
+      <div class="two" style="margin-top:16px;--cols:1fr 1.25fr">
+        <div>
+          <table class="tb" style="font-size:24px;margin-top:4px"><thead><tr><th style="width:16%">0</th><th style="width:16%">1</th><th style="width:16%">2</th><th style="width:16%">3</th><th style="width:16%">4</th><th style="width:20%">5</th></tr></thead><tbody><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>#</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>#</td><td>·</td><td>·</td><td>·</td></tr><tr><td>#</td><td>#</td><td>#</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr></tbody></table>
+          <div style="font-size:23px;color:#52708a;text-align:center;margin-top:10px">左图：初代棋盘（# 活、· 死），是一个滑翔机</div>
+        </div>
+        <div>
+          <div class="box tip" style="margin-top:0px;font-size:25px;line-height:1.6"><span class="label">输入</span>6×6 数组，1 表示活（#）、0 表示死（·）；在程序里直接初始化。</div>
+          <div class="box warn" style="margin-top:12px;font-size:25px;line-height:1.6"><span class="label">输出</span>一张 6 行棋盘，打印下一代每格的状态：活印 <b>#</b>、死印 <b>·</b>。</div>
+          <div class="box key" style="margin-top:12px;font-size:25px;line-height:1.6"><span class="label">规则</span>数每格周围 8 个邻居的活细胞数 c：<br>① 死格且 c=3 → 变活；<br>② 活格且 c=2 或 3 → 保持活；<br>③ 其余情况 → 变死。</div>
+        </div>
+      </div>
+      <div class="reveal" style="margin-top:14px"><div class="box key" style="margin-top:0px;font-size:26px;line-height:1.65"><span class="label">解析</span>判定可写成 c==3 或（原本活且 c==2）→ 下一代为 1，否则 0；邻居统计用扫雷那套 di/dj 八方向，越界先判 0≤x&lt;6、0≤y&lt;6；必须另开数组 b 存下一代，全部算完再覆盖 a，不能边算边改。</div></div>
     </div>
   </section>
-  <section class="slide">
+  <section class="slide exq">
     <div class="s-title">例题10：习题 螺旋填数——题面与解析（先自己想）</div>
     <div class="s-body">
-      <div class="s-sub" style="margin-top:0px">把 1–16 顺时针螺旋填进 4×4 数组，外圈填完往里缩一圈。</div>
-      <div class="two" style="margin-top:10px"><div><table class="tb" style="font-size:22px;margin-top:8px"><thead><tr><th style="width:25%">0</th><th style="width:25%">1</th><th style="width:25%">2</th><th style="width:25%">3</th></tr></thead><tbody><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td></tr></tbody></table></div><div><div class="box tip" style="margin-top:0px"><span class="label">题面</span>从左上角沿上边向右 → 右边向下 → 下边向左 → 左边向上。</div>
-<div class="box warn" style="margin-top:0px"><span class="label">任务</span>四条边界 t/b/l/r，初值 0/3/0/3。</div></div></div>
-      <div class="reveal"><div class="box key" style="margin-top:0px"><span class="label">解析</span>填完上边 t++、右边 r−−、下边 b−−、左边 l++；while(t<=b && l<=r) 收完即停。</div></div>
+      <div class="s-sub" style="margin-top:0px">读入阶数 n，把 1–n² 按顺时针螺旋顺序填进 n×n 数组：从左上角向右走，碰边界就右转，一圈填完往里缩一圈。下面以 n=4 为例。</div>
+      <div class="two" style="margin-top:16px;--cols:1fr 1.25fr">
+        <div>
+          <table class="tb" style="font-size:24px;margin-top:4px"><thead><tr><th style="width:25%">0</th><th style="width:25%">1</th><th style="width:25%">2</th><th style="width:25%">3</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>12</td><td>13</td><td>14</td><td>5</td></tr><tr><td>11</td><td>16</td><td>15</td><td>6</td></tr><tr><td>10</td><td>9</td><td>8</td><td>7</td></tr></tbody></table>
+          <div style="font-size:23px;color:#52708a;text-align:center;margin-top:10px">左图：n=4 时的目标结果（1–16）</div>
+        </div>
+        <div>
+          <div class="box tip" style="margin-top:0px;font-size:26px;line-height:1.65"><span class="label">输入</span>读入一个整数 n（2≤n≤20；本例 n=4）；定义足够大的数组 a[20][20]，只用到左上角 n×n。</div>
+          <div class="box warn" style="margin-top:14px;font-size:26px;line-height:1.65"><span class="label">输出</span>打印 n 行 n 列矩阵，每个数占 4 位（%4d）；n=4 时应如左表。</div>
+          <div class="box key" style="margin-top:14px;font-size:26px;line-height:1.65"><span class="label">规则</span>边界 t=0、b=n−1、l=0、r=n−1；顺时针依次填上边、右边、下边、左边，每边填完收一格，直到 t&gt;b 或 l&gt;r。</div>
+        </div>
+      </div>
+      <div class="reveal" style="margin-top:8px"><div class="box key" style="margin-top:0px;font-size:25px;line-height:1.6"><span class="label">解析</span>k=1 逐格递增；上边填完 t++、右边 r−−、下边 b−−、左边 l++；while(t&lt;=b &amp;&amp; l&lt;=r) 控制圈数。n 为奇数时中心剩一格，退出循环后补 a[t][l]=k。</div></div>
     </div>
   </section>
   <section class="slide">
