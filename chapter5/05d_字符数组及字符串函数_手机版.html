@@ -437,6 +437,27 @@
   .quiz-n{font-size:26px;font-weight:800;color:#fff;background:var(--blue-700);border-radius:50%;width:40px;height:40px;line-height:40px;text-align:center;flex:0 0 40px;}
   /* 顺序徽标：红色圆点白字，标在三块内容上方（2026-12-09 定） */
   .seq-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;font-weight:800;line-height:1;vertical-align:middle;margin-left:16px;box-shadow:0 3px 8px rgba(200,50,50,.18);}
+
+  /* 行内序号徽标按点击顺序出现：复用 .reveal.step 引擎，只淡入不折叠、不改变行内占位 */
+  .seq-badge.reveal{display:inline-flex;max-height:none!important;overflow:visible!important;margin:0!important;opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .3s ease;}
+  .seq-badge.reveal.shown{opacity:1;transform:scale(1);}
+
+  /* 整块分步出现：保留占位、不折叠、不跳动（2026-12-09 晚 定） */
+  .fade-step.reveal,.fade-step.reveal.shown{max-height:none!important;overflow:visible!important;
+    margin-top:0!important;opacity:0;transform:translateY(8px);
+    transition:opacity .42s ease,transform .42s ease;}
+  .fade-step.reveal.shown{opacity:1;transform:none;}
+  /* 恢复各块原本的上间距（.reveal 的 margin-top:0 会清掉） */
+  .box.key.fade-step.reveal{margin-top:18px!important;}
+  .box.red.fade-step.reveal{margin-top:12px!important;}
+  .fg-case.fade-step.reveal{margin-top:0!important;}
+  .two > .fade-step.reveal{margin-top:0!important;}
+
+  /* P20 案例序号徽标：相对 fg-in 定位，露出在框内左侧 */
+  .fg-case .fg-in{position:relative;}
+  .fg-case .fg-in .seq-badge{left:-44px!important;top:50%;transform:translateY(-50%) scale(.4);}
+  .fg-case .fg-in .seq-badge.shown{transform:translateY(-50%) scale(1);}
+
   .quiz-q{font-size:29px;font-weight:700;color:var(--ink);flex:1 1 60%;}
   .quiz-opts{display:flex;gap:18px;flex-wrap:wrap;flex:1 1 100%;padding-left:54px;font-size:27px;color:var(--muted);}
   .quiz-o{white-space:nowrap;}
@@ -779,6 +800,37 @@
   .init1-explain{font-size:14px!important;line-height:1.6!important;}
   /* 源码 .init1 .init1-explain{font-size:27px!important} 特异性更高，需同级压回 */
   .init1 .init1-explain{font-size:14px!important;line-height:1.6!important;}
+
+  /* 表格内的代码标记（函数名等）比正文再收 1px，长函数名可整行不折断 */
+  table.tb td code.inline{font-size:12px!important;line-height:1.45!important;
+    padding:1px 3px!important;}
+
+  /* 表头 .fg-head 也是同一套 322/1fr/246 三列网格，同样改为单列，
+     三个栏目标签竖排成短图例，不再把「输入流」栏挤出屏幕。 */
+  .fg-head{display:block!important;grid-template-columns:none!important;
+    margin:14px 0 0!important;padding-bottom:6px!important;font-size:13px!important;}
+  .fg-head>div{display:block!important;width:auto!important;font-size:13px!important;
+    line-height:1.5!important;color:var(--ink-2,#5b6b7a)!important;}
+  .fg-head>div:before{content:"· ";}
+
+  /* fgets 案例 .fg-case 桌面是三列网格 322px/1fr/246px，总宽近 900px，
+     手机 390px 放不下导致右侧「输入流里还剩什么」整栏被裁；改为单列纵向堆叠。 */
+  .fg-case{display:block!important;grid-template-columns:none!important;
+    gap:0!important;padding:12px 0 10px!important;}
+  .fg-case .fg-arr{margin:8px 0 6px!important;}
+  .fg-case .fg-rem{margin-top:6px!important;}
+  .fg-chips{height:auto!important;min-height:30px!important;flex-wrap:wrap!important;}
+  .fg-mini{font-size:14px!important;min-width:28px!important;height:28px!important;}
+
+  /* 屏幕模拟 .screen 桌面 min-width:430px、输出区 42px/字距3px，
+     手机既横向出血又字号突增；改为满宽、13px、字距归零。 */
+  .screen{min-width:0!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;border-width:4px!important;margin:8px 0 6px!important;}
+  .screen-top{font-size:13px!important;padding:4px 10px!important;
+    letter-spacing:0!important;white-space:normal!important;gap:6px!important;}
+  .screen-view{font-size:13px!important;line-height:1.5!important;padding:10px 12px!important;
+    min-height:auto!important;letter-spacing:0!important;
+    white-space:pre-wrap!important;overflow-wrap:anywhere!important;}
 }
 </style>
 
@@ -870,23 +922,24 @@
     <div class="s-body fill">
       <div class="vfill">
       <div class="two" style="margin-top:0; align-items:stretch">
-        <div>
-          <div class="s-sub blue" style="margin-top:0">单个字符：五个变量<span class="seq-badge">1</span></div>
+        <div class="fade-step reveal step" data-step="1">
+          <div class="s-sub blue" style="margin-top:0">单个字符：五个变量</div>
           <pre class="code" style="font-size:32px"><span class="kw">char</span> c1=<span class="str">'C'</span>, c2=<span class="str">'h'</span>, c3=<span class="str">'i'</span>;
 <span class="kw">char</span> c4=<span class="str">'n'</span>, c5=<span class="str">'a'</span>;
 <span class="kw">printf</span>(<span class="str">"%c%c%c%c%c\n"</span>, c1,c2,c3,c4,c5);</pre>
         </div>
-        <div>
-          <div class="s-sub blue" style="margin-top:0">一串字符：一个数组<span class="seq-badge">2</span></div>
+        <div class="fade-step reveal step" data-step="2">
+          <div class="s-sub blue" style="margin-top:0">一串字符：一个数组</div>
           <pre class="code" style="font-size:32px"><span class="kw">char</span> s[] = <span class="str">"China"</span>;
 <span class="kw">printf</span>(<span class="str">"%s\n"</span>, s);</pre>
           <div class="box tip" style="font-size:27px; margin-top:14px"><span class="label">对比</span>输出一样，写法差在：字符要不要自己数。</div>
         </div>
       </div>
-      <div class="box key" style="font-size:29px; margin-top:18px; position:relative"><span class="seq-badge" style="position:absolute;left:100px;top:-20px;margin-left:0">3</span><span class="label">核心</span>有顺序的一串字符放在连续内存里，才有一句 <code class="inline">printf("%s", s)</code> 处理整串的写法。</div>
+      <div class="box key fade-step reveal step" data-step="3" style="font-size:29px; margin-top:18px"><span class="label">核心</span>有顺序的一串字符放在连续内存里，才有一句 <code class="inline">printf("%s", s)</code> 处理整串的写法。</div>
    
       </div>
     </div>
+    <div class="reveal-hint foot">出现顺序</div>
   </section>
   <!-- 4 字符串的本质：结束标志 -->
 <section class="slide" data-group="5.4.1 字符数组基础">
@@ -1310,8 +1363,8 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         <div>输入流里还剩什么</div>
       </div>
 
-      <div class="fg-case" style="position:relative">
-        <div class="fg-in"><span class="seq-badge" style="position:absolute;left:-48px;top:50%;transform:translateY(-50%);margin-left:0">1</span>
+      <div class="fg-case fade-step reveal step" data-step="1" style="position:relative">
+        <div class="fg-in">
           <div class="fg-n">1</div>
           <div class="fg-txt"><b>Hello<span class="fg-ret">回车</span></b><em>5 个字符 + 回车，没读满</em></div>
         </div>
@@ -1340,8 +1393,8 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         </div>
       </div>
 
-      <div class="fg-case" style="position:relative">
-        <div class="fg-in"><span class="seq-badge" style="position:absolute;left:-48px;top:50%;transform:translateY(-50%);margin-left:0">2</span>
+      <div class="fg-case fade-step reveal step" data-step="2" style="position:relative">
+        <div class="fg-in">
           <div class="fg-n">2</div>
           <div class="fg-txt"><b>abcdefghijklmn<span class="fg-ret">回车</span></b><em>正好 14 个字符 + 回车</em></div>
         </div>
@@ -1370,8 +1423,8 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         </div>
       </div>
 
-      <div class="fg-case warn" style="position:relative">
-        <div class="fg-in"><span class="seq-badge" style="position:absolute;left:-48px;top:50%;transform:translateY(-50%);margin-left:0">3</span>
+      <div class="fg-case warn fade-step reveal step" data-step="3" style="position:relative">
+        <div class="fg-in">
           <div class="fg-n">3</div>
           <div class="fg-txt"><b>abcdefghijklmnopq<span class="fg-ret">回车</span></b><em>超过容量，数组和上一行一样</em></div>
         </div>
@@ -1400,8 +1453,9 @@ puts(s);          <span class="cmt">/* 只输出 Good */</span></pre>
         </div>
       </div>
 
-      <div class="box red" style="font-size:26px; line-height:1.55; margin-top:12px; position:relative"><span class="seq-badge" style="position:absolute;left:-56px;top:50%;transform:translateY(-50%);margin-left:0">4</span><span class="label">关键</span>装不下的 <code class="inline">'\n'</code> 或多余字符<b>都留在流里</b>，下一次读入先读到它们——所以要清换行。</div>
+      <div class="box red fade-step reveal step" data-step="4" style="font-size:26px; line-height:1.55; margin-top:12px"><span class="label">关键</span>装不下的 <code class="inline">'\n'</code> 或多余字符<b>都留在流里</b>，下一次读入先读到它们——所以要清换行。</div>
     </div>
+    <div class="reveal-hint foot">出现顺序</div>
   </section>
   <!-- 20 %d 遇上 fgets：被吃掉的回车 -->
 <section class="slide" data-group="5.4.2 输入输出">
@@ -2302,7 +2356,7 @@ Let's go to room 209.
     </div>
   </section>
   <!-- 61 课堂选择题 -->
-<section class="slide quiz-wide" data-group="课堂题易错小结">
+<section class="slide quiz-wide" data-group="课堂题与易错小结">
     <div class="s-title">课堂选择题</div>
     <div class="s-body">
       <div style="display:flex; gap:18px; align-items:flex-start; margin-top:0">
@@ -2320,7 +2374,7 @@ Let's go to room 209.
     </div>
   </section>
   <!-- 62 易错页：五个真会踩的坑 -->
-<section class="slide" data-group="课堂题易错小结">
+<section class="slide" data-group="课堂题与易错小结">
     <div class="s-title">易错页：五个真会踩的坑</div>
     <div class="s-body fill">
       <div class="vfill">
@@ -2336,7 +2390,7 @@ Let's go to room 209.
     </div>
   </section>
   <!-- 63 小结 -->
-<section class="slide" data-group="课堂题易错小结">
+<section class="slide" data-group="课堂题与易错小结">
     <div class="s-title">小结</div>
     <div class="s-body fill">
       <div class="vfill">
@@ -3826,6 +3880,29 @@ function texScan(root){
   var t=document.querySelector(".sec-title"),c=document.querySelector(".md2-cell"),s=[];
   if(t){s.push(parseFloat(getComputedStyle(t).fontSize)<=16.5?1:0);}
   if(c){s.push(parseFloat(getComputedStyle(c).fontSize)<=14.5?1:0);}
+
+  /* 字符串函数速查表：源文件表头写死 26%/34%/40%，函数名（strncpy(dst,src,n)）
+     在 390px 下只剩 93px 宽，被拆成「strncpy(ds / t,src,n)」。
+     仅对这一张「函数 / 做什么 / 用之前先确认」表重设列宽 40/28/32。 */
+  var fixed=0;
+  Array.prototype.forEach.call(document.querySelectorAll("table.tb"),function(tb){
+    var th=tb.querySelectorAll("thead th");
+    if(th.length!==3) return;
+    if((th[0].textContent||"").trim()!=="函数") return;
+    var w=[44,26,30];
+    tb.style.tableLayout="fixed";
+    for(var i=0;i<3;i++){
+      th[i].style.width=w[i]+"%";
+      th[i].style.whiteSpace="normal";
+    }
+    Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"),function(tr){
+      var td=tr.children;
+      for(var j=0;j<td.length&&j<3;j++){td[j].style.width=w[j]+"%";}
+    });
+    fixed++;
+  });
+  s.push(fixed>0?1:0);
+
   document.documentElement.setAttribute("data-mpatch",s.join(",")||"1");
 })();
 </script>
