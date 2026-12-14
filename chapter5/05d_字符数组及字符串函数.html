@@ -3097,8 +3097,8 @@ function texScan(root){
         v.textContent = '·'; cell.classList.add('gap');
       }
     });
-    // 高亮当前队首（下一个待读的字符）
-    if(c < orig.length && orig[c] !== '·') cells[c].classList.add('sw');
+    // 高亮队首：读走一格后其余字符整体前移，队首永远是第 0 格
+    if(c < orig.length && orig[c] !== '·') cells[0].classList.add('sw');
   }
   function apply(slide, block, undo){
     if(!block) return;
