@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验8 结构体 —— 习题讲解（深度版）</title>
+<style>
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        background: #f4f6f9;
+        color: #24303f;
+        line-height: 1.8;
+    }
+
+    /* ============ 侧边目录 ============ */
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0;
+        width: 264px;
+        height: 100vh;
+        background: #fff;
+        border-right: 1px solid #e3e9f2;
+        overflow-y: auto;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+    }
+    .sidebar .brand {
+        padding: 22px 22px 16px;
+        border-bottom: 1px solid #edf1f7;
+    }
+    .sidebar .brand h1 {
+        font-size: 17px;
+        margin: 0 0 4px;
+        color: #10376b;
+        letter-spacing: 1px;
+    }
+    .sidebar .brand p {
+        font-size: 12px;
+        color: #8a99ac;
+        margin: 0;
+    }
+    .sidebar nav {
+        padding: 12px 0 20px;
+        flex: 1;
+    }
+    .sidebar nav a {
+        display: flex;
+        align-items: center;
+        padding: 9px 22px;
+        color: #3a4a5f;
+        font-size: 13.5px;
+        text-decoration: none;
+        border-left: 3px solid transparent;
+        transition: background .15s, color .15s, border-color .15s;
+    }
+    .sidebar nav a .idx {
+        display: inline-block;
+        width: 24px;
+        flex-shrink: 0;
+        font-size: 12px;
+        color: #9aa8ba;
+        font-family: Consolas, monospace;
+    }
+    .sidebar nav a:hover {
+        background: #f5f8fc;
+        color: #1f6feb;
+    }
+    .sidebar nav a.active {
+        background: #eaf2ff;
+        color: #1f6feb;
+        border-left-color: #1f6feb;
+        font-weight: 600;
+    }
+    .sidebar nav a.active .idx { color: #1f6feb; }
+    .sidebar .backtop {
+        border-top: 1px solid #edf1f7;
+        padding: 12px 22px 20px;
+    }
+    .sidebar .backtop a {
+        display: inline-block;
+        font-size: 13px;
+        color: #6b7c93;
+        text-decoration: none;
+    }
+    .sidebar .backtop a:hover { color: #1f6feb; }
+
+    /* ============ 主内容区 ============ */
+    .main { margin-left: 264px; }
+
+    header {
+        background: linear-gradient(135deg, #1f6feb, #0b4ea2);
+        color: #fff;
+        padding: 34px 20px 28px;
+        text-align: center;
+        box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    header h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 2px; }
+    header p { margin: 0; opacity: .9; font-size: 15px; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 60px; }
+
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 22px 26px 26px;
+        margin-bottom: 28px;
+        box-shadow: 0 2px 12px rgba(0,0,0,.07);
+        border-top: 5px solid #1f6feb;
+        scroll-margin-top: 20px;
+    }
+    .card h2 {
+        font-size: 21px;
+        margin: 0 0 6px;
+        color: #10376b;
+    }
+    .card h2 .no {
+        display: inline-block;
+        background: #1f6feb;
+        color: #fff;
+        width: 30px; height: 30px;
+        line-height: 30px;
+        text-align: center;
+        border-radius: 50%;
+        font-size: 15px;
+        margin-right: 10px;
+        vertical-align: 2px;
+    }
+    .tag {
+        display: inline-block;
+        background: #e8f0fe;
+        color: #1f6feb;
+        font-size: 12px;
+        padding: 2px 10px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+    }
+    h3.sec {
+        font-size: 16px;
+        color: #0b4ea2;
+        margin: 24px 0 8px;
+        padding-left: 10px;
+        border-left: 4px solid #1f6feb;
+    }
+    h3.sec:first-of-type { margin-top: 10px; }
+
+    .stem {
+        background: #fafcff;
+        border: 1px solid #dbe6f2;
+        border-radius: 10px;
+        padding: 4px 20px 16px;
+        margin: 14px 0 4px;
+    }
+    .stem h3.sec { font-size: 15px; }
+    .stem p { margin: 6px 0; }
+
+    pre {
+        background: #1e2530;
+        color: #e6edf3;
+        padding: 16px 18px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 13.5px;
+        line-height: 1.65;
+        margin: 8px 0 4px;
+    }
+    pre code { font-family: inherit; }
+    .cmt { color: #7d8b9a; }
+    .kw  { color: #ff9e64; }
+    .str { color: #9ece6a; }
+    .fn  { color: #7dcfff; }
+    .num { color: #ffd479; }
+
+    code.inline {
+        background: #eef2f7;
+        color: #c7254e;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-family: Consolas, monospace;
+        font-size: 14px;
+    }
+
+    .tip, .warn, .ok, .think {
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 12px 0;
+        font-size: 14.5px;
+    }
+    .tip  { background: #eaf4ff; border-left: 4px solid #1f6feb; }
+    .warn { background: #fff5e6; border-left: 4px solid #f0a020; }
+    .ok   { background: #eafaf1; border-left: 4px solid #27ae60; }
+    .think{ background: #f3eefe; border-left: 4px solid #8b5cf6; }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 6px;
+        font-size: 14.5px;
+    }
+    th, td {
+        border: 1px solid #d7e0ea;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+    }
+    th { background: #eef4fb; color: #10376b; }
+    td code { font-family: Consolas, monospace; }
+
+    ul, ol { margin: 8px 0; padding-left: 24px; }
+    li { margin: 5px 0; }
+
+    .io {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 10px 0;
+    }
+    .io > div {
+        background: #f7f9fc;
+        border: 1px solid #dde5ee;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-family: Consolas, monospace;
+        font-size: 13.5px;
+        white-space: pre;
+        overflow-x: auto;
+    }
+    .io .lbl {
+        display: block;
+        font-family: "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        color: #6b7c93;
+        margin-bottom: 6px;
+    }
+    .embed-note {
+        display: inline-block;
+        background: #fff3cd;
+        color: #8a6100;
+        font-size: 13px;
+        padding: 3px 12px;
+        border-radius: 6px;
+        margin: 8px 0 2px;
+    }
+    .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+    .cmp > div > .ttl {
+        display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 4px;
+    }
+    .cmp .bad  .ttl { color: #d64545; }
+    .cmp .good .ttl { color: #1e9e5a; }
+    .cmp pre { margin-top: 0; }
+
+    footer {
+        text-align: center;
+        color: #8a99ac;
+        font-size: 13px;
+        padding-bottom: 30px;
+    }
+
+    /* ============ 响应式 ============ */
+    @media (max-width: 960px) {
+        .sidebar {
+            position: static;
+            width: auto;
+            height: auto;
+            border-right: none;
+            border-bottom: 1px solid #e3e9f2;
+            padding: 0;
+        }
+        .sidebar .brand { padding: 14px 18px 10px; }
+        .sidebar nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding: 10px 14px 14px;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        .sidebar nav a {
+            padding: 6px 14px;
+            border-left: none;
+            border-radius: 20px;
+            background: #f2f5f9;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .sidebar nav a.active {
+            background: #1f6feb;
+            color: #fff;
+        }
+        .sidebar nav a.active .idx { color: #cfe0ff; }
+        .sidebar .backtop { display: none; }
+        .main { margin-left: 0; }
+    }
+    @media (max-width: 720px) {
+        .io, .cmp { grid-template-columns: 1fr; }
+        .card { padding: 18px 16px 20px; }
+        header h1 { font-size: 24px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ==================== 侧边目录 ==================== -->
+<aside class="sidebar">
+    <div class="brand">
+        <h1>实验 8 · 结构体</h1>
+        <p>深度习题讲解</p>
+    </div>
+    <nav id="sideNav">
+        <a href="#basic"><span class="idx">00</span>结构体基础知识回顾</a>
+        <a href="#p1"><span class="idx">01</span>按等级统计学生成绩</a>
+        <a href="#p2"><span class="idx">02</span>修改学生成绩</a>
+        <a href="#p3"><span class="idx">03</span>自动售货机</a>
+        <a href="#p4"><span class="idx">04</span>输出平均分最高的学生</a>
+        <a href="#p5"><span class="idx">05</span>通讯录排序（按生日）</a>
+        <a href="#p6"><span class="idx">06</span>评委打分-n（综合题）</a>
+        <a href="#p7"><span class="idx">07</span>通讯录排序（按姓名）</a>
+        <a href="#p8"><span class="idx">08</span>查找书籍</a>
+        <a href="#p9"><span class="idx">09</span>计算职工工资</a>
+        <a href="#summary"><span class="idx">★</span>本讲小结</a>
+    </nav>
+    <div class="backtop"><a href="#top">↑ 回到顶部</a></div>
+</aside>
+
+<!-- ==================== 主内容 ==================== -->
+<div class="main" id="top">
+
+<header>
+    <h1>实验 8 · 结构体</h1>
+    <p>题目 · 样例 · 深度解析 · 逐段代码 · 易错根源</p>
+</header>
+
+<div class="wrap">
+
+    <!-- ================= 0. 基础回顾 ================= -->
+    <div class="card" id="basic">
+        <h2><span class="no">0</span>结构体基础知识回顾</h2>
+        <span class="tag">搞清"类型"和"变量"两件事</span>
+
+        <h3 class="sec">1. 结构体类型是一种"自定义的数据类型"</h3>
+        <p>
+            学结构体最容易犯的迷糊，是把它当成"一个变量"。其实 <code class="inline">struct Student</code> 的地位，
+            和 <code class="inline">int</code>、<code class="inline">double</code> 是<b>同一层级</b>的：它只是一种"类型"，
+            本身不占存储；只有用它定义的"变量"才占存储。
+        </p>
+        <table>
+            <tr><th>类比</th><th>定义类型</th><th>定义变量</th></tr>
+            <tr><td>基本类型</td><td><code>int</code>（语言自带）</td><td><code>int a, b;</code></td></tr>
+            <tr><td>结构体</td><td><code>struct Student { ... };</code></td><td><code>struct Student a, b;</code></td></tr>
+        </table>
+<pre><code><span class="cmt">/* 第 1 步：定义"类型"——只是告诉编译器这种数据的形状，不分配空间 */</span>
+<span class="kw">struct</span> Student {
+    <span class="kw">int</span>  id;
+    <span class="kw">char</span> name[<span class="num">10</span>], major[<span class="num">20</span>];
+    <span class="kw">char</span> sex;
+};
+
+<span class="cmt">/* 第 2 步：用类型定义"变量"——这时才分配内存 */</span>
+<span class="kw">struct</span> Student stu1;            <span class="cmt">/* 一个结构体变量 */</span>
+<span class="kw">struct</span> Student stu[<span class="num">10</span>];        <span class="cmt">/* 一个结构体数组 */</span>
+<span class="kw">struct</span> Student *p;              <span class="cmt">/* 一个指向结构体的指针 */</span></code></pre>
+
+        <h3 class="sec">2. 点运算符 与 箭头运算符：取决于"左边是不是指针"</h3>
+        <table>
+            <tr><th>写法</th><th>左边是什么</th><th>举例</th></tr>
+            <tr><td><code>变量名.成员名</code></td><td>结构体变量</td><td><code>stu1.id = 101;</code></td></tr>
+            <tr><td><code>数组名[i].成员名</code></td><td>第 i 个元素（仍是结构体本身）</td><td><code>stu[2].id = 101;</code></td></tr>
+            <tr><td><code>指针-&gt;成员名</code></td><td>指针</td><td><code>p-&gt;id = 101;</code></td></tr>
+            <tr><td><code>指针[i].成员名</code></td><td>指针偏移后取出的元素（是结构体本身）</td><td><code>p[2].id = 101;</code></td></tr>
+        </table>
+        <div class="tip">
+            <b>一组等价关系：</b>当 <code class="inline">p</code> 是 <code class="inline">struct Student *</code> 时，下面四个写法完全等价：
+            <code class="inline">(*p).id</code> &nbsp;≡&nbsp; <code class="inline">p-&gt;id</code> &nbsp;≡&nbsp; <code class="inline">p[0].id</code> &nbsp;≡&nbsp; <code class="inline">stu[0].id</code>（若 p = stu）。
+        </div>
+
+        <h3 class="sec">3. 数组名作函数参数意味着什么？</h3>
+        <div class="think">
+            <b>问：</b>函数里写 <code class="inline">p[i].grade = 'A'</code>，主函数的 <code class="inline">stu[i].grade</code> 会变吗？<br>
+            <b>答：</b>会。因为形参 <code class="inline">p</code> 拿到的是数组首元素地址，<code class="inline">p[i]</code> 和 <code class="inline">stu[i]</code> 是同一块内存。
+            这正是"函数没有返回值、却能改数组"的根本原因。
+        </div>
+    </div>
+
+    <!-- ================= 1. 按等级统计学生成绩 ================= -->
+    <div class="card" id="p1">
+        <h2><span class="no">1</span>按等级统计学生成绩</h2>
+        <span class="tag">函数接口：int set_grade(struct student *p, int n)</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>本题要求实现一个根据学生成绩设置其等级，并统计不及格人数的简单函数。</p>
+
+            <h3 class="sec">函数接口定义</h3>
+<pre><code><span class="kw">int</span> <span class="fn">set_grade</span>( <span class="kw">struct</span> student *p, <span class="kw">int</span> n );</code></pre>
+            <p>其中 <code class="inline">p</code> 是指向学生信息的结构体数组的指针，该结构体的定义为：</p>
+<pre><code><span class="kw">struct</span> student{
+    <span class="kw">int</span> num;
+    <span class="kw">char</span> name[<span class="num">20</span>];
+    <span class="kw">int</span> score;
+    <span class="kw">char</span> grade;
+};</code></pre>
+            <p>
+                <code class="inline">n</code> 是数组元素个数。学号、姓名和成绩均已存储好。函数需根据成绩设置等级，
+                等级设置：85-100 为 A，70-84 为 B，60-69 为 C，0-59 为 D。同时返回不及格人数。
+            </p>
+
+            <h3 class="sec">裁判测试程序样例</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#define MAXN 10
+
+struct student{
+    int num;
+    char name[20];
+    int score;
+    char grade;
+};
+
+int set_grade( struct student *p, int n );
+
+int main()
+{
+    struct student stu[MAXN], *ptr;
+    int n, i, count;
+
+    ptr = stu;
+    scanf("%d\n", &amp;n);
+    for(i = 0; i &lt; n; i++){
+        scanf("%d%s%d", &amp;stu[i].num, stu[i].name, &amp;stu[i].score);
+    }
+    count = set_grade(ptr, n);
+    printf("The count for failed (&lt;60): %d\n", count);
+    printf("The grades:\n");
+    for(i = 0; i &lt; n; i++)
+        printf("%d %s %c\n", stu[i].num, stu[i].name, stu[i].grade);
+    return 0;
+}
+
+/* 你的代码将被嵌在这里 */</code></pre>
+            <span class="embed-note">你只需要提交 set_grade 函数的实现</span>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>10
+31001 annie 85
+31002 bonny 75
+31003 carol 70
+31004 dan 84
+31005 susan 90
+31006 paul 69
+31007 pam 60
+31008 apple 50
+31009 nancy 100
+31010 bob 78</div>
+                <div><span class="lbl">输出样例</span>The count for failed (&lt;60): 1
+The grades:
+31001 annie A
+31002 bonny B
+31003 carol B
+31004 dan B
+31005 susan A
+31006 paul C
+31007 pam C
+31008 apple D
+31009 nancy A
+31010 bob B</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、拿到题目，先问自己三个问题</h3>
+        <div class="think">
+            <b>问题 1：这个函数要不要"改"主函数的数据？</b><br>
+            要。函数要给 <code class="inline">grade</code> 赋值，而 <code class="inline">grade</code> 是主函数数组里的成员。
+            既然要改实参，形参就必须是指针——这就是为什么接口给的是 <code class="inline">struct student *p</code>。<br><br>
+
+            <b>问题 2：函数要"报告"几件事？</b><br>
+            两件：填写等级（写进数组，用指针完成）；报告不及格人数（用返回值完成）。<br><br>
+
+            <b>问题 3：怎么在遍历时同时完成两件事？</b><br>
+            一次循环，一边判断分数、一边在"分数 &lt; 60"时给计数器加 1。
+        </div>
+
+        <h3 class="sec">二、算法设计：为什么用 if-else if 而不是四个 if</h3>
+        <table>
+            <tr><th>分数区间</th><th>等级</th><th>条件</th><th>走到这个分支的前提</th></tr>
+            <tr><td>85 ~ 100</td><td>A</td><td><code>score &gt;= 85</code></td><td>无（第一个判断）</td></tr>
+            <tr><td>70 ~ 84</td><td>B</td><td><code>score &gt;= 70</code></td><td>已经确定 score &lt; 85</td></tr>
+            <tr><td>60 ~ 69</td><td>C</td><td><code>score &gt;= 60</code></td><td>已经确定 score &lt; 70</td></tr>
+            <tr><td>0 ~ 59</td><td>D</td><td><code>else</code></td><td>已经确定 score &lt; 60</td></tr>
+        </table>
+        <div class="tip">
+            <b>结论：</b>每个分支的条件只需要写"下界"，上半界由前一个分支"兜底"了。
+            <b>分支顺序 = 区间判断的一部分</b>，必须从高到低。
+        </div>
+
+        <h3 class="sec">三、完整参考代码</h3>
+<pre><code><span class="kw">int</span> <span class="fn">set_grade</span>(<span class="kw">struct</span> student *p, <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> i, count = <span class="num">0</span>;
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (p[i].score &gt;= <span class="num">85</span>)       p[i].grade = <span class="str">'A'</span>;
+        <span class="kw">else if</span> (p[i].score &gt;= <span class="num">70</span>)  p[i].grade = <span class="str">'B'</span>;
+        <span class="kw">else if</span> (p[i].score &gt;= <span class="num">60</span>)  p[i].grade = <span class="str">'C'</span>;
+        <span class="kw">else</span> { p[i].grade = <span class="str">'D'</span>;  count++; }
+    }
+    <span class="kw">return</span> count;
+}</code></pre>
+
+        <h3 class="sec">四、易错点剖析</h3>
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：用字符串常量</span>
+<pre><code><span class="kw">if</span> (p[i].score &gt;= <span class="num">85</span>)
+    p[i].grade = <span class="str">"A"</span>;   <span class="cmt">/* 双引号 */</span></code></pre>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确</span>
+<pre><code><span class="kw">if</span> (p[i].score &gt;= <span class="num">85</span>)
+    p[i].grade = <span class="str">'A'</span>;   <span class="cmt">/* 单引号 */</span></code></pre>
+            </div>
+        </div>
+        <div class="warn">
+            <b>其他高频错误：</b>
+            <ul style="margin:6px 0 0;">
+                <li>忘记 <code class="inline">return count;</code>，或把 return 写在循环体内（只统计第一个）。</li>
+                <li>分支顺序写反，导致 90 分命中 <code class="inline">&gt;= 70</code> 分支变成 B。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= 2. 修改学生成绩 ================= -->
+    <div class="card" id="p2">
+        <h2><span class="no">2</span>修改学生成绩</h2>
+        <span class="tag">函数接口：int update_score(struct student *p, int n, int num, int course, int score)</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                输入 <code class="inline">n</code>（n&lt;50）个学生的成绩信息，再输入一个学生的学号、课程以及成绩，
+                在自定义函数 <code class="inline">update_score()</code> 中修改该学生指定课程的成绩。
+            </p>
+
+            <h3 class="sec">函数接口定义</h3>
+<pre><code><span class="kw">int</span> <span class="fn">update_score</span>(<span class="kw">struct</span> student *p, <span class="kw">int</span> n, <span class="kw">int</span> num, <span class="kw">int</span> course, <span class="kw">int</span> score);</code></pre>
+            <p>
+                其中 <code class="inline">p</code> 是结构指针，<code class="inline">n</code> 是学生个数，<code class="inline">course</code> 是课程序号，
+                <code class="inline">score</code> 是修改后的课程成绩。函数须返回指定学生的顺序位置，如果查无此人，返回 -1。
+            </p>
+
+            <h3 class="sec">裁判测试程序样例</h3>
+<pre><code>#include &lt;stdio.h&gt;
+
+struct student{
+    int num;
+    char name[10];
+    int math, english, computer;
+};
+
+int update_score(struct student *p, int n, int num, int course, int score);
+
+int main(void)
+{
+    int i, pos, n, num, course, score;
+    struct student students[50];
+
+    scanf("%d", &amp;n);
+    for(i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;students[i].num);
+        scanf("%s", students[i].name);
+        scanf("%d", &amp;students[i].math);
+        scanf("%d", &amp;students[i].english);
+        scanf("%d", &amp;students[i].computer);
+    }
+
+    scanf("%d", &amp;num);
+    scanf("%d", &amp;course);
+    scanf("%d", &amp;score);
+
+    pos = update_score(students, n, num, course, score);
+
+    if(pos == -1)
+        printf("Not found!\n");
+    else
+        printf("%d,%d,%d,%d\n", students[pos].num, students[pos].math,
+               students[pos].english, students[pos].computer);
+
+    return 0;
+}
+
+/* 请在这里填写答案 */</code></pre>
+            <span class="embed-note">你只需要提交 update_score 函数的实现</span>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+101 Zhang 78 87 85
+102 Wang 91 88 90
+103 Li 75 90 84
+102 2 89</div>
+                <div><span class="lbl">输出样例</span>102,91,89,90</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、读懂主函数：返回值到底是什么</h3>
+        <div class="think">
+            <b>关键观察：</b>主函数直接写了 <code class="inline">students[pos]</code>。所以 <code class="inline">pos</code> 必须是
+            <b>合法的数组下标</b>（0 到 n-1）。<br><br>
+            <b>反推：</b>如果函数返回的是"1 表示第 1 个学生"，那么主函数访问 <code class="inline">students[1]</code>，
+            实际取到的是数组的第 2 个元素，整体错位一格。<b>所以必须返回下标 i，不是 i+1。</b>
+        </div>
+
+        <h3 class="sec">二、course 到成员名的映射</h3>
+        <table>
+            <tr><th>course</th><th>对应成员</th><th>说明</th></tr>
+            <tr><td>1</td><td><code>math</code></td><td>数学</td></tr>
+            <tr><td>2</td><td><code>english</code></td><td>英语</td></tr>
+            <tr><td>3</td><td><code>computer</code></td><td>计算机</td></tr>
+        </table>
+
+        <h3 class="sec">三、完整参考代码</h3>
+<pre><code><span class="kw">int</span> <span class="fn">update_score</span>(<span class="kw">struct</span> student *p, <span class="kw">int</span> n,
+                 <span class="kw">int</span> num, <span class="kw">int</span> course, <span class="kw">int</span> score)
+{
+    <span class="kw">int</span> i;
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (p[i].num == num) {
+            <span class="kw">switch</span> (course) {
+                <span class="kw">case</span> <span class="num">1</span>: p[i].math     = score; <span class="kw">break</span>;
+                <span class="kw">case</span> <span class="num">2</span>: p[i].english  = score; <span class="kw">break</span>;
+                <span class="kw">case</span> <span class="num">3</span>: p[i].computer = score; <span class="kw">break</span>;
+                <span class="kw">default</span>: <span class="kw">return</span> -<span class="num">1</span>;
+            }
+            <span class="kw">return</span> i;
+        }
+    }
+    <span class="kw">return</span> -<span class="num">1</span>;
+}</code></pre>
+
+        <h3 class="sec">四、易错点剖析</h3>
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：返回 i+1（当成序号）</span>
+<pre><code><span class="kw">if</span> (p[i].num == num) <span class="kw">return</span> i + <span class="num">1</span>;</code></pre>
+                <p style="font-size:14px;">主函数 <code class="inline">students[pos]</code> 会错位一格。</p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：返回下标 i</span>
+<pre><code><span class="kw">if</span> (p[i].num == num) <span class="kw">return</span> i;</code></pre>
+            </div>
+        </div>
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：return -1 写进循环</span>
+<pre><code><span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+    <span class="kw">if</span> (p[i].num == num) <span class="kw">return</span> i;
+    <span class="kw">else</span> <span class="kw">return</span> -<span class="num">1</span>;   <span class="cmt">/* 第一个不匹配就返回了 */</span>
+}</code></pre>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：循环结束后兜底</span>
+<pre><code><span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    <span class="kw">if</span> (p[i].num == num) <span class="kw">return</span> i;
+<span class="kw">return</span> -<span class="num">1</span>;</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 3. 自动售货机 ================= -->
+    <div class="card" id="p3">
+        <h2><span class="no">3</span>自动售货机</h2>
+        <span class="tag">函数接口：void menu(...);  void order(...);</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>自动售货机内有多种商品（最多不超过 50 种）供人购买，可以定义如下结构体类型来表示商品信息：</p>
+<pre><code><span class="kw">struct</span> product {
+    <span class="kw">int</span>    id;
+    <span class="kw">char</span>   name[<span class="num">20</span>];
+    <span class="kw">double</span> price;
+};</code></pre>
+            <p>本题要求编写 2 个函数，分别用于显示售货机内的商品、计算所购买商品的总价格。</p>
+
+            <h3 class="sec">函数接口定义</h3>
+<pre><code><span class="kw">void</span> <span class="fn">menu</span>(<span class="kw">struct</span> product p[], <span class="kw">int</span> n);
+<span class="kw">void</span> <span class="fn">order</span>(<span class="kw">struct</span> product p[], <span class="kw">int</span> n);</code></pre>
+            <ul>
+                <li><code class="inline">menu()</code>：按 <b>[商品编号] 商品名称 商品单价</b> 形式分行显示菜单。</li>
+                <li><code class="inline">order()</code>：循环读入编号和数量，按 <b>商品名称 * 数量 = 价格</b> 输出，遇 0 结束，
+                    最后输出总价格（保留 1 位小数）。</li>
+            </ul>
+
+            <h3 class="sec">裁判测试程序样例</h3>
+<pre><code>#include&lt;stdio.h&gt;
+
+struct product {
+    int id;
+    char name[20];
+    double price;
+};
+
+void menu(struct product p[], int n);
+void order(struct product p[], int n);
+
+int main()
+{
+    struct product p[20];
+    int n, i;
+
+    scanf("%d", &amp;n);
+    for (i = 0; i &lt; n; i++)
+        scanf("%d %s %lf", &amp;p[i].id, p[i].name, &amp;p[i].price);
+
+    menu(p, n);
+    order(p, n);
+    return 0;
+}
+
+/* 请在这里填写答案 */</code></pre>
+            <span class="embed-note">你只需要提交 menu 与 order 两个函数的实现</span>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+1001 Water 2.0
+1002 OrangeJuice 3.5
+1003 GreenTea 3.0
+1001 2
+1003 1
+0</div>
+                <div><span class="lbl">输出样例</span>[1001] Water 2.0
+[1002] OrangeJuice 3.5
+[1003] GreenTea 3.0
+Water * 2 = 4.0
+GreenTea * 1 = 3.0
+Total = 7.0</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、menu：定长循环</h3>
+<pre><code><span class="kw">void</span> <span class="fn">menu</span>(<span class="kw">struct</span> product p[], <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> i;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+        <span class="fn">printf</span>(<span class="str">"[%d] %s %.1f\n"</span>, p[i].id, p[i].name, p[i].price);
+}</code></pre>
+        <div class="tip">
+            <b>格式：</b>样例是方括号 <code class="inline">[1001]</code>，不是圆括号。格式串必须写 <code class="inline">"[%d] %s %.1f\n"</code>。
+        </div>
+
+        <h3 class="sec">二、order：为什么必须"先读一次，再 while 判断"</h3>
+        <div class="think">
+            <b>核心问题：</b>结束条件是"读到 0"。如果不先读一次，while 里拿什么判断？<br>
+            所以必须：<b>循环外先读一次 → 用这次读到的值判断 → 循环体内处理 → 循环体末尾再读一次</b>。
+            这就是经典的"读-判-处理-再读"结构。
+        </div>
+<pre><code><span class="kw">void</span> <span class="fn">order</span>(<span class="kw">struct</span> product p[], <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> id, num, i;
+    <span class="kw">double</span> total = <span class="num">0.0</span>;
+
+    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;id);
+    <span class="kw">while</span> (id != <span class="num">0</span>) {
+        <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;num);
+
+        <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+            <span class="kw">if</span> (p[i].id == id) {
+                <span class="kw">double</span> sub = p[i].price * num;
+                <span class="fn">printf</span>(<span class="str">"%s * %d = %.1f\n"</span>, p[i].name, num, sub);
+                total += sub;
+                <span class="kw">break</span>;
+            }
+        }
+        <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;id);
+    }
+    <span class="fn">printf</span>(<span class="str">"Total = %.1f\n"</span>, total);
+}</code></pre>
+
+        <h3 class="sec">三、易错点</h3>
+        <div class="warn">
+            <ul style="margin:0;">
+                <li><b>格式不匹配：</b>样例是方括号，不是圆括号。</li>
+                <li><b>total 用 int：</b>金额是小数，必须用 <code class="inline">double</code>；读入 <code class="inline">price</code> 用 <code class="inline">%lf</code>。</li>
+                <li><b>循环内先读后判：</b><code class="inline">id</code> 未初始化就进 while，行为不确定。</li>
+                <li><b>内层查找忘记 break：</b>编号唯一，找到即可跳出。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= 4. 平均分最高 ================= -->
+    <div class="card" id="p4">
+        <h2><span class="no">4</span>输出平均分最高的学生信息</h2>
+        <span class="tag">求最值：记录下标 vs 记录整个结构体</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                假设学生的基本信息包括学号、姓名、三门课程成绩以及个人平均成绩，定义一个能够表示学生信息的结构类型。
+                输入 n（1 ≤ n ≤ 10）个学生的成绩信息，计算并输出平均分最高的学生信息，平均分保留两位小数。
+                如果平均分最高的学生有多个，按输入顺序输出第一个学生的信息。
+            </p>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+101 Zhang 78 87 85
+102 Wang 91 88 90
+103 Li 75 90 84</div>
+                <div><span class="lbl">输出样例</span>num:102, name:Wang, average:89.67</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、这题的三个"坑"藏在题目细节里</h3>
+        <div class="think">
+            <b>坑 1：平均分是"算出来的"。</b><code class="inline">avr</code> 成员没有被 scanf，是读到三门成绩后自己算的。<br><br>
+            <b>坑 2：多个最高分时，要"第一个"。</b>这决定了比较符号：必须用 <code class="inline">&gt;</code>（严格大于），
+            不能用 <code class="inline">&gt;=</code>。<br><br>
+            <b>坑 3：平均分保留两位小数。</b>输出用 <code class="inline">%.2f</code>，<code class="inline">avr</code> 类型必须是 double。
+        </div>
+
+        <h3 class="sec">二、求最值的两种姿势</h3>
+        <p><b>姿势 A：只记录"冠军的下标"。</b></p>
+<pre><code><span class="kw">int</span>    m = <span class="num">0</span>;
+<span class="kw">double</span> max = stu[<span class="num">0</span>].avr;
+
+<span class="kw">for</span> (i = <span class="num">1</span>; i &lt; n; i++)
+    <span class="kw">if</span> (stu[i].avr &gt; max) {        <span class="cmt">/* 严格大于：平手不换人 */</span>
+        max = stu[i].avr;
+        m   = i;
+    }
+<span class="cmt">/* 之后用 stu[m] 就能拿到学号、姓名、平均分 */</span></code></pre>
+
+        <p><b>姿势 B：记录"冠军的完整副本"。</b></p>
+<pre><code><span class="kw">struct</span> Student max = stu[<span class="num">0</span>];
+
+<span class="kw">for</span> (i = <span class="num">1</span>; i &lt; n; i++)
+    <span class="kw">if</span> (stu[i].avr &gt; max.avr)
+        max = stu[i];              <span class="cmt">/* 整个结构体一起复制 */</span>
+
+<span class="fn">printf</span>(<span class="str">"num:%d, name:%s, average:%.2f\n"</span>,
+       max.num, max.name, max.avr);</code></pre>
+
+        <div class="think">
+            <b>两种姿势的本质区别：</b><br>
+            A 记录<b>地址（下标）</b>；B 记录<b>内容（副本）</b>。<br>
+            A 更省空间、适合后续要改元素；B 代码更短更直观。
+        </div>
+
+        <h3 class="sec">三、完整参考代码（姿势 A）</h3>
+<pre><code><span class="cmt">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">struct</span> Student {
+    <span class="kw">int</span>    num;
+    <span class="kw">char</span>   name[<span class="num">20</span>];
+    <span class="kw">int</span>    c1, c2, c3;
+    <span class="kw">double</span> avr;
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>)
+{
+    <span class="kw">struct</span> Student stu[<span class="num">10</span>];
+    <span class="kw">int</span> n, i, m;
+    <span class="kw">double</span> max;
+
+    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">scanf</span>(<span class="str">"%d %s %d %d %d"</span>, &amp;stu[i].num, stu[i].name,
+              &amp;stu[i].c1, &amp;stu[i].c2, &amp;stu[i].c3);
+        stu[i].avr = (stu[i].c1 + stu[i].c2 + stu[i].c3) / <span class="num">3.0</span>;
+    }
+
+    max = stu[<span class="num">0</span>].avr;  m = <span class="num">0</span>;
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt; n; i++)
+        <span class="kw">if</span> (stu[i].avr &gt; max) { max = stu[i].avr;  m = i; }
+
+    <span class="fn">printf</span>(<span class="str">"num:%d, name:%s, average:%.2f\n"</span>,
+           stu[m].num, stu[m].name, stu[m].avr);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+        <h3 class="sec">四、易错点</h3>
+        <div class="warn">
+            <ul style="margin:0;">
+                <li><b>写成 /3：</b>整数除法会丢掉小数，必须写 <code class="inline">/3.0</code>。</li>
+                <li><b>max 初值设 0：</b>应用 <code class="inline">stu[0].avr</code> 作初值。</li>
+                <li><b>用 &gt;=：</b>会导致取到最后一个最高分，与"第一个"要求相反。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= 5. 通讯录排序（按生日） ================= -->
+    <div class="card" id="p5">
+        <h2><span class="no">5</span>通讯录排序（按生日）</h2>
+        <span class="tag">结构体数组排序：按成员比较，按整体交换</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                输入 n 个朋友的信息，包括姓名、生日、电话号码，按照年龄从大到小的顺序依次输出通讯录。
+                题目保证所有人的生日均不相同。
+            </p>
+            <p>
+                输入第一行给出正整数 n（&lt; 10）。随后 n 行，每行按照"姓名 生日 电话号码"格式给出。
+                生日是 yyyymmdd 格式的日期，电话号码是不超过 17 位的数字及 +、- 组成的字符串。
+            </p>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+zhang 19850403 13912345678
+wang 19821020 +86-0571-88018448
+qian 19840619 13609876543</div>
+                <div><span class="lbl">输出样例</span>wang 19821020 +86-0571-88018448
+qian 19840619 13609876543
+zhang 19850403 13912345678</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、把"生日"变成可以比较的数</h3>
+        <div class="think">
+            <b>性质：</b>把 yyyymmdd 当作整数读进来，数值大小与日期先后顺序<b>完全一致</b>。<br>
+            19821020 &lt; 19840619 &lt; 19850403，数值越小 → 出生越早 → <b>年龄越大</b>。<br><br>
+            <b>所以：</b>把 <code class="inline">birth</code> 定义成 <code class="inline">int</code>，比较 <code class="inline">birth</code> 大小就等价于比较年龄。
+        </div>
+
+        <h3 class="sec">二、为什么必须"整体交换"</h3>
+        <p>
+            数组 <code class="inline">a[]</code> 里每个元素是一个完整的记录。排序的目的是让"整条记录"移动到正确位置。
+            只交换 <code class="inline">birth</code> 会导致"人"和"生日"错配，数据完全错乱。
+        </p>
+<pre><code><span class="kw">struct</span> List t = a[j];
+a[j]      = a[j + <span class="num">1</span>];
+a[j + <span class="num">1</span>] = t;</code></pre>
+
+        <h3 class="sec">三、完整参考代码</h3>
+<pre><code><span class="cmt">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">struct</span> List {
+    <span class="kw">char</span> name[<span class="num">11</span>];
+    <span class="kw">int</span>  birth;
+    <span class="kw">char</span> num[<span class="num">18</span>];
+};
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>)
+{
+    <span class="kw">struct</span> List a[<span class="num">10</span>], t;
+    <span class="kw">int</span> n, i, j;
+
+    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+        <span class="fn">scanf</span>(<span class="str">"%s %d %s"</span>, a[i].name, &amp;a[i].birth, a[i].num);
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++)
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; n - <span class="num">1</span> - i; j++)
+            <span class="kw">if</span> (a[j].birth &gt; a[j + <span class="num">1</span>].birth) {
+                t          = a[j];
+                a[j]       = a[j + <span class="num">1</span>];
+                a[j + <span class="num">1</span>] = t;
+            }
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+        <span class="fn">printf</span>(<span class="str">"%s %d %s\n"</span>, a[i].name, a[i].birth, a[i].num);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+        <h3 class="sec">四、易错点</h3>
+        <div class="warn">
+            <ul style="margin:0;">
+                <li><b>只交换 birth：</b>数据错乱，必须整体交换。</li>
+                <li><b>t 类型不对：</b>必须是 <code class="inline">struct List</code>。</li>
+                <li><b>排序方向搞反：</b>用 <code class="inline">&lt;</code> 比较会变成"年龄从小到大"。</li>
+                <li><b>scanf 的 &amp; 问题：</b>字符数组名不加 <code class="inline">&amp;</code>，普通变量要加。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= 6. 评委打分 ================= -->
+    <div class="card" id="p6">
+        <h2><span class="no">6</span>评委打分-n（综合题）</h2>
+        <span class="tag">结构体数组 + 计算 + 排序 + 排名 + 输出</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                学校进行新生知识竞赛，最终 n 名同学进入决赛（n &lt; 20）。学生会邀请了 7 名教授与 10 名学生组成的大众评委
+                一起作为评委。将评委给出的成绩，去掉一个最高分、去掉一个最低分后，计算出各位选手的最终得分，并按排名显示。
+            </p>
+            <p>
+                结构体 <code class="inline">Score</code> 包含编号（id）、姓名（name）、一维数组 value（17 名评委给出的成绩）、
+                最终成绩 finalScore、比赛排名 rank。需要完成 4 个函数：
+                <code class="inline">GetScore</code>、<code class="inline">CalcuScore</code>、<code class="inline">Ranking</code>、<code class="inline">PrintScore</code>。
+            </p>
+
+            <h3 class="sec">函数接口定义</h3>
+<pre><code><span class="kw">void</span> <span class="fn">GetScore</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n);
+<span class="kw">void</span> <span class="fn">CalcuScore</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n);
+<span class="kw">void</span> <span class="fn">Ranking</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n);
+<span class="kw">void</span> <span class="fn">PrintScore</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n);</code></pre>
+
+            <h3 class="sec">裁判测试程序样例</h3>
+<pre><code>#include&lt;stdio.h&gt;
+
+struct Score {
+    /* 请补全结构体定义 */
+};
+
+void GetScore(struct Score grade[], int n);
+void CalcuScore(struct Score grade[], int n);
+void Ranking(struct Score grade[], int n);
+void PrintScore(struct Score grade[], int n);
+
+int main()
+{
+    int n;
+    scanf("%d", &amp;n);
+    struct Score grade[20];
+
+    GetScore(grade, n);
+    CalcuScore(grade, n);
+    Ranking(grade, n);
+    PrintScore(grade, n);
+    return 0;
+}</code></pre>
+            <span class="embed-note">你需要补全结构体定义，并实现四个函数</span>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>10
+20001 Sandy 82 79 87 64 82 75 72 94 80 94 66 82 95 98 83 83 64
+20002 Andy 95 65 83 95 93 65 72 86 66 75 84 73 85 74 84 60 68
+20003 Kimmy 90 68 60 98 64 81 84 81 68 74 69 100 64 96 88 86 78
+20004 Sussan 82 76 89 65 65 88 90 93 62 95 64 64 80 88 69 65 89
+20005 Ryan 93 65 97 80 91 92 92 99 65 91 79 96 100 95 66 85 91
+20006 Jone 74 67 68 94 84 86 91 86 63 62 71 96 92 68 74 96 63
+20007 Tom 75 78 98 61 100 66 97 88 72 83 97 82 71 67 60 75 60
+20008 Pokky 85 73 72 88 81 74 97 81 69 77 66 92 83 78 73 71 68
+20009 Adolph 94 92 81 67 80 92 74 72 81 90 88 67 95 67 84 88 77
+20010 Scott 92 93 88 70 60 85 98 97 66 97 61 97 82 65 74 73 67</div>
+                <div><span class="lbl">输出样例</span>第1名 20005 Ryan 87.47
+第2名 20009 Adolph 81.80
+第3名 20001 Sandy 81.20
+第4名 20010 Scott 80.47
+第5名 20003 Kimmy 79.27
+第6名 20006 Jone 78.47
+第7名 20007 Tom 78.00
+第8名 20002 Andy 77.87
+第9名 20004 Sussan 77.80
+第10名 20008 Pokky 77.67</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、流水线设计</h3>
+<pre><code>输入数据 ──▶ GetScore 填充 grade[] 数组
+              ▼
+         CalcuScore 算 finalScore
+              ▼
+         Ranking 排序并赋 rank
+              ▼
+         PrintScore 输出</code></pre>
+
+        <h3 class="sec">二、结构体设计</h3>
+<pre><code><span class="kw">struct</span> Score {
+    <span class="kw">int</span>    id;
+    <span class="kw">char</span>   name[<span class="num">11</span>];
+    <span class="kw">int</span>    value[<span class="num">17</span>];       <span class="cmt">/* 注意是 17，不是 n */</span>
+    <span class="kw">double</span> finalScore;
+    <span class="kw">int</span>    rank;
+};</code></pre>
+
+        <h3 class="sec">三、四个函数的核心要点</h3>
+        <div class="think">
+            <b>GetScore：</b>内层循环必须是 <code class="inline">j &lt; 17</code>，因为评委固定 17 人，与选手人数 n 无关。<br><br>
+            <b>CalcuScore：</b>一趟遍历同时求 sum、max、min；初值取 <code class="inline">value[0]</code>；最后
+            <code class="inline">(sum-max-min) / 15.0</code>。<br><br>
+            <b>Ranking：</b>冒泡排好序，再令 <code class="inline">rank = i+1</code>。<b>排序后原输入顺序被改变，本题因为 PrintScore 要按名次输出，正合适。</b><br><br>
+            <b>PrintScore：</b>格式串 <code class="inline">"第%d名 %d %s %.2f\n"</code>，逐字符核对样例。
+        </div>
+
+        <h3 class="sec">四、完整参考代码</h3>
+<pre><code><span class="kw">struct</span> Score {
+    <span class="kw">int</span>    id;
+    <span class="kw">char</span>   name[<span class="num">11</span>];
+    <span class="kw">int</span>    value[<span class="num">17</span>];
+    <span class="kw">double</span> finalScore;
+    <span class="kw">int</span>    rank;
+};
+
+<span class="kw">void</span> <span class="fn">GetScore</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> i, j;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">scanf</span>(<span class="str">"%d %s"</span>, &amp;grade[i].id, grade[i].name);
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; <span class="num">17</span>; j++)
+            <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;grade[i].value[j]);
+    }
+}
+
+<span class="kw">void</span> <span class="fn">CalcuScore</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> i, j, sum, max, min, v;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        sum = max = min = grade[i].value[<span class="num">0</span>];
+        <span class="kw">for</span> (j = <span class="num">1</span>; j &lt; <span class="num">17</span>; j++) {
+            v = grade[i].value[j];
+            sum += v;
+            <span class="kw">if</span> (v &gt; max) max = v;
+            <span class="kw">if</span> (v &lt; min) min = v;
+        }
+        grade[i].finalScore = (sum - max - min) / <span class="num">15.0</span>;
+    }
+}
+
+<span class="kw">void</span> <span class="fn">Ranking</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> i, j;
+    <span class="kw">struct</span> Score t;
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++)
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; n - <span class="num">1</span> - i; j++)
+            <span class="kw">if</span> (grade[j].finalScore &lt; grade[j + <span class="num">1</span>].finalScore) {
+                t             = grade[j];
+                grade[j]      = grade[j + <span class="num">1</span>];
+                grade[j + <span class="num">1</span>] = t;
+            }
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+        grade[i].rank = i + <span class="num">1</span>;
+}
+
+<span class="kw">void</span> <span class="fn">PrintScore</span>(<span class="kw">struct</span> Score grade[], <span class="kw">int</span> n)
+{
+    <span class="kw">int</span> i;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+        <span class="fn">printf</span>(<span class="str">"第%d名 %d %s %.2f\n"</span>,
+               grade[i].rank, grade[i].id, grade[i].name, grade[i].finalScore);
+}</code></pre>
+
+        <h3 class="sec">五、易错点（重灾区）</h3>
+        <div class="warn">
+            <ul style="margin:0;">
+                <li><b>内层循环用 n：</b>评委固定 17 人，与选手人数无关。</li>
+                <li><b>sum/max/min 初始化写错：</b><code class="inline">sum = max = min = value[0];</code> 是正确写法。</li>
+                <li><b>整数除法：</b><code class="inline">/15</code> 丢精度，必须 <code class="inline">/15.0</code>。</li>
+                <li><b>printf 格式串错位：</b>3 个占位符配 4 个参数，name 会被当 <code class="inline">%f</code> 输出乱码。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= 7. 通讯录排序（按姓名） ================= -->
+    <div class="card" id="p7">
+        <h2><span class="no">7</span>通讯录排序（按姓名）</h2>
+        <span class="tag">函数接口：void my_sort(struct Records *address, int N)</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                输入 n 个朋友的信息，包括姓名、生日、电话号码。按照<b>姓名依字母序</b>依次输出通讯录。
+                题目保证所有人的姓名均不相同。
+            </p>
+            <p>本题要求：</p>
+            <ol>
+                <li>定义一个结构体类型 <code class="inline">Records</code>，包括三个成员 <code class="inline">name</code>、<code class="inline">birth</code>、<code class="inline">tele</code>。
+                    其中 name 表示姓名（不超过 15 个字符）；birth 表示生日，以 <code class="inline">yyyymmdd</code> 字符串形式存储；
+                    tele 表示电话号码（不超过 20 个字符）。</li>
+                <li>编写 <code class="inline">my_sort</code> 函数，实现按姓名字母序对 n 组信息排序。</li>
+            </ol>
+
+            <h3 class="sec">函数接口定义</h3>
+<pre><code><span class="kw">void</span> <span class="fn">my_sort</span>(<span class="kw">struct</span> Records *address, <span class="kw">int</span> N);</code></pre>
+            <p>其中 <code class="inline">N</code> 和 <code class="inline">address</code> 都是用户传入的参数，<code class="inline">address</code> 是结构体数组的起始地址。</p>
+
+            <h3 class="sec">裁判测试程序样例</h3>
+<pre><code>#include&lt;stdio.h&gt;
+#include&lt;stdlib.h&gt;
+
+struct Records {
+    /* 请补全结构体定义 */
+};
+
+void my_sort(struct Records *address, int N);
+
+int main()
+{
+    struct Records book[10], t;
+    int i, n;
+    scanf("%d", &amp;n);
+    for(i = 0; i &lt; n; i++){
+        scanf("%s %s %s", book[i].name, book[i].birth, book[i].tele);
+    }
+    my_sort(book, n);
+    for(i = 0; i &lt; n; i++){
+        printf("%s %s %s\n", book[i].name, book[i].birth, book[i].tele);
+    }
+    return 0;
+}</code></pre>
+            <span class="embed-note">你需要补全结构体定义，并实现 my_sort 函数</span>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+zhao 20011013 13986123456
+qian 20020120 +86-027-87654321
+sun 20000601 18987654321</div>
+                <div><span class="lbl">输出样例</span>qian 20020120 +86-027-87654321
+sun 20000601 18987654321
+zhao 20011013 13986123456</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、这题和第 5 题的联系与区别</h3>
+        <div class="think">
+            <b>相同点：</b>都是结构体数组排序，都需要"按某个成员比较、整体交换"。<br><br>
+            <b>关键区别：</b>第 5 题比较的是 <code class="inline">int birth</code>，可以直接用 <code class="inline">&gt;</code> 比较；
+            本题比较的是 <b>字符串 name</b>，<b>C 语言不能用 <code class="inline">&gt;</code> 或 <code class="inline">&lt;</code> 直接比字符串</b>——
+            必须用 <code class="inline">strcmp</code>。这就是本题最核心的考点。
+        </div>
+
+        <h3 class="sec">二、为什么字符串不能用 &gt; / &lt; / == 比较</h3>
+        <p>
+            在 C 里，数组名（包括 <code class="inline">char name[]</code>）在使用时会退化为<b>首元素地址</b>。
+            写 <code class="inline">name1 &gt; name2</code> 比较的是<b>两个地址的大小</b>，而不是字符串的内容，
+            结果毫无意义。
+        </p>
+        <table>
+            <tr><th>表达式</th><th>实际比较的是什么</th><th>结果</th></tr>
+            <tr><td><code>name1 == name2</code></td><td>两个字符数组的首地址是否相同</td><td>永远为 0（除非是同一数组）</td></tr>
+            <tr><td><code>name1 &gt; name2</code></td><td>两个首地址谁大谁小</td><td>由内存布局决定，无意义</td></tr>
+            <tr><td><code>strcmp(name1, name2)</code></td><td>逐字符比较内容</td><td>&lt;0、==0、&gt;0，语义明确</td></tr>
+        </table>
+
+        <h3 class="sec">三、strcmp 的返回值语义</h3>
+        <p>
+            <code class="inline">strcmp(a, b)</code> 按<b>字典序</b>逐字符比较 ASCII 值：
+        </p>
+        <table>
+            <tr><th>返回值</th><th>含义</th><th>判断语句写法</th></tr>
+            <tr><td>负数</td><td>a 排在 b 前面</td><td><code>strcmp(a,b) &lt; 0</code></td></tr>
+            <tr><td>0</td><td>a 和 b 完全相同</td><td><code>strcmp(a,b) == 0</code></td></tr>
+            <tr><td>正数</td><td>a 排在 b 后面</td><td><code>strcmp(a,b) &gt; 0</code></td></tr>
+        </table>
+        <div class="tip">
+            <b>注意大小写：</b>ASCII 中大写字母（65~90）比小写字母（97~122）小，所以 <code class="inline">strcmp("Zhao", "qian") &lt; 0</code>。
+            本题样例全小写，不用操心；但如果输入大小写混合，字母序是按 ASCII 排的。
+        </div>
+
+        <h3 class="sec">四、结构体设计：字符串的数组长度</h3>
+        <p>
+            题目明确了每个字段的最大长度。C 字符串结尾要留一个 <code class="inline">'\0'</code>，所以数组长度要 <b>比最大字符数多 1</b>：
+        </p>
+        <table>
+            <tr><th>字段</th><th>最大长度</th><th>数组长度</th><th>原因</th></tr>
+            <tr><td>name</td><td>15</td><td><code>char name[16]</code></td><td>15 个字符 + '\0'</td></tr>
+            <tr><td>birth</td><td>8（yyyymmdd）</td><td><code>char birth[9]</code></td><td>8 个字符 + '\0'</td></tr>
+            <tr><td>tele</td><td>20</td><td><code>char tele[21]</code></td><td>20 个字符 + '\0'</td></tr>
+        </table>
+        <div class="warn">
+            <b>为什么 birth 用字符串而不是 int？</b>题面明确要求"以 yyyyymmdd 字符串形式存储"。虽然用 int 也能排序，但本题要求字符串，
+            所以比较时也要用 <code class="inline">strcmp</code>。好在 yyyymmdd 的字符串字典序和日期顺序一致，用 strcmp 也能正确排序。
+        </div>
+
+        <h3 class="sec">五、排序算法：选择排序最直接</h3>
+        <p>
+            参考代码用的是"选择排序"的变体：外层 i 从 0 到 N-2，内层 j 从 i+1 到 N-1，
+            每轮把 [i, N) 里最小的记录放到位置 i。
+        </p>
+<pre><code><span class="kw">for</span> (i = <span class="num">0</span>; i &lt; N - <span class="num">1</span>; i++)
+    <span class="kw">for</span> (j = i + <span class="num">1</span>; j &lt; N; j++)
+        <span class="kw">if</span> (strcmp(address[i].name, address[j].name) &gt; <span class="num">0</span>) {
+            <span class="cmt">/* address[i] 比 address[j] 大 → 交换，让小的到前面 */</span>
+            <span class="kw">struct</span> Records t = address[i];
+            address[i] = address[j];
+            address[j] = t;
+        }</code></pre>
+        <div class="think">
+            <b>为什么内层是 j = i+1 而不是 j = 0？</b><br>
+            选择排序的思路是"每轮从待排区找最小的放到已排区末尾"。已经排好的 [0, i) 不需要再比，所以从 i+1 开始。<br><br>
+            <b>和第 5 题的冒泡有什么区别？</b><br>
+            冒泡是相邻交换，每轮把最大/最小的"冒"到一端；选择是"找到最小的直接换到位置 i"。
+            本题参考代码表面上是两层循环，实质是选择排序，两种都能得到正确结果。
+        </div>
+
+        <h3 class="sec">六、完整参考代码</h3>
+<pre><code><span class="cmt">#include &lt;string.h&gt;</span>
+
+<span class="kw">struct</span> Records {
+    <span class="kw">char</span> name[<span class="num">16</span>];       <span class="cmt">/* 15 字符 + '\0' */</span>
+    <span class="kw">char</span> birth[<span class="num">9</span>];        <span class="cmt">/* yyyymmdd 8 字符 + '\0' */</span>
+    <span class="kw">char</span> tele[<span class="num">21</span>];        <span class="cmt">/* 20 字符 + '\0' */</span>
+};
+
+<span class="kw">void</span> <span class="fn">my_sort</span>(<span class="kw">struct</span> Records *address, <span class="kw">int</span> N)
+{
+    <span class="kw">int</span> i, j;
+    <span class="kw">struct</span> Records t;
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; N - <span class="num">1</span>; i++)
+        <span class="kw">for</span> (j = i + <span class="num">1</span>; j &lt; N; j++)
+            <span class="kw">if</span> (strcmp(address[i].name, address[j].name) &gt; <span class="num">0</span>) {
+                t           = address[i];
+                address[i]  = address[j];
+                address[j]  = t;
+            }
+}</code></pre>
+
+        <h3 class="sec">七、易错点剖析</h3>
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：直接比较字符串</span>
+<pre><code><span class="kw">if</span> (address[i].name &gt; address[j].name) { ... }</code></pre>
+                <p style="font-size:14px;">
+                    比较的是两个<b>数组首地址</b>，不是字符串内容。编译器可能直接报错"operands of &gt; are pointers"。
+                </p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：用 strcmp</span>
+<pre><code><span class="kw">if</span> (strcmp(address[i].name, address[j].name) &gt; <span class="num">0</span>) { ... }</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：用 == 判断相等</span>
+<pre><code><span class="kw">if</span> (address[i].name == address[j].name) { ... }</code></pre>
+                <p style="font-size:14px;">比较的是地址，几乎永远为假。</p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：strcmp 判等于 0</span>
+<pre><code><span class="kw">if</span> (strcmp(address[i].name, address[j].name) == <span class="num">0</span>) { ... }</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：数组长度不够</span>
+<pre><code><span class="kw">char</span> name[<span class="num">15</span>];        <span class="cmt">/* 15 字符 + '\0' 放不下 */</span>
+<span class="kw">char</span> birth[<span class="num">8</span>];         <span class="cmt">/* 8 字符 + '\0' 放不下 */</span></code></pre>
+                <p style="font-size:14px;">长度不够时，字符串会溢出到相邻成员，导致数据错乱或崩溃。</p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：长度 + 1</span>
+<pre><code><span class="kw">char</span> name[<span class="num">16</span>];
+<span class="kw">char</span> birth[<span class="num">9</span>];
+<span class="kw">char</span> tele[<span class="num">21</span>];</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：只交换 name</span>
+<pre><code><span class="fn">strcpy</span>(t.name, address[i].name);
+<span class="fn">strcpy</span>(address[i].name, address[j].name);
+<span class="fn">strcpy</span>(address[j].name, t.name);</code></pre>
+                <p style="font-size:14px;">只换了姓名，birth 和 tele 还是原来那个人，数据错乱。</p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：整体交换</span>
+<pre><code>t          = address[i];
+address[i] = address[j];
+address[j] = t;</code></pre>
+                <p style="font-size:14px;">结构体整体赋值，三个成员一起换。t 必须是 <code class="inline">struct Records</code> 类型。</p>
+            </div>
+        </div>
+
+        <div class="warn">
+            <b>其他高频错误：</b>
+            <ul style="margin:6px 0 0;">
+                <li><b>忘记 <code class="inline">#include &lt;string.h&gt;</code>：</b>用 strcmp 必须包含头文件。</li>
+                <li><b>strcmp 返回值语义搞反：</b><code class="inline">&gt; 0</code> 表示 a 比 b 大，要交换让小的到前面。</li>
+                <li><b>内层循环写成 j = 0：</b>会重复比较已排好的元素，虽然结果通常对，但效率低。</li>
+            </ul>
+        </div>
+
+        <div class="ok">
+            <b>样例走查：</b>输入 3 条，name 分别是 zhao、qian、sun。
+            <br>i=0, j=1：strcmp("zhao", "qian") &gt; 0 → 交换 → [qian, zhao, sun]
+            <br>i=0, j=2：strcmp("qian", "sun") &lt; 0 → 不换 → [qian, zhao, sun]
+            <br>i=1, j=2：strcmp("zhao", "sun") &gt; 0 → 交换 → [qian, sun, zhao]
+            <br>最终顺序 qian、sun、zhao，与样例输出一致 ✓。
+        </div>
+    </div>
+
+    <!-- ================= 8. 查找书籍 ================= -->
+    <div class="card" id="p8">
+        <h2><span class="no">8</span>查找书籍</h2>
+        <span class="tag">字符串整行输入 + 求最值 + 结构体整体复制</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                给定 n 本书的名称和定价，本题要求编写程序，查找并输出其中定价最高和最低的书的名称和定价。
+            </p>
+
+            <h3 class="sec">输入格式</h3>
+            <p>
+                输入第一行给出正整数 n（&lt; 10），随后给出 n 本书的信息。每本书在一行中给出书名，
+                即长度不超过 30 的字符串，随后一行中给出正实数价格。题目保证没有同样价格的书。
+            </p>
+
+            <h3 class="sec">输出格式</h3>
+            <p>在一行中按照"价格，书名"的格式先后输出价格最高和最低的书。价格保留 2 位小数。</p>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+Programming in C
+21.5
+Programming in VB
+18.5
+Programming in Delphi
+25.0</div>
+                <div><span class="lbl">输出样例</span>25.00, Programming in Delphi
+18.50, Programming in VB</div>
+            </div>
+
+            <div class="tip" style="margin-top:14px;">
+                <b>注意：</b>① 书价必须用 double 类型。② 当 n 为 1 时，最高和最低都要输出。
+            </div>
+        </div>
+
+        <h3 class="sec">一、输入的特殊性：书名含空格</h3>
+        <div class="think">
+            <b>关键观察：</b>样例里的书名 <code class="inline">"Programming in C"</code> 中间有空格。
+            如果还用 <code class="inline">scanf("%s", title)</code>，只会读到 "Programming"，后面 "in C" 被丢掉，
+            整个输入流立刻错位。<br><br>
+            <b>所以必须用整行读取：</b><code class="inline">gets()</code> 或 <code class="inline">fgets()</code>。
+            题目的参考代码用的是 <code class="inline">gets</code>，我们以它为例讲解（注意：gets 在新标准中已被废弃，
+            考试/教学中常见，实际工程应用 <code class="inline">fgets</code> 替代）。
+        </div>
+
+        <h3 class="sec">二、为什么需要两次 getchar()</h3>
+        <p>看输入的结构：</p>
+<pre><code>3              ← 第一行：n
+Programming in C   ← 第二行：书名
+21.5           ← 第三行：价格
+Programming in VB  ← 第四行：书名
+18.5           ← 第五行：价格
+...</code></pre>
+        <p>
+            如果只写 <code class="inline">scanf("%d", &amp;n)</code>，n 读到了，但输入缓冲区里还留着 <b>数字后面的换行符 '\n'</b>。
+            如果紧接着就 <code class="inline">gets(title)</code>，gets 会把这个 '\n' 当成一个空行读进来，title 变成空字符串。
+            所以必须<b>用一次 getchar() 把换行符吃掉</b>。
+        </p>
+        <p>同样，<code class="inline">scanf("%lf", &amp;price)</code> 读完后，缓冲区里也残留了一个换行符，
+        下一次 gets 之前也要 <code class="inline">getchar()</code> 清掉。于是形成"一读一清"的节奏：</p>
+<pre><code><span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+<span class="fn">getchar</span>();                            <span class="cmt">/* 清掉 n 后面的换行 */</span>
+<span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+    <span class="fn">gets</span>(b[i].title);                <span class="cmt">/* 读一整行书名 */</span>
+    <span class="fn">scanf</span>(<span class="str">"%lf"</span>, &amp;b[i].price);
+    <span class="fn">getchar</span>();                        <span class="cmt">/* 清掉价格后面的换行 */</span>
+}</code></pre>
+
+        <h3 class="sec">三、求最高价和最低价：整体复制结构体</h3>
+        <p>
+            题目要求输出"价格 + 书名"，两个信息在同一个结构体里。所以最自然的做法是<b>记录整个结构体副本</b>，
+            而不是分开记录"最高价"和"最高价对应的书名"。
+        </p>
+<pre><code><span class="kw">struct</span> book max, min;
+max = min = b[<span class="num">0</span>];          <span class="cmt">/* 都先假设第 0 本 */</span>
+
+<span class="kw">for</span> (i = <span class="num">1</span>; i &lt; n; i++) {
+    <span class="kw">if</span> (b[i].price &gt; max.price)   max = b[i];   <span class="cmt">/* 找到更高的 */</span>
+    <span class="kw">if</span> (b[i].price &lt; min.price)   min = b[i];   <span class="cmt">/* 找到更低的 */</span>
+}</code></pre>
+        <div class="tip">
+            <b>n = 1 时为什么天然正确？</b>因为循环从 i=1 开始，n=1 时循环体一次都不执行，
+            max 和 min 仍然都是 b[0]，后面输出两次 b[0] 的信息——正好符合"最高和最低都要输出"的要求。
+            <b>不需要专门写 if (n == 1) 的特判。</b>
+        </div>
+
+        <h3 class="sec">四、输出格式</h3>
+        <p>期望输出：<code class="inline">25.00, Programming in Delphi</code>。注意格式串是：</p>
+        <table>
+            <tr><th>内容</th><th>格式符</th></tr>
+            <tr><td>价格（2 位小数）</td><td><code>%.2f</code></td></tr>
+            <tr><td>分隔符 ", "（逗号+空格）</td><td>原样</td></tr>
+            <tr><td>书名</td><td><code>%s</code></td></tr>
+            <tr><td>换行</td><td><code>\n</code></td></tr>
+        </table>
+
+        <h3 class="sec">五、完整参考代码</h3>
+<pre><code><span class="cmt">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;</span>
+
+<span class="kw">struct</span> book{
+    <span class="kw">char</span>   title[<span class="num">31</span>];        <span class="cmt">/* 30 字符 + '\0' */</span>
+    <span class="kw">double</span> price;            <span class="cmt">/* 必须是 double */</span>
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n;
+    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+    <span class="fn">getchar</span>();                <span class="cmt">/* 清掉 n 后的换行 */</span>
+
+    <span class="kw">struct</span> book b[n];
+    <span class="kw">int</span> i;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">gets</span>(b[i].title);    <span class="cmt">/* 整行读入书名 */</span>
+        <span class="fn">scanf</span>(<span class="str">"%lf"</span>, &amp;b[i].price);
+        <span class="fn">getchar</span>();            <span class="cmt">/* 清掉价格后的换行 */</span>
+    }
+
+    <span class="kw">struct</span> book max, min;
+    max = min = b[<span class="num">0</span>];
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (max.price &lt; b[i].price)  max = b[i];
+        <span class="kw">if</span> (min.price &gt; b[i].price)  min = b[i];
+    }
+
+    <span class="fn">printf</span>(<span class="str">"%.2f, %s\n"</span>, max.price, max.title);
+    <span class="fn">printf</span>(<span class="str">"%.2f, %s"</span>,   min.price, min.title);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+        <h3 class="sec">六、易错点剖析</h3>
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：用 scanf("%s") 读书名</span>
+<pre><code><span class="fn">scanf</span>(<span class="str">"%s"</span>, b[i].title);</code></pre>
+                <p style="font-size:14px;">
+                    "Programming in C" 只能读到 "Programming"，后面 "in C" 污染后续价格读取。
+                </p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：整行读取</span>
+<pre><code><span class="fn">gets</span>(b[i].title);
+<span class="cmt">/* 或用 fgets(b[i].title, 31, stdin); */</span></code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：忘记 getchar</span>
+<pre><code><span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+<span class="fn">gets</span>(b[<span class="num">0</span>].title);   <span class="cmt">/* 读到空字符串！ */</span></code></pre>
+                <p style="font-size:14px;">
+                    n 后面的 '\n' 被 gets 读走了，书名读成空行，价格读到 "Programming in C" 里，
+                    整个输入全乱。
+                </p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：每次换行都要清</span>
+<pre><code><span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+<span class="fn">getchar</span>();
+<span class="kw">for</span> (...) {
+    <span class="fn">gets</span>(b[i].title);
+    <span class="fn">scanf</span>(<span class="str">"%lf"</span>, &amp;b[i].price);
+    <span class="fn">getchar</span>();
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：价格用 int/float</span>
+<pre><code><span class="kw">int</span> price;      <span class="cmt">/* 21.5 变成 21，精度丢失 */</span>
+<span class="kw">float</span> price;    <span class="cmt">/* 精度不够，可能比较出错 */</span></code></pre>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：double</span>
+<pre><code><span class="kw">double</span> price;
+<span class="fn">scanf</span>(<span class="str">"%lf"</span>, &amp;b[i].price);</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：分开记录价格和书名</span>
+<pre><code><span class="kw">double</span> maxPrice = b[<span class="num">0</span>].price;
+<span class="kw">char</span>   maxTitle[<span class="num">31</span>] = ...;   <span class="cmt">/* 要多维护一个变量 */</span></code></pre>
+                <p style="font-size:14px;">
+                    每次更新要同时更新价格和书名两个变量，漏一个就出错。结构体整体复制一步搞定。
+                </p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：整体复制结构体</span>
+<pre><code><span class="kw">struct</span> book max = b[<span class="num">0</span>];
+<span class="kw">if</span> (b[i].price &gt; max.price)  max = b[i];</code></pre>
+            </div>
+        </div>
+
+        <div class="warn">
+            <b>关于 gets 的提示：</b><code class="inline">gets()</code> 不检查目标缓冲区大小，存在溢出风险，
+            现代 C 标准已经移除。实际工程请用 <code class="inline">fgets(title, 31, stdin)</code>，
+            并注意 fgets 会把换行符也读进去（可用 <code class="inline">title[strcspn(title, "\n")] = '\0';</code> 去掉）。
+            但本题很多教学平台仍接受 gets，以题目给的参考代码为准。
+        </div>
+
+        <div class="ok">
+            <b>样例走查：</b>
+            <br>n=3，getchar 清掉换行。
+            <br>i=0：gets 读到 "Programming in C"，scanf 读到 21.5，getchar 清换行。
+            <br>i=1：读到 "Programming in VB"、18.5。
+            <br>i=2：读到 "Programming in Delphi"、25.0。
+            <br>max=min=b[0]；i=1：18.5 &lt; 25.0，max 不变；18.5 &lt; 21.5? 否，min 变 b[1]。
+            <br>i=2：25.0 &gt; 21.5，max 变 b[2]；25.0 &lt; 18.5? 否，min 保持 b[1]。
+            <br>输出最高 25.00、最低 18.50，与样例一致 ✓。
+        </div>
+    </div>
+
+    <!-- ================= 9. 计算职工工资 ================= -->
+    <div class="card" id="p9">
+        <h2><span class="no">9</span>计算职工工资</h2>
+        <span class="tag">结构体成员数组 + 边读边算</span>
+
+        <div class="stem">
+            <h3 class="sec">题目描述</h3>
+            <p>
+                给定 N 个职员的信息，包括姓名、基本工资、浮动工资和支出，要求编写程序顺序输出每位职员的姓名和实发工资
+                （实发工资 = 基本工资 + 浮动工资 - 支出）。
+            </p>
+
+            <h3 class="sec">输入格式</h3>
+            <p>
+                输入在一行中给出正整数 N。随后 N 行，每行给出一位职员的信息，格式为"姓名 基本工资 浮动工资 支出"，
+                中间以空格分隔。其中"姓名"为长度小于 10 的不包含空白字符的非空字符串，其他输入、输出保证在单精度范围内。
+            </p>
+
+            <h3 class="sec">输出格式</h3>
+            <p>按照输入顺序，每行输出一位职员的姓名和实发工资，间隔一个空格，工资保留 2 位小数。</p>
+
+            <h3 class="sec">输入 / 输出样例</h3>
+            <div class="io">
+                <div><span class="lbl">输入样例</span>3
+zhao 240 400 75
+qian 360 120 50
+zhou 560 150 80</div>
+                <div><span class="lbl">输出样例</span>zhao 565.00
+qian 430.00
+zhou 630.00</div>
+            </div>
+        </div>
+
+        <h3 class="sec">一、结构体设计：为什么用一个数组存 4 个数</h3>
+        <p>
+            这名同学的设计很巧妙：<b>不把 salary1、salary2、salary3 写成三个独立成员，而是用一个长度 4 的数组</b>：
+        </p>
+<pre><code><span class="kw">struct</span> clerk {
+    <span class="kw">char</span>  name[<span class="num">10</span>];
+    <span class="kw">float</span> salary[<span class="num">4</span>];      <span class="cmt">/* [0]基本 [1]浮动 [2]支出 [3]实发 */</span>
+};</code></pre>
+        <div class="think">
+            <b>好处 1：</b>循环读前两个工资时，<code class="inline">salary[j]</code> 直接用 j 下标，代码简洁。<br>
+            <b>好处 2：</b>实发工资也用 <code class="inline">salary[3]</code> 统一存放，最后输出一个数组元素即可。<br>
+            <b>代价：</b>需要记住每个下标的含义，可读性不如三个命名成员（salary_basic、salary_float、salary_expense）。
+            考试场景下这种写法没问题，工程中更推荐命名成员。
+        </div>
+
+        <h3 class="sec">二、边读边算：三个输入 + 一个累加器</h3>
+        <p>
+            每个职工读 4 个值，其中前 3 个是输入，第 4 个是算出来的。核心思路是：
+            <b>在读取的过程中同步维护"实发工资"累加器 salary[3]</b>。
+        </p>
+        <table>
+            <tr><th>读入值</th><th>放入位置</th><th>对 salary[3] 的操作</th></tr>
+            <tr><td>基本工资</td><td>salary[0]</td><td>+= salary[0]</td></tr>
+            <tr><td>浮动工资</td><td>salary[1]</td><td>+= salary[1]</td></tr>
+            <tr><td>支出</td><td>salary[2]</td><td>-= salary[2]</td></tr>
+        </table>
+
+        <h3 class="sec">三、循环的巧妙写法</h3>
+        <p>参考代码用一个 for 循环读完前两个值，然后单独读第三个值。看这段：</p>
+<pre><code><span class="fn">scanf</span>(<span class="str">"%s"</span>, staff[i].name);
+staff[i].salary[<span class="num">3</span>] = <span class="num">0</span>;             <span class="cmt">/* 实发工资先清 0 */</span>
+
+<span class="kw">for</span> (j = <span class="num">0</span>; j &lt; <span class="num">2</span>; j++) {
+    <span class="fn">scanf</span>(<span class="str">"%f"</span>, &amp;staff[i].salary[j]);
+    staff[i].salary[<span class="num">3</span>] += staff[i].salary[j];  <span class="cmt">/* 累加基本和浮动 */</span>
+}
+
+<span class="fn">scanf</span>(<span class="str">"%f"</span>, &amp;staff[i].salary[j]);        <span class="cmt">/* 此时 j == 2，读支出 */</span>
+staff[i].salary[<span class="num">3</span>] -= staff[i].salary[j];    <span class="cmt">/* 减去支出 */</span></code></pre>
+        <div class="think">
+            <b>关键点 1：</b>for 循环结束后，<code class="inline">j</code> 的值是 2（循环条件 <code class="inline">j &lt; 2</code> 不成立时退出）。
+            所以后面可以直接用 <code class="inline">salary[j]</code> 表示 <code class="inline">salary[2]</code>，不用再写常数 2。<br><br>
+            <b>关键点 2：</b>如果 for 里写 <code class="inline">j &lt; 3</code>，那 j 最后会变成 3，第三次读入的就是 salary[2]，
+            但"减去支出"的逻辑就无法统一写。<b>用 j &lt; 2 + 单独处理第三个</b>，是因为前两个加、第三个减，操作不同。
+        </div>
+
+        <h3 class="sec">四、完整参考代码</h3>
+<pre><code><span class="cmt">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">struct</span> clerk {
+    <span class="kw">char</span>  name[<span class="num">10</span>];
+    <span class="kw">float</span> salary[<span class="num">4</span>];      <span class="cmt">/* [0]基本 [1]浮动 [2]支出 [3]实发 */</span>
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n;
+    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+    <span class="kw">struct</span> clerk staff[n];
+
+    <span class="kw">int</span> i, j;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">scanf</span>(<span class="str">"%s"</span>, staff[i].name);
+        staff[i].salary[<span class="num">3</span>] = <span class="num">0</span>;                     <span class="cmt">/* 实发工资先清零 */</span>
+
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; <span class="num">2</span>; j++) {
+            <span class="fn">scanf</span>(<span class="str">"%f"</span>, &amp;staff[i].salary[j]);
+            staff[i].salary[<span class="num">3</span>] += staff[i].salary[j];  <span class="cmt">/* 加上基本、浮动 */</span>
+        }
+
+        <span class="fn">scanf</span>(<span class="str">"%f"</span>, &amp;staff[i].salary[j]);           <span class="cmt">/* j == 2，读支出 */</span>
+        staff[i].salary[<span class="num">3</span>] -= staff[i].salary[j];       <span class="cmt">/* 减去支出 */</span>
+    }
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+        <span class="fn">printf</span>(<span class="str">"%s %.2f\n"</span>, staff[i].name, staff[i].salary[<span class="num">3</span>]);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre>
+
+        <p><b>更直白的等价写法（推荐初学）：</b>用三个命名清晰的成员代替数组，可读性更高。</p>
+<pre><code><span class="kw">struct</span> clerk {
+    <span class="kw">char</span>  name[<span class="num">10</span>];
+    <span class="kw">float</span> basic;         <span class="cmt">/* 基本工资 */</span>
+    <span class="kw">float</span> bonus;         <span class="cmt">/* 浮动工资 */</span>
+    <span class="kw">float</span> expense;       <span class="cmt">/* 支出     */</span>
+    <span class="kw">float</span> net;           <span class="cmt">/* 实发工资 */</span>
+};
+
+<span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) {
+    <span class="fn">scanf</span>(<span class="str">"%s %f %f %f"</span>, staff[i].name,
+          &amp;staff[i].basic, &amp;staff[i].bonus, &amp;staff[i].expense);
+    staff[i].net = staff[i].basic + staff[i].bonus - staff[i].expense;
+}
+
+<span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    <span class="fn">printf</span>(<span class="str">"%s %.2f\n"</span>, staff[i].name, staff[i].net);</code></pre>
+
+        <h3 class="sec">五、易错点剖析</h3>
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：salary[3] 未初始化</span>
+<pre><code>staff[i].salary[<span class="num">3</span>] += staff[i].salary[j];
+<span class="cmt">/* 从未清零，读到的是随机值 */</span></code></pre>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：先清零</span>
+<pre><code>staff[i].salary[<span class="num">3</span>] = <span class="num">0</span>;
+<span class="kw">for</span> (j = <span class="num">0</span>; j &lt; <span class="num">2</span>; j++)
+    staff[i].salary[<span class="num">3</span>] += staff[i].salary[j];</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：支出也累加</span>
+<pre><code><span class="kw">for</span> (j = <span class="num">0</span>; j &lt; <span class="num">3</span>; j++)
+    staff[i].salary[<span class="num">3</span>] += staff[i].salary[j];  <span class="cmt">/* 支出被加了 */</span></code></pre>
+                <p style="font-size:14px;">实发 = 基本 + 浮动 - 支出，不是三个都加。</p>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：支出要减</span>
+<pre><code>staff[i].salary[<span class="num">3</span>] -= staff[i].salary[j];</code></pre>
+            </div>
+        </div>
+
+        <div class="cmp">
+            <div class="bad">
+                <span class="ttl">✗ 错误：用 %d 输出 float</span>
+<pre><code><span class="fn">printf</span>(<span class="str">"%s %d\n"</span>, staff[i].name, staff[i].salary[<span class="num">3</span>]);</code></pre>
+            </div>
+            <div class="good">
+                <span class="ttl">✓ 正确：%f</span>
+<pre><code><span class="fn">printf</span>(<span class="str">"%s %.2f\n"</span>, staff[i].name, staff[i].salary[<span class="num">3</span>]);</code></pre>
+            </div>
+        </div>
+
+        <div class="warn">
+            <b>关于 float 和 double：</b>题目说"保证在单精度范围内"，用 float 完全够用。若用 double，
+            读入必须用 <code class="inline">%lf</code>，输出仍用 <code class="inline">%.2f</code>。
+            两者都能过，统一用 float 更贴合题意。
+        </div>
+
+        <div class="ok">
+            <b>样例走查：</b>zhao 240 400 75。
+            <br>salary[3] = 0；读 salary[0]=240，salary[3]=240；
+            <br>读 salary[1]=400，salary[3]=640；读 salary[2]=75，salary[3]=640-75=565。
+            <br>输出 "zhao 565.00"，与样例一致 ✓。
+        </div>
+    </div>
+
+    <!-- ================= 总结 ================= -->
+    <div class="card" id="summary" style="border-top-color:#27ae60;">
+        <h2><span class="no" style="background:#27ae60;">★</span>本讲小结</h2>
+
+        <h3 class="sec">一、拿到结构体题目的思考流程</h3>
+        <ol>
+            <li><b>先读主函数：</b>看主函数怎么调用、怎么消费返回值，这是最权威的"需求说明"。</li>
+            <li><b>数清成员：</b>题面提到的每个字段都要在结构体里有对应的成员；字符串数组长度 = 最大长度 + 1。</li>
+            <li><b>分清角色：</b>哪些函数"负责填数据"，哪些"负责算"，哪些"负责排"，哪些"负责输出"。</li>
+            <li><b>确定参数传递方式：</b>要在函数里改主函数的数据，形参必须是指针/数组。</li>
+            <li><b>最后死磕格式：</b>输出格式串跟样例逐字符对比——括号、空格、逗号、小数位。</li>
+        </ol>
+
+        <h3 class="sec">二、本讲九道题的核心考点</h3>
+        <table>
+            <tr><th>题号</th><th>题型</th><th>核心考点</th></tr>
+            <tr><td>1</td><td>函数题</td><td>指针 + 分支 + 计数器</td></tr>
+            <tr><td>2</td><td>函数题</td><td>按成员查找 + return 位置 + switch</td></tr>
+            <tr><td>3</td><td>函数题</td><td>结构体数组 + 不定长 while + 格式化输出</td></tr>
+            <tr><td>4</td><td>编程题</td><td>求最值（记录下标 vs 整体复制）+ 整数除法</td></tr>
+            <tr><td>5</td><td>编程题</td><td>int 成员比较 + 整体交换 + 排序方向</td></tr>
+            <tr><td>6</td><td>综合题</td><td>流水线函数 + 17 固定循环 + 排序赋名次</td></tr>
+            <tr><td>7</td><td>函数题</td><td><b>strcmp 比较字符串</b> + 选择排序 + 整体交换</td></tr>
+            <tr><td>8</td><td>编程题</td><td><b>整行读字符串</b> + getchar 清换行 + 整体复制</td></tr>
+            <tr><td>9</td><td>编程题</td><td>成员数组 + 边读边算 + 累加器清零</td></tr>
+        </table>
+
+        <h3 class="sec">三、高频易错点速查</h3>
+        <ul>
+            <li>🔴 <b>类型问题：</b>漏写 <code class="inline">struct</code>；<code class="inline">'A'</code> 写成 <code class="inline">"A"</code>；<code class="inline">finalScore</code> 写成 int。</li>
+            <li>🔴 <b>运算符混淆：</b><code class="inline">.</code> 与 <code class="inline">-&gt;</code> 混用；<code class="inline">==</code> 写成 <code class="inline">=</code>；<code class="inline">&gt;</code> 写成 <code class="inline">&gt;=</code> 导致取最后一个。</li>
+            <li>🔴 <b>字符串比较：</b>必须用 <code class="inline">strcmp</code>，不能用 <code class="inline">&gt;</code> / <code class="inline">&lt;</code> / <code class="inline">==</code>。</li>
+            <li>🔴 <b>字符串输入：</b>含空格的书名/整行必须用 <code class="inline">gets</code> 或 <code class="inline">fgets</code>，
+                用 <code class="inline">scanf("%s")</code> 会断在空格处。</li>
+            <li>🔴 <b>清换行：</b>scanf 后接 gets 之前必须 <code class="inline">getchar()</code> 清残留换行。</li>
+            <li>🔴 <b>整数除法：</b>写 <code class="inline">/3</code>、<code class="inline">/15</code> 丢精度，必须 <code class="inline">/3.0</code>、<code class="inline">/15.0</code>。</li>
+            <li>🔴 <b>循环边界：</b>评委固定 17 却写 n；<code class="inline">j &lt; n-1</code> 应写 <code class="inline">j &lt; n-1-i</code>。</li>
+            <li>🔴 <b>结构体交换：</b>只交换一个成员 → 数据错乱，必须整体交换。</li>
+            <li>🔴 <b>初始化：</b>累加器必须清零；求最值初值取 a[0]。</li>
+            <li>🔴 <b>数组长度：</b>字符串数组长度 = 最大字符数 + 1。</li>
+        </ul>
+
+        <div class="think">
+            <b>最后送大家一句话：</b>结构体本身并不难，难的是"<b>把现实问题拆成数据 + 操作</b>"。
+            想清楚"数据长什么样、要对它做什么、做完后怎么呈现"，代码只是把这三件事写出来而已。
+        </div>
+    </div>
+
+    <footer>实验 8 结构体 · 深度习题讲解 &nbsp;|&nbsp; 建议对照裁判测试程序逐题在 Dev-C++ / VS Code 中运行验证</footer>
+</div>
+
+</div>
+
+<!-- ==================== 滚动高亮脚本 ==================== -->
+<script>
+(function () {
+    const links = Array.from(document.querySelectorAll('#sideNav a'));
+    const sections = links
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            links.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    let ticking = false;
+
+    function updateActive() {
+        const line = window.innerHeight * 0.3;
+        let current = sections[0];
+        for (const sec of sections) {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top <= line) {
+                current = sec;
+            } else {
+                break;
+            }
+        }
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+            current = sections[sections.length - 1];
+        }
+        const targetId = current ? current.id : null;
+        links.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + targetId);
+        });
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateActive);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateActive);
+    updateActive();
+})();
+</script>
+
+</body>
+</html>
