@@ -1000,20 +1000,42 @@ f(3)=10</div>
   <section class="slide">
     <div class="s-title">三次调用，c 一直往上加</div>
     <div class="s-body">
-<table class="tb" style="margin-top:0">
-  <thead><tr><th style="width:120px">调用</th><th style="width:180px">a（形参）</th><th style="width:250px">b（auto）</th><th style="width:250px">c（static）</th><th>返回 a+b+c</th></tr></thead>
+<div class="two" style="grid-template-columns:620px 1fr;gap:22px;align-items:start;margin-top:0">
+  <div>
+    <div class="s-sub" style="margin-top:0">f 函数：每调一次，都走这一遍</div>
+<pre class="code" style="font-size:32px;margin-top:8px;line-height:1.3"><span class="kw">int</span> f(<span class="kw">int</span> <b style="color:#ffd36e">a</b>) {
+    <span class="kw">auto int</span> <b style="color:#7ee2b8">b</b>=<span class="num">0</span>;
+    <span class="kw">static int</span> <b style="color:#cbb6ff">c</b>=<span class="num">3</span>;
+    <b style="color:#7ee2b8">b</b>++;  ++<b style="color:#cbb6ff">c</b>;
+    <span class="kw">return</span>(<b style="color:#ffd36e">a</b>+<b style="color:#7ee2b8">b</b>+<b style="color:#cbb6ff">c</b>);
+}</pre>
+    <div class="box tip" style="margin-top:12px;font-size:26px;line-height:1.5"><span class="label">对着看</span>同一个 f 被 main 调了三次。<b style="color:#b8860b">a</b> 是别人递进来的，<b style="color:#1a8a5a">b</b>、<b style="color:#7c3aed">c</b> 是函数里自己带的——三次的结果却不一样。</div>
+  </div>
+  <div>
+    <div class="s-sub blue" style="margin-top:0">三次调用的账</div>
+<table class="tb" style="margin-top:8px;font-size:27px">
+  <thead><tr>
+    <th style="width:90px;white-space:nowrap">调用</th>
+    <th style="width:100px;white-space:nowrap"><b style="color:#ffd36e;font-size:29px">a</b><br><span style="font-size:21px;color:#cfe6f7">形参</span></th>
+    <th style="width:145px;white-space:nowrap"><b style="color:#7ee2b8;font-size:29px">b</b><br><span style="font-size:21px;color:#cfe6f7">auto</span></th>
+    <th style="width:145px;white-space:nowrap"><b style="color:#cbb6ff;font-size:29px">c</b><br><span style="font-size:21px;color:#cfe6f7">static</span></th>
+    <th>返回 a+b+c</th>
+  </tr></thead>
   <tbody>
-    <tr><th>f(1)</th><td class="c-blue" style="font-size:30px">1</td><td style="padding:15px 20px;font-size:28px">0 → 1</td><td style="padding:15px 20px;font-size:28px">3 → <b style="color:#c0392b">4</b></td><td style="font-size:30px">1+1+4 = <b>6</b></td></tr>
-    <tr><th>f(2)</th><td class="c-blue" style="font-size:30px">2</td><td style="padding:15px 20px;font-size:28px">0 → 1</td><td style="padding:15px 20px;font-size:28px">4 → <b style="color:#c0392b">5</b></td><td style="font-size:30px">2+1+5 = <b>8</b></td></tr>
-    <tr><th>f(3)</th><td class="c-blue" style="font-size:30px">3</td><td style="padding:15px 20px;font-size:28px">0 → 1</td><td style="padding:15px 20px;font-size:28px">5 → <b style="color:#c0392b">6</b></td><td style="font-size:30px">3+1+6 = <b>10</b></td></tr>
+    <tr><th>f(1)</th><td style="font-size:29px;color:#b8860b;font-weight:700">1</td><td style="padding:14px 18px;font-size:28px">0 → 1</td><td style="padding:14px 18px;font-size:28px">3 → <b style="color:#c0392b">4</b></td><td style="font-size:28px">1+1+4 = <b>6</b></td></tr>
+    <tr><th>f(2)</th><td style="font-size:29px;color:#b8860b;font-weight:700">2</td><td style="padding:14px 18px;font-size:28px">0 → 1</td><td style="padding:14px 18px;font-size:28px">4 → <b style="color:#c0392b">5</b></td><td style="font-size:28px">2+1+5 = <b>8</b></td></tr>
+    <tr><th>f(3)</th><td style="font-size:29px;color:#b8860b;font-weight:700">3</td><td style="padding:14px 18px;font-size:28px">0 → 1</td><td style="padding:14px 18px;font-size:28px">5 → <b style="color:#c0392b">6</b></td><td style="font-size:28px">3+1+6 = <b>10</b></td></tr>
   </tbody>
 </table>
-<div class="grid c3" style="margin-top:16px;gap:20px">
-  <div class="box tip"><span class="label">a 的命</span>形参，每次由调用者递一个新值（1、2、3），返回就丢。</div>
-  <div class="box tip"><span class="label">b 的命 · 每次重来</span>每次进函数都重新出生一次，初值 0，加 1 之后就被丢掉。</div>
-  <div class="box key"><span class="label">c 的命 · 留住</span>只在第一次进函数时初始化为 3，之后一直住在静态存储区，谁调都加它。</div>
+    <div class="box key" style="margin-top:14px;font-size:26px;line-height:1.5"><span class="label">看三行</span>a、b 三次都在变；只有 c 从上一行的结果接着来：<b>4 → 5 → 6</b>。</div>
+  </div>
 </div>
-<div class="box tip" style="margin-top:16px"><span class="label">一句话</span>三行里 a、b 每次都是新的，只有 c 接着上一次的值——差别不在写法，在它住在哪块存储区。</div>
+<div class="grid c3" style="margin-top:16px;gap:20px">
+  <div class="box tip" style="padding:14px 22px"><span class="label">a 的生命周期</span>形参，每次由调用者递一个新值（1、2、3），返回就丢。</div>
+  <div class="box tip" style="padding:14px 22px"><span class="label">b 的生命周期 · 每次重来</span>每次进函数都重新出生一次，初值 0，加 1 之后就被丢掉。</div>
+  <div class="box key" style="padding:14px 22px"><span class="label">c 的生命周期 · 留住</span>只在第一次进函数时初始化为 3，之后一直住在静态存储区，谁调都加它。</div>
+</div>
+<div class="box tip" style="margin-top:16px;font-size:27px"><span class="label">一句话</span>三行里 a、b 每次都是新的，只有 c 接着上一次的值——差别不在写法，在它住在哪块存储区。</div>
 
     </div>
   </section>
