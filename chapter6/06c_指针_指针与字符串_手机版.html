@@ -625,6 +625,7 @@
 </style>
 <!-- MOBILE LAYER v1 — 手机层 CSS（独立样式块，位于全部原有样式之后） -->
 <style id="mLayerCss">
+/* PURE MOBILE MODE | PURE MOBILE v1 — 所有视口均为竖向连续阅读（桌面不做投影分页） */
 /* MOBILE LAYER MODE: keep */
 /* MOBILE LAYER v1 — 手机层 CSS（响应式回流）
    单一真源：scripts/build_mobile.py 读取本文件注入桌面模板；也可整段复制到任意 c-courseware 桌面 HTML 的 style 结束标签前。
@@ -638,9 +639,9 @@
 */
 
 /* 手机专属 UI 默认隐藏：仅在 ≤720px 显示，避免污染桌面端 */
-#mTop,#mBar,#mTocPanel,#mImgView{display:none;}
+#mTop,#mBar,#mTocPanel,#mImgView{display:block;}
 
-@media (max-width:720px){
+
   /* —— 回流：桌面分页画布 → 手机竖向连续阅读 —— */
   html,body{overflow:auto!important;height:auto!important;}
   /* 根元素背景与 body 一致：避免横向溢出时右侧露出深蓝色竖带（桌面 html 是 --blue-900） */
@@ -884,13 +885,38 @@
   #mTocList a{display:block;color:#cfe6f7;font-size:15px;padding:10px 14px;border-radius:8px;cursor:pointer;
     text-decoration:none;line-height:1.35;transition:all .16s;}
   #mTocList a:hover,#mTocList a.active{background:linear-gradient(90deg,#e8720c,#c55807);color:#fff;}
-}
+  /* — 讲义派生课件：把桌面放大的讲义组件字号压回手机档（同类高特异 + !important 后置覆盖） — */
+  .s-body h3.sec{font-size:16px!important;line-height:1.5!important;margin:10px 0 6px!important;}
+  .s-body p.tx{font-size:15px!important;line-height:1.7!important;margin:6px 0!important;}
+  .s-body ul.tk,.s-body ol.step{font-size:15px!important;line-height:1.7!important;margin:6px 0 6px 20px!important;}
+  .s-body ol.step li,.s-body ul.tk li{margin:4px 0!important;}
+  .s-body .terms div{font-size:14px!important;line-height:1.6!important;}
+  .s-body .terms .k{flex:0 0 110px!important;padding:6px 10px!important;}
+  .s-body .terms .v{padding:6px 10px!important;}
+  .s-body table.tb{font-size:13px!important;line-height:1.5!important;}
+  .s-body table.tb th{font-size:14px!important;padding:6px 8px!important;}
+  .s-body table.tb td{font-size:13px!important;padding:5px 8px!important;}
+  .s-body .box{font-size:14px!important;line-height:1.65!important;padding:8px 12px!important;margin:8px 0!important;}
+  .s-body pre.code{font-size:13px!important;line-height:1.5!important;padding:10px 12px!important;}
+  .s-body .out,.s-body .data{font-size:13px!important;line-height:1.55!important;padding:8px 12px!important;max-height:none!important;}
+  .s-body .data-cap,.s-body .flow .cap,.s-body .ns-note,.s-body .kind{font-size:13px!important;}
+  .s-body code.inl,.s-body code.inline{font-size:13px!important;}
+  .s-body .p-title{font-size:18px!important;}
+  .s-body .p-no{font-size:16px!important;width:34px!important;height:34px!important;line-height:34px!important;}
+  .s-body .p-tag{font-size:13px!important;}
+  .s-body .part{font-size:18px!important;padding:10px 12px!important;}
+  .s-body .part small,.s-body .toc ol{font-size:13px!important;}
+  .s-body .s-sub{font-size:16px!important;}
+
+
+
+
 </style>
 
 <!-- MOBILE PATCH 06c — 章节专属手机端修正（独立样式块） -->
 <style id="mLayerPatchCss">
 /* MOBILE PATCH 06c — 指针与字符串章专属手机端修正（第10周） */
-@media (max-width:720px){
+
   /* 本章大量组件用 font: 简写 23~40px（.ch 字符格、.ch-* 章节卡、.kg-* 目标卡、
      .sumc-* 小结卡、.f3-* 三栏卡、.strbar-h / .mn / .kreel / .err-h），
      统一压到 14~15px 正文级，行距 1.4~1.6。 */
@@ -923,7 +949,43 @@
   .f3{flex:1 1 100%!important;width:100%!important;margin-bottom:10px!important;
     min-height:0!important;overflow:visible!important;}
   .sumc{flex-wrap:wrap!important;gap:8px!important;}
-}
+
+  /* === 2026-12-16 第11周 ok_11 新版 06c 追加 === */
+  /* ① 本章内容 .chg（2 列）、本讲目标 .kgoals（4 列）、小结 .sumgrid（2 列）→ 单列，
+        原 2/4 列时每张卡仅 140~171px，标题被挤成竖排单字 */
+  .chg,.kgoals,.sumgrid{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:10px!important;}
+  .chg>*,.kgoals>*,.sumgrid>*{min-width:0!important;}
+  .kgoal{min-height:0!important;padding:12px 14px!important;}
+  .kg-h{margin-bottom:8px!important;}
+  .chcard{padding:10px 14px!important;overflow:visible!important;}
+  .ch-h{flex-wrap:wrap!important;gap:2px 10px!important;align-items:baseline!important;}
+  .ch-t{flex:1 1 auto!important;min-width:0!important;}
+  .ch-meta{font-size:12px!important;line-height:1.4!important;}
+  .ch-range{font-size:13px!important;line-height:1.4!important;letter-spacing:0!important;}
+  .ch-d code,.kgoal p code,.sumc-d code,.f3-b code,.kreel code{font-size:13px!important;line-height:1.45!important;}
+
+  /* ② 内存映像 .memviz 桌面左图(300px)右文 → 手机上下堆叠；
+        原 300px 图 + 26px gap 把右侧 .mv-desc 挤到 32px，说明文字全被裁/竖排 */
+  .memviz{display:block!important;}
+  .mv-map{flex:none!important;width:100%!important;margin-bottom:12px!important;}
+  .mv-desc{display:flex!important;flex-direction:column!important;gap:8px!important;}
+  .mv-tier{flex:0 0 auto!important;font-size:13px!important;line-height:1.3!important;padding:4px 0!important;letter-spacing:2px!important;}
+  .mv-seg{flex:0 0 auto!important;min-height:46px!important;padding:7px 14px!important;}
+  .mv-seg b{font-size:15px!important;line-height:1.35!important;}
+  .mv-seg small{font-size:12px!important;line-height:1.3!important;}
+  .mv-note{align-items:flex-start!important;padding:8px 12px!important;gap:10px!important;}
+  .mv-note .mn{flex:0 0 auto!important;font-size:14px!important;line-height:1.5!important;}
+  .mv-note .md{flex:1 1 auto!important;min-width:0!important;font-size:15px!important;line-height:1.6!important;}
+
+  /* ③ 三段流程 .flow3 桌面横排三卡 + 箭头 → 手机竖排，箭头转朝下 */
+  .flow3{display:block!important;}
+  .flow3 .f3{width:100%!important;flex:none!important;margin:0!important;}
+  .flow3 .f3-arrow{display:block!important;text-align:center!important;margin:6px 0!important;
+    line-height:1!important;transform:rotate(90deg);}
+
+  /* ④ 表格表头内联固定列宽（width:12%~34%）在手机把「结果 / 取到的字符」挤成竖排 → 恢复自适应 */
+  .slide .s-body table.tb th[style*="width"]{width:auto!important;white-space:nowrap!important;}
+
 </style>
 
 </head>
@@ -968,7 +1030,7 @@
     </div>
   </section>
 
-  <section class="slide" data-group="导览与目标">
+  <section class="slide" data-group="导览 · 目标">
     <div class="s-title">本章内容</div>
     <div class="s-body fill">
       <div class="vfill" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
@@ -989,7 +1051,7 @@
     </div>
   </section>
 
-  <section class="slide" data-group="导览与目标">
+  <section class="slide" data-group="导览 · 目标">
     <div class="s-title">本讲目标</div>
     <div class="s-body fill">
       <div class="vfill" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
@@ -1005,9 +1067,8 @@
     </div>
   </section>
 
-  <section class="slide" data-group="6.7 字符串">
-    <div class="sec-band"><span class="sec-no">6.7 字符串</span></div>
-    <div class="s-title">6.7.1 字符串怎么存：一个字符一间房，末尾多一间 '\0'</div>
+  <section class="slide" data-group="6.7 字符串的存储">
+    <div class="s-title">6.7 字符串怎么存：一个字符一间房，末尾多一间 '\0'</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="strbar" style="margin-top:6px">
@@ -1047,8 +1108,8 @@
     </div>
   </section>
 
-  <section class="slide" data-group="6.7 字符串">
-    <div class="s-title">6.7.2 字符 W 的四种写法：都落在 str[6] 这间房</div>
+  <section class="slide" data-group="6.7 字符串的存储">
+    <div class="s-title">字符 W 的四种写法：都落在 str[6] 这间房</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="strbar" style="margin-top:34px">
@@ -1087,8 +1148,8 @@
     </div>
   </section>
 
-  <section class="slide" data-group="6.7 字符串">
-    <div class="s-title">6.7.3 指针站的位置不同，同一个 W 的下标就不同</div>
+  <section class="slide" data-group="6.7 字符串的存储">
+    <div class="s-title">指针站的位置不同，同一个 W 的下标就不同</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="strbar" style="margin-top:34px">
@@ -1158,22 +1219,22 @@
     </div>
   </section>
 
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.1 数组表示法与指针表示法：从某个地址开始输出</div>
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">6.8 数组表示法与指针表示法：从某个地址开始输出</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:40px">
   <div><div class="s-sub" style="margin-top:0">数组表示法</div><pre class="code"><span class="kw">int</span> <span class="kw">main</span>(){
   <span class="kw">char</span> str[]="Hello World";
   <span class="kw">puts</span>(str);
-  <span class="kw">puts</span>(str+6);
+  <span class="kw">printf</span>("%s\n", st+6);
   <span class="kw">return</span> 0;
 }</pre><div class="out" style="font-size:26px">Hello World
 World</div></div>
   <div><div class="s-sub blue" style="margin-top:0">指针表示法</div><pre class="code"><span class="kw">int</span> <span class="kw">main</span>(){
   <span class="kw">char</span> *st="Hello World";
   <span class="kw">printf</span>("%s\n", st);
-  <span class="kw">printf</span>("%s\n", st+6);
+  <span class="kw">puts</span>(str+6);
   <span class="kw">return</span> 0;
 }</pre><div class="out" style="font-size:26px">Hello World
 World</div></div>
@@ -1183,8 +1244,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.2 用指针表示字符串的两种方法</div>
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">用指针表示字符串的两种方法</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:40px">
@@ -1210,8 +1271,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.3 p 指向了一个无名的字符数组</div>
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">p 指向了一个无名的字符数组</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.05fr 0.95fr;gap:44px">
@@ -1230,29 +1291,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.4 注意：char *p 不能用 gets() 输入</div>
-    <div class="s-body fill">
-      <div class="vfill">
-<div class="two" style="--cols:1.15fr 0.85fr;gap:40px">
-  <div><pre class="code">#<span class="kw">include</span> &lt;stdio.h&gt;
-<span class="kw">int</span> <span class="kw">main</span>(){
-  <span class="kw">char</span> *p;
-  p="I love China!";  <span class="kw">puts</span>(p);
-  p="Hello World";    <span class="kw">puts</span>(p);
-  <span class="kw">gets</span>(p);        <span class="cmt">// 无名字符数组不能用于 <span class="kw">gets</span>()</span>
-  <span class="kw">puts</span>(p);
-  <span class="kw">return</span> 0;
-}</pre></div>
-  <div style="display:flex;flex-direction:column;gap:14px;justify-content:flex-start">
-<div class="box red"><span class="label">运行错误</span> 程序能编译，运行时崩溃（Run error）。</div><div class="box key"><span class="label">原因</span> p 能赋值、能输出，因为它只存地址；但 gets 要<b>往里写字符</b>，而它指向的常量区<b>只读</b>。</div><div class="box tip"><span class="label">正解</span> 先给存储空间，再让 p 指过去：<br><code class="inline">char buf[100]; p = buf; gets(p);</code></div></div>
-</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.5 先看 C 语言的内存映像：字符串常量住在哪</div>
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">先看 C 语言的内存映像：字符串常量住在哪</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="memviz">
@@ -1278,8 +1318,29 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.6 同一个 s[0]='A'，一个出错、一个正确</div>
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">注意：char *p 不能用 gets() 输入</div>
+    <div class="s-body fill">
+      <div class="vfill">
+<div class="two" style="--cols:1.15fr 0.85fr;gap:40px">
+  <div><pre class="code">#<span class="kw">include</span> &lt;stdio.h&gt;
+<span class="kw">int</span> <span class="kw">main</span>(){
+  <span class="kw">char</span> *p;
+  p="I love China!";  <span class="kw">puts</span>(p);
+  p="Hello World";    <span class="kw">puts</span>(p);
+  <span class="kw">gets</span>(p);        <span class="cmt">// 无名字符数组不能用于 <span class="kw">gets</span>()</span>
+  <span class="kw">puts</span>(p);
+  <span class="kw">return</span> 0;
+}</pre></div>
+  <div style="display:flex;flex-direction:column;gap:14px;justify-content:flex-start">
+<div class="box red"><span class="label">运行错误</span> 程序能编译，运行时崩溃（Run error）。</div><div class="box key"><span class="label">原因</span> p 能赋值、能输出，因为它只存地址；但 gets 要<b>往里写字符</b>，而它指向的常量区<b>只读</b>。</div><div class="box tip"><span class="label">正解</span> 先给存储空间，再让 p 指过去：<br><code class="inline">char buf[100]; p = buf; gets(p);</code></div></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">同一个 s[0]='A'，一个出错、一个正确</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:40px">
@@ -1303,8 +1364,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.8 数组与指针表示">
-    <div class="s-title">6.8.7 地址常量与地址变量：四行写法逐一对账</div>
+  <section class="slide" data-group="6.8 数组表示法与指针表示法">
+    <div class="s-title">地址常量与地址变量：四行写法逐一对账</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="s-sub" style="margin-top:0">char str[20], *pc;</div>
@@ -1314,8 +1375,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.9 遍历与应用">
-    <div class="s-title">6.9.1 用指针输出字符串的三种方法</div>
+  <section class="slide" data-group="6.9 用指针输出字符串">
+    <div class="s-title">6.9 用指针输出字符串的三种方法</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.25fr 0.75fr;gap:40px">
@@ -1335,8 +1396,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.9 遍历与应用">
-    <div class="s-title">6.9.2 用指针遍历字符串：顺序、逆序、拷贝</div>
+  <section class="slide" data-group="6.9 用指针输出字符串">
+    <div class="s-title">用指针遍历字符串：顺序、逆序、拷贝</div>
     <div class="s-body fill">
       <div class="vfill">
 <pre class="code"><span class="kw">int</span> <span class="kw">main</span>(){
@@ -1357,8 +1418,8 @@ World</div></div>
     </div>
   </section>
 
-  <section class="slide" data-group="6.9 遍历与应用">
-    <div class="s-title">6.9.3 字符串交换：换内容，还是只换指向</div>
+  <section class="slide" data-group="6.9 用指针输出字符串">
+    <div class="s-title">字符串交换：换内容，还是只换指向</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:44px">
@@ -1379,8 +1440,8 @@ t=p;  p=q;  q=t;
     </div>
   </section>
 
-  <section class="slide" data-group="6.9 遍历与应用">
-    <div class="s-title">6.9.4 应用：把字符串里的字母按字典序排好</div>
+  <section class="slide" data-group="6.9 用指针输出字符串">
+    <div class="s-title">应用：把字符串里的字母按字典序排好</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:44px">
@@ -1404,8 +1465,8 @@ t=p;  p=q;  q=t;
     </div>
   </section>
 
-  <section class="slide" data-group="6.9 遍历与应用">
-    <div class="s-title">6.9.5 字符数组名作实参，形参用指针</div>
+  <section class="slide" data-group="6.9 用指针输出字符串">
+    <div class="s-title">字符数组名作实参，形参用指针</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="flow3">
@@ -1420,8 +1481,8 @@ t=p;  p=q;  q=t;
     </div>
   </section>
 
-  <section class="slide" data-group="6.10 删除字符">
-    <div class="s-title">6.10.1 例 7-11 删除字符：题目与裁判程序</div>
+  <section class="slide" data-group="6.10 例7-11 删除字符">
+    <div class="s-title">6.10 例 7-11 删除字符：题目与裁判程序</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:0.92fr 1.08fr;gap:40px">
@@ -1452,8 +1513,8 @@ t=p;  p=q;  q=t;
     </div>
   </section>
 
-  <section class="slide" data-group="6.10 删除字符">
-    <div class="s-title">6.10.2 解法一：下标法 + 删除计数</div>
+  <section class="slide" data-group="6.10 例7-11 删除字符">
+    <div class="s-title">解法一：下标法 + 删除计数</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.2fr 0.8fr;gap:40px">
@@ -1476,8 +1537,8 @@ t=p;  p=q;  q=t;
     </div>
   </section>
 
-  <section class="slide" data-group="6.10 删除字符">
-    <div class="s-title">6.10.3 解法二：以 '\0' 为界，不用计数</div>
+  <section class="slide" data-group="6.10 例7-11 删除字符">
+    <div class="s-title">解法二：以 '\0' 为界，不用计数</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.2fr 0.8fr;gap:40px">
@@ -1499,8 +1560,8 @@ t=p;  p=q;  q=t;
     </div>
   </section>
 
-  <section class="slide" data-group="6.10 删除字符">
-    <div class="s-title">6.10.4 解法三：指针 q 专门负责左移</div>
+  <section class="slide" data-group="6.10 例7-11 删除字符">
+    <div class="s-title">解法三：指针 q 专门负责左移</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.2fr 0.8fr;gap:40px">
@@ -1536,7 +1597,7 @@ t=p;  p=q;  q=t;
   <section class="slide end" data-group="封底">
     <div class="end-inner">
       <h2>谢　谢</h2>
-      <p>指针部分到此结束　·　第 7 章见</p>
+      <p>指针部分到此结束　·　第 8 章　结构体　见</p>
     </div>
   </section>
 
@@ -1703,7 +1764,7 @@ function texScan(root){
 
 <script>
 (function(){
-    if(window.matchMedia("(max-width:720px)").matches) return;
+    return; /* PURE MOBILE: 桌面分页已停用 */
   var stage   = document.getElementById('stage');
   var slides  = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var total   = slides.length;
@@ -1837,40 +1898,40 @@ function texScan(root){
     {
       title: '6.7 字符串怎么存',
       items: [
-        { i: 3, t: '6.7.1 字符串怎么存' },
-        { i: 4, t: '6.7.2 字符 W 的四种写法' },
-        { i: 5, t: '6.7.3 指针站的位置不同' }
+        { i: 3, t: '字符串怎么存' },
+        { i: 4, t: '字符 W 的四种写法' },
+        { i: 5, t: '指针站的位置不同' }
       ]
     },
     {
       title: '6.8 表示法与易错点',
       items: [
-        { i: 6, t: '6.8.1 数组表示法与指针表示法' },
-        { i: 7, t: '6.8.2 用指针表示字符串的两种方法' },
-        { i: 8, t: '6.8.3 指向无名的字符数组' },
-        { i: 9, t: '6.8.4 gets() 的陷阱' },
-        { i: 10, t: '6.8.5 C 语言的内存映像' },
-        { i: 11, t: '6.8.6 s[0]=A 的两种结果' },
-        { i: 12, t: '6.8.7 地址常量与地址变量' }
+        { i: 6, t: '数组表示法与指针表示法' },
+        { i: 7, t: '用指针表示字符串的两种方法' },
+        { i: 8, t: '指向无名的字符数组' },
+        { i: 9, t: 'C 语言的内存映像' },
+        { i: 10, t: 'gets() 的陷阱' },
+        { i: 11, t: 's[0]=A 的两种结果' },
+        { i: 12, t: '地址常量与地址变量' }
       ]
     },
     {
       title: '6.9 指针处理字符串',
       items: [
-        { i: 13, t: '6.9.1 输出字符串的三种方法' },
-        { i: 14, t: '6.9.2 顺序、逆序与拷贝' },
-        { i: 15, t: '6.9.3 字符串交换' },
-        { i: 16, t: '6.9.4 字母排序' },
-        { i: 17, t: '6.9.5 数组名作实参' }
+        { i: 13, t: '输出字符串的三种方法' },
+        { i: 14, t: '顺序、逆序与拷贝' },
+        { i: 15, t: '字符串交换' },
+        { i: 16, t: '字母排序' },
+        { i: 17, t: '数组名作实参' }
       ]
     },
     {
       title: '6.10 例题：删除字符',
       items: [
-        { i: 18, t: '6.10.1 例 7-11 删除字符' },
-        { i: 19, t: '6.10.2 解法一：下标法' },
-        { i: 20, t: '6.10.3 解法二：以 \0 为界' },
-        { i: 21, t: '6.10.4 解法三：指针 q 左移' }
+        { i: 18, t: '例 7-11 删除字符' },
+        { i: 19, t: '解法一：下标法' },
+        { i: 20, t: '解法二：以 \0 为界' },
+        { i: 21, t: '解法三：指针 q 左移' }
       ]
     },
     {
@@ -2522,7 +2583,7 @@ function texScan(root){
 <!-- MOBILE LAYER v1 — 手机层 JS（自动目录分组 + 滚动导航 + 进度；仅手机端运行） -->
 <script>
 (function(){
-  if(!window.matchMedia("(max-width:720px)").matches) return;
+  /* PURE MOBILE: 手机层全视口运行 */
   var slides=Array.prototype.slice.call(document.querySelectorAll(".slide"));
   if(!slides.length) return;
   var bar=document.getElementById("mTopBar"),
@@ -2640,7 +2701,7 @@ function texScan(root){
 <!-- MOBILE LAYER v1 — keep 模式补充 JS（手机端保留折叠/揭示交互；仅 --coll-mode keep 时注入） -->
 <script>
 (function(){
-  if(!window.matchMedia("(max-width:720px)").matches) return;
+  /* PURE MOBILE: 手机层全视口运行 */
   document.addEventListener("click",function(e){
     if(!e.target || !e.target.closest) return;
     var hd=e.target.closest(".coll-hd");
@@ -2702,11 +2763,21 @@ function texScan(root){
 
 <script>
 (function(){
-  if(!window.matchMedia("(max-width:720px)").matches) return;
-  /* MOBILE PATCH 06c — 自检：字符格 15px + 章节卡标题 15px */
+  /* PURE MOBILE: 手机层全视口运行 */
+  /* MOBILE PATCH 06c — 自检：
+     [1] 字符格 .ch 15px  [2] 章节卡标题 .ch-t 15px
+     [3] .chg 单列  [4] .kgoals 单列  [5] .memviz 上下堆叠  [6] .mv-note .md 15px  [7] .flow3 竖排 */
   var c=document.querySelector(".ch"),t=document.querySelector(".ch-t"),s=[];
   if(c){s.push(parseFloat(getComputedStyle(c).fontSize)<=15.5?1:0);}
   if(t){s.push(parseFloat(getComputedStyle(t).fontSize)<=15.5?1:0);}
+  var g=document.querySelector(".chg"),kg=document.querySelector(".kgoals");
+  if(g){s.push(getComputedStyle(g).gridTemplateColumns.split(" ").length===1?1:0);}
+  if(kg){s.push(getComputedStyle(kg).gridTemplateColumns.split(" ").length===1?1:0);}
+  var mv=document.querySelector(".memviz"),md=document.querySelector(".memviz .md");
+  if(mv){s.push(getComputedStyle(mv).display==="block"?1:0);}
+  if(md){s.push(parseFloat(getComputedStyle(md).fontSize)<=15.5?1:0);}
+  var f3=document.querySelector(".flow3");
+  if(f3){s.push(getComputedStyle(f3).display==="block"?1:0);}
   document.documentElement.setAttribute("data-mpatch",s.join(",")||"1");
 })();
 </script>

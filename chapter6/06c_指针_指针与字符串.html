@@ -703,8 +703,7 @@
   </section>
 
   <section class="slide">
-    <div class="sec-band"><span class="sec-no">6.7 字符串</span></div>
-    <div class="s-title">6.7.1 字符串怎么存：一个字符一间房，末尾多一间 '\0'</div>
+    <div class="s-title">6.7 字符串怎么存：一个字符一间房，末尾多一间 '\0'</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="strbar" style="margin-top:6px">
@@ -745,7 +744,7 @@
   </section>
 
   <section class="slide">
-    <div class="s-title">6.7.2 字符 W 的四种写法：都落在 str[6] 这间房</div>
+    <div class="s-title">字符 W 的四种写法：都落在 str[6] 这间房</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="strbar" style="margin-top:34px">
@@ -785,7 +784,7 @@
   </section>
 
   <section class="slide">
-    <div class="s-title">6.7.3 指针站的位置不同，同一个 W 的下标就不同</div>
+    <div class="s-title">指针站的位置不同，同一个 W 的下标就不同</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="strbar" style="margin-top:34px">
@@ -856,21 +855,21 @@
   </section>
 
   <section class="slide">
-    <div class="s-title">6.8.1 数组表示法与指针表示法：从某个地址开始输出</div>
+    <div class="s-title">6.8 数组表示法与指针表示法：从某个地址开始输出</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:40px">
   <div><div class="s-sub" style="margin-top:0">数组表示法</div><pre class="code"><span class="kw">int</span> <span class="kw">main</span>(){
   <span class="kw">char</span> str[]="Hello World";
   <span class="kw">puts</span>(str);
-  <span class="kw">puts</span>(str+6);
+  <span class="kw">printf</span>("%s\n", st+6);
   <span class="kw">return</span> 0;
 }</pre><div class="out" style="font-size:26px">Hello World
 World</div></div>
   <div><div class="s-sub blue" style="margin-top:0">指针表示法</div><pre class="code"><span class="kw">int</span> <span class="kw">main</span>(){
   <span class="kw">char</span> *st="Hello World";
   <span class="kw">printf</span>("%s\n", st);
-  <span class="kw">printf</span>("%s\n", st+6);
+  <span class="kw">puts</span>(str+6);
   <span class="kw">return</span> 0;
 }</pre><div class="out" style="font-size:26px">Hello World
 World</div></div>
@@ -881,7 +880,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.8.2 用指针表示字符串的两种方法</div>
+    <div class="s-title">用指针表示字符串的两种方法</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:40px">
@@ -908,7 +907,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.8.3 p 指向了一个无名的字符数组</div>
+    <div class="s-title">p 指向了一个无名的字符数组</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.05fr 0.95fr;gap:44px">
@@ -928,28 +927,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.8.4 注意：char *p 不能用 gets() 输入</div>
-    <div class="s-body fill">
-      <div class="vfill">
-<div class="two" style="--cols:1.15fr 0.85fr;gap:40px">
-  <div><pre class="code">#<span class="kw">include</span> &lt;stdio.h&gt;
-<span class="kw">int</span> <span class="kw">main</span>(){
-  <span class="kw">char</span> *p;
-  p="I love China!";  <span class="kw">puts</span>(p);
-  p="Hello World";    <span class="kw">puts</span>(p);
-  <span class="kw">gets</span>(p);        <span class="cmt">// 无名字符数组不能用于 <span class="kw">gets</span>()</span>
-  <span class="kw">puts</span>(p);
-  <span class="kw">return</span> 0;
-}</pre></div>
-  <div style="display:flex;flex-direction:column;gap:14px;justify-content:flex-start">
-<div class="box red"><span class="label">运行错误</span> 程序能编译，运行时崩溃（Run error）。</div><div class="box key"><span class="label">原因</span> p 能赋值、能输出，因为它只存地址；但 gets 要<b>往里写字符</b>，而它指向的常量区<b>只读</b>。</div><div class="box tip"><span class="label">正解</span> 先给存储空间，再让 p 指过去：<br><code class="inline">char buf[100]; p = buf; gets(p);</code></div></div>
-</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="s-title">6.8.5 先看 C 语言的内存映像：字符串常量住在哪</div>
+    <div class="s-title">先看 C 语言的内存映像：字符串常量住在哪</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="memviz">
@@ -976,7 +954,28 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.8.6 同一个 s[0]='A'，一个出错、一个正确</div>
+    <div class="s-title">注意：char *p 不能用 gets() 输入</div>
+    <div class="s-body fill">
+      <div class="vfill">
+<div class="two" style="--cols:1.15fr 0.85fr;gap:40px">
+  <div><pre class="code">#<span class="kw">include</span> &lt;stdio.h&gt;
+<span class="kw">int</span> <span class="kw">main</span>(){
+  <span class="kw">char</span> *p;
+  p="I love China!";  <span class="kw">puts</span>(p);
+  p="Hello World";    <span class="kw">puts</span>(p);
+  <span class="kw">gets</span>(p);        <span class="cmt">// 无名字符数组不能用于 <span class="kw">gets</span>()</span>
+  <span class="kw">puts</span>(p);
+  <span class="kw">return</span> 0;
+}</pre></div>
+  <div style="display:flex;flex-direction:column;gap:14px;justify-content:flex-start">
+<div class="box red"><span class="label">运行错误</span> 程序能编译，运行时崩溃（Run error）。</div><div class="box key"><span class="label">原因</span> p 能赋值、能输出，因为它只存地址；但 gets 要<b>往里写字符</b>，而它指向的常量区<b>只读</b>。</div><div class="box tip"><span class="label">正解</span> 先给存储空间，再让 p 指过去：<br><code class="inline">char buf[100]; p = buf; gets(p);</code></div></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="s-title">同一个 s[0]='A'，一个出错、一个正确</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:40px">
@@ -1001,7 +1000,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.8.7 地址常量与地址变量：四行写法逐一对账</div>
+    <div class="s-title">地址常量与地址变量：四行写法逐一对账</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="s-sub" style="margin-top:0">char str[20], *pc;</div>
@@ -1012,7 +1011,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.9.1 用指针输出字符串的三种方法</div>
+    <div class="s-title">6.9 用指针输出字符串的三种方法</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.25fr 0.75fr;gap:40px">
@@ -1033,7 +1032,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.9.2 用指针遍历字符串：顺序、逆序、拷贝</div>
+    <div class="s-title">用指针遍历字符串：顺序、逆序、拷贝</div>
     <div class="s-body fill">
       <div class="vfill">
 <pre class="code"><span class="kw">int</span> <span class="kw">main</span>(){
@@ -1055,7 +1054,7 @@ World</div></div>
   </section>
 
   <section class="slide">
-    <div class="s-title">6.9.3 字符串交换：换内容，还是只换指向</div>
+    <div class="s-title">字符串交换：换内容，还是只换指向</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:44px">
@@ -1077,7 +1076,7 @@ t=p;  p=q;  q=t;
   </section>
 
   <section class="slide">
-    <div class="s-title">6.9.4 应用：把字符串里的字母按字典序排好</div>
+    <div class="s-title">应用：把字符串里的字母按字典序排好</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1fr 1fr;gap:44px">
@@ -1102,7 +1101,7 @@ t=p;  p=q;  q=t;
   </section>
 
   <section class="slide">
-    <div class="s-title">6.9.5 字符数组名作实参，形参用指针</div>
+    <div class="s-title">字符数组名作实参，形参用指针</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="flow3">
@@ -1118,7 +1117,7 @@ t=p;  p=q;  q=t;
   </section>
 
   <section class="slide">
-    <div class="s-title">6.10.1 例 7-11 删除字符：题目与裁判程序</div>
+    <div class="s-title">6.10 例 7-11 删除字符：题目与裁判程序</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:0.92fr 1.08fr;gap:40px">
@@ -1150,7 +1149,7 @@ t=p;  p=q;  q=t;
   </section>
 
   <section class="slide">
-    <div class="s-title">6.10.2 解法一：下标法 + 删除计数</div>
+    <div class="s-title">解法一：下标法 + 删除计数</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.2fr 0.8fr;gap:40px">
@@ -1174,7 +1173,7 @@ t=p;  p=q;  q=t;
   </section>
 
   <section class="slide">
-    <div class="s-title">6.10.3 解法二：以 '\0' 为界，不用计数</div>
+    <div class="s-title">解法二：以 '\0' 为界，不用计数</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.2fr 0.8fr;gap:40px">
@@ -1197,7 +1196,7 @@ t=p;  p=q;  q=t;
   </section>
 
   <section class="slide">
-    <div class="s-title">6.10.4 解法三：指针 q 专门负责左移</div>
+    <div class="s-title">解法三：指针 q 专门负责左移</div>
     <div class="s-body fill">
       <div class="vfill">
 <div class="two" style="--cols:1.2fr 0.8fr;gap:40px">
@@ -1233,7 +1232,7 @@ t=p;  p=q;  q=t;
   <section class="slide end">
     <div class="end-inner">
       <h2>谢　谢</h2>
-      <p>指针部分到此结束　·　第 7 章见</p>
+      <p>指针部分到此结束　·　第 8 章　结构体　见</p>
     </div>
   </section>
 
@@ -1533,40 +1532,40 @@ function texScan(root){
     {
       title: '6.7 字符串怎么存',
       items: [
-        { i: 3, t: '6.7.1 字符串怎么存' },
-        { i: 4, t: '6.7.2 字符 W 的四种写法' },
-        { i: 5, t: '6.7.3 指针站的位置不同' }
+        { i: 3, t: '字符串怎么存' },
+        { i: 4, t: '字符 W 的四种写法' },
+        { i: 5, t: '指针站的位置不同' }
       ]
     },
     {
       title: '6.8 表示法与易错点',
       items: [
-        { i: 6, t: '6.8.1 数组表示法与指针表示法' },
-        { i: 7, t: '6.8.2 用指针表示字符串的两种方法' },
-        { i: 8, t: '6.8.3 指向无名的字符数组' },
-        { i: 9, t: '6.8.4 gets() 的陷阱' },
-        { i: 10, t: '6.8.5 C 语言的内存映像' },
-        { i: 11, t: '6.8.6 s[0]=A 的两种结果' },
-        { i: 12, t: '6.8.7 地址常量与地址变量' }
+        { i: 6, t: '数组表示法与指针表示法' },
+        { i: 7, t: '用指针表示字符串的两种方法' },
+        { i: 8, t: '指向无名的字符数组' },
+        { i: 9, t: 'C 语言的内存映像' },
+        { i: 10, t: 'gets() 的陷阱' },
+        { i: 11, t: 's[0]=A 的两种结果' },
+        { i: 12, t: '地址常量与地址变量' }
       ]
     },
     {
       title: '6.9 指针处理字符串',
       items: [
-        { i: 13, t: '6.9.1 输出字符串的三种方法' },
-        { i: 14, t: '6.9.2 顺序、逆序与拷贝' },
-        { i: 15, t: '6.9.3 字符串交换' },
-        { i: 16, t: '6.9.4 字母排序' },
-        { i: 17, t: '6.9.5 数组名作实参' }
+        { i: 13, t: '输出字符串的三种方法' },
+        { i: 14, t: '顺序、逆序与拷贝' },
+        { i: 15, t: '字符串交换' },
+        { i: 16, t: '字母排序' },
+        { i: 17, t: '数组名作实参' }
       ]
     },
     {
       title: '6.10 例题：删除字符',
       items: [
-        { i: 18, t: '6.10.1 例 7-11 删除字符' },
-        { i: 19, t: '6.10.2 解法一：下标法' },
-        { i: 20, t: '6.10.3 解法二：以 \0 为界' },
-        { i: 21, t: '6.10.4 解法三：指针 q 左移' }
+        { i: 18, t: '例 7-11 删除字符' },
+        { i: 19, t: '解法一：下标法' },
+        { i: 20, t: '解法二：以 \0 为界' },
+        { i: 21, t: '解法三：指针 q 左移' }
       ]
     },
     {
